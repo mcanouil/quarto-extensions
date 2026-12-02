@@ -6,23 +6,6 @@ meta:
     github: https://github.com/mcanouil
     bluesky: https://bsky.app/profile/mickael.canouil.fr
     linkedin: https://www.linkedin.com/in/MickaelCanouil
-color:
-  palette:
-    ink: "#1a1a1a"
-    paper: "#f8fafc"
-    ink-dark: "#e8e6e1"
-    paper-dark: "#161b22"
-    blue: "#4f789e"
-    blue-dark: "#74aadb"
-  background:
-    light: paper
-    dark: paper-dark
-  foreground:
-    light: ink
-    dark: ink-dark
-  primary:
-    light: blue
-    dark: blue-dark
 typography:
   fonts:
     - family: Alegreya Sans
@@ -32,5 +15,8 @@ typography:
   base: Alegreya Sans
   headings: Alegreya Sans
   monospace: Fira Code
-  link:
-    color: primary
+
+defaults:
+  bootstrap:
+    defaults:
+      atelier-preset: quarto
