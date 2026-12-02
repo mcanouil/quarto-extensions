@@ -69,9 +69,6 @@ website:
 
 brand: _brand.yml
 
-filters:
-  - gitlink
-
 extensions:
   gitlink:
     platform: github
@@ -98,10 +95,8 @@ format:
     # written out because the schema rejects a YAML anchor shared between them.
     theme:
       light:
-        - brand
         - assets/stylesheets/site.scss
       dark:
-        - brand
         - assets/stylesheets/site.scss
     include-in-header:
       - text: |
