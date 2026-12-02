@@ -1,0 +1,20 @@
+(ERROR) 'ghci' was not found on your PATH. The Haskell engine needs GHC: install it from https://www.haskell.org/ghcup/ and try again.
+
+Stack trace:
+    at run (file:///home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/haskell/haskell.js:251:13)
+    at runGhci (file:///home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/haskell/haskell.js:273:36)
+    at async Object.execute (file:///home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/haskell/haskell.js:420:23)
+    at async renderExecute (file:///opt/quarto/bin/quarto.js:131755:25)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132014:35)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131804:9)
+    at async render (file:///opt/quarto/bin/quarto.js:137352:19)
+    at async file:///opt/quarto/bin/quarto.js:137620:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137448:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16906:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16783:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:183993:5)
+    at async file:///opt/quarto/bin/quarto.js:184022:5
+    at async file:///opt/quarto/bin/quarto.js:183876:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183878:5)
+    at async file:///opt/quarto/bin/quarto.js:184015:3
+
