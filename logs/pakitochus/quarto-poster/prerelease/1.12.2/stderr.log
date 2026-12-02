@@ -1,0 +1,60 @@
+Cloning into 'repo'...
+pandoc 
+  to: html
+  output-file: template.html
+  standalone: true
+  embed-resources: true
+  wrap: none
+  default-image-extension: png
+  css:
+    - _extensions/poster/poster.css
+  toc: false
+  html-math-method: mathml
+  
+metadata
+  document-css: false
+  lang: en
+  theme: none
+  page-layout: full
+  title: A Descriptive Poster Title That Can Span Two Lines Comfortably
+  authors:
+    - name: A. Author*
+      affiliation:
+        - ref: inst-a
+        - ref: inst-b
+    - name: B. Author
+      affiliation:
+        - ref: inst-a
+    - name: C. Author
+      affiliation:
+        - ref: inst-b
+    - name: D. Author
+      affiliation:
+        - ref: inst-c
+    - name: E. Author
+      affiliation:
+        - ref: inst-a
+        - ref: inst-c
+  affiliations:
+    - id: inst-a
+      name: University Name
+      department: Department of Something
+      city: City
+      country: Country
+    - id: inst-b
+      name: Research Institute Name
+      city: City
+      country: Country
+    - id: inst-c
+      name: Another Institution
+      department: Laboratory of Something Else
+      city: City
+      country: Country
+  poster-logos:
+    - path: images/logo-a.svg
+      panel-class: bg-black
+    - path: images/logo-b.svg
+      panel-class: bg-red
+  
+Output created: template.html
+
