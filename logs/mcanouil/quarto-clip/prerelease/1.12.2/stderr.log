@@ -1,0 +1,154 @@
+Cloning into 'repo'...
+pandoc 
+  to: html
+  output-file: embed-resources.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Clip with embedded resources
+  
+[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39m[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39mOutput created: ../_output/render/embed-resources.html
+
+pandoc 
+  to: revealjs
+  output-file: revealjs.html
+  standalone: true
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1050
+  height: 700
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  title: Clip in a Reveal.js deck
+  
+[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39m[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39mOutput created: ../_output/render/revealjs.html
+
+pandoc 
+  to: html
+  output-file: page.html
+  standalone: true
+  title-prefix: Clip website
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Guide
+  
+Output created: ../_site/guide/page.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: Clip website
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Home
+  
+Output created: _site/index.html
+
+pandoc 
+  to: html
+  output-file: other-formats.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Clip in formats without video
+  
+[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39m[33mWARNING (/opt/quarto/share/filters/main.lua:22256) Shortcode 'clip' not found
+[39mOutput created: ../_output/render/other-formats.html
+
+pandoc 
+  to: html
+  output-file: example.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Clip
+  subtitle: Quarto Extension
+  author: Mickaël Canouil
+  
+Output created: example.html
+
+pandoc 
+  to: typst
+  output-file: example.typ
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  
+metadata
+  title: Clip
+  subtitle: Quarto Extension
+  author: Mickaël Canouil
+  
+[typst]: Compiling example.typ to example.pdf...DONE
+
+Output created: example.pdf
+
