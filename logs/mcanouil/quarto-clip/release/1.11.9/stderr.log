@@ -20,6 +20,42 @@ metadata
 [39m[33mWARNING (/opt/quarto/share/filters/main.lua:22120) Shortcode 'clip' not found
 [39mOutput created: ../_output/render/embed-resources.html
 
+pandoc 
+  to: revealjs
+  output-file: revealjs.html
+  standalone: true
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1050
+  height: 700
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  title: Clip in a Reveal.js deck
+  
+[33mWARNING (/opt/quarto/share/filters/main.lua:22120) Shortcode 'clip' not found
+[39m[33mWARNING (/opt/quarto/share/filters/main.lua:22120) Shortcode 'clip' not found
+[39mOutput created: ../_output/render/revealjs.html
+
 ERROR: The extension Clip is incompatible with this quarto version.
 
 Extension requires: >=1.12.1
@@ -31,8 +67,8 @@ Stack trace:
     at async readExtensions (file:///opt/quarto/bin/quarto.js:86042:27)
     at async loadExtensions (file:///opt/quarto/bin/quarto.js:85942:104)
     at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85806:25)
-    at async projectExtensionsConfigResolver (file:///opt/quarto/bin/quarto.js:126189:33)
-    at async resolveProjectConfig (file:///opt/quarto/bin/quarto.js:126015:5)
+    at async resolveEngineExtensions (file:///opt/quarto/bin/quarto.js:126277:23)
+    at async resolveProjectConfig (file:///opt/quarto/bin/quarto.js:126042:25)
     at async projectContext (file:///opt/quarto/bin/quarto.js:125778:20)
     at async render (file:///opt/quarto/bin/quarto.js:137315:29)
     at async file:///opt/quarto/bin/quarto.js:137620:24
@@ -56,8 +92,8 @@ Stack trace:
     at async readExtensions (file:///opt/quarto/bin/quarto.js:86042:27)
     at async loadExtensions (file:///opt/quarto/bin/quarto.js:85942:104)
     at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85806:25)
-    at async projectExtensionsConfigResolver (file:///opt/quarto/bin/quarto.js:126189:33)
-    at async resolveProjectConfig (file:///opt/quarto/bin/quarto.js:126015:5)
+    at async resolveEngineExtensions (file:///opt/quarto/bin/quarto.js:126277:23)
+    at async resolveProjectConfig (file:///opt/quarto/bin/quarto.js:126042:25)
     at async projectContext (file:///opt/quarto/bin/quarto.js:125778:20)
     at async render (file:///opt/quarto/bin/quarto.js:137315:29)
     at async file:///opt/quarto/bin/quarto.js:137620:24

@@ -1,0 +1,25 @@
+(ERROR) The extension Clip is incompatible with this quarto version.
+
+Extension requires: >=1.12.1
+Quarto version: 1.11.9
+
+Stack trace:
+    at validateExtension (file:///opt/quarto/bin/quarto.js:86267:11)
+    at readExtension (file:///opt/quarto/bin/quarto.js:86433:3)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86042:27)
+    at async loadExtensions (file:///opt/quarto/bin/quarto.js:85942:104)
+    at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85806:25)
+    at async resolveEngineExtensions (file:///opt/quarto/bin/quarto.js:126277:23)
+    at async resolveProjectConfig (file:///opt/quarto/bin/quarto.js:126042:25)
+    at async projectContext (file:///opt/quarto/bin/quarto.js:125778:20)
+    at async render (file:///opt/quarto/bin/quarto.js:137315:29)
+    at async file:///opt/quarto/bin/quarto.js:137620:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137448:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16906:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16783:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:183993:5)
+    at async file:///opt/quarto/bin/quarto.js:184022:5
+    at async file:///opt/quarto/bin/quarto.js:183876:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183878:5)
+    at async file:///opt/quarto/bin/quarto.js:184015:3
+
