@@ -45,13 +45,12 @@ Error resolving header-includes- unable to open file /usepackage{tikz}
 
 Rc files read (in order):
   NONE
-Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: This is Latexmk, John Collins, 25 November 2026. Version 4.90.
 
 No existing .aux file, so I'll make a simple one, and require run of *latex.
 
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
-
 Category 'other':
   Rerun of 'pdflatex' forced or previously required:
     Reason or flag: 'Initial setup'
@@ -71,7 +70,7 @@ entering extended mode
 (./source.tex
 
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
 
 ! LaTeX Error: File `standalone.cls' not found.
 
@@ -112,7 +111,7 @@ Latexmk: Sometimes, the -f option can be used to get latexmk
   latexmk after you've corrected the files.
 
 [ERROR] Imagify: LaTeX compilation failed.
-Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-quarto//:/tmp/quarto-session6ee0c5e4b8d8eb74/566605e0a3d6136e//:/home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
+Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/example-quarto//:/tmp/quarto-sessiond7caf9d7588877e4/7316130596d3d849//:/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
 LaTeX source code:
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
@@ -208,14 +207,14 @@ q1 -- q2 -- q3; % make these edges plain
 
 \end{document}
 LaTeX log:
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.15)  15 NOV 2026 22:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 14:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **source.tex
 (./source.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
 
 ! LaTeX Error: File `standalone.cls' not found.
 
@@ -232,10 +231,10 @@ l.7 \usepackage
 
  
 Here is how much of TeX's memory you used:
- 31 strings out of 468915
- 658 string characters out of 5454041
- 438368 words of memory out of 5000000
- 29345 multiletter control sequences out of 15000+600000
+ 31 strings out of 468826
+ 658 string characters out of 5451840
+ 440658 words of memory out of 5000000
+ 29434 multiletter control sequences out of 15000+600000
  628489 words of font info for 40 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  19i,0n,29p,105b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -244,13 +243,13 @@ Here is how much of TeX's memory you used:
 
 Rc files read (in order):
   NONE
-Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: This is Latexmk, John Collins, 25 November 2026. Version 4.90.
 
 No existing .aux file, so I'll make a simple one, and require run of *latex.
 
 Latexmk: applying rule 'pdflatex'...
-
 Rule 'pdflatex':  Reasons for rerun
+
 Category 'other':
   Rerun of 'pdflatex' forced or previously required:
     Reason or flag: 'Initial setup'
@@ -270,7 +269,7 @@ entering extended mode
 (./source.tex
 
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
 
 ! LaTeX Error: File `standalone.cls' not found.
 
@@ -278,7 +277,6 @@ Type X to quit or <RETURN> to proceed,
 or enter new name. (Default extension: cls)
 
 Enter file name: 
-
 ! Emergency stop.
 <read *> 
          
@@ -299,6 +297,7 @@ Latexmk: Missing input file 'standalone.cls' message in .log file:
 Latexmk: Errors, so I did not complete making targets
 
 Collected error summary (may duplicate other messages):
+
   pdflatex: Command for 'pdflatex' gave return code 1
       Refer to 'source.log' and/or above output for details
 
@@ -312,7 +311,7 @@ Latexmk: Sometimes, the -f option can be used to get latexmk
   latexmk after you've corrected the files.
 
 [ERROR] Imagify: LaTeX compilation failed.
-Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-quarto//:/tmp/quarto-session6ee0c5e4b8d8eb74/566605e0a3d6136e//:/home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
+Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/example-quarto//:/tmp/quarto-sessiond7caf9d7588877e4/7316130596d3d849//:/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
 LaTeX source code:
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
@@ -384,14 +383,14 @@ $
 
 \end{document}
 LaTeX log:
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.15)  15 NOV 2026 22:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 14:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **source.tex
 (./source.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
 
 ! LaTeX Error: File `standalone.cls' not found.
 
@@ -408,10 +407,10 @@ l.7 \usepackage
 
  
 Here is how much of TeX's memory you used:
- 31 strings out of 468915
- 658 string characters out of 5454041
- 438368 words of memory out of 5000000
- 29345 multiletter control sequences out of 15000+600000
+ 31 strings out of 468826
+ 658 string characters out of 5451840
+ 440658 words of memory out of 5000000
+ 29434 multiletter control sequences out of 15000+600000
  628489 words of font info for 40 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  19i,0n,29p,105b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -442,7 +441,7 @@ l.203 \usetikzlibrary
 
 
 
-see /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-quarto/example.log for more information.
+see /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/example-quarto/example.log for more information.
 
 (WARN) Error encountered when rendering files
 

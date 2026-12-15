@@ -1,0 +1,29 @@
+pandoc 
+
+  to: html
+  output-file: enabled-json.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: JSON export, enabled
+  extensions:
+    lua-env:
+      json: true
+      json-file: enabled-json.json
+  
+
+[lua-env] Exported metadata to: enabled-json.json
+
+Output created: _site/enabled-json.html
+
+

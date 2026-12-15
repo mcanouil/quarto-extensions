@@ -1,0 +1,173 @@
+[typst]: Compiling attr-escaping.typ to attr-escaping.pdf...
+warning: unknown font family: helvetica neue
+     ┌─ tests/attr-escaping.typ:1316:11
+     │
+1316 │   set text(..(
+size: base-font-size) + th.body-text-args)
+     │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica
+     ┌─ tests/attr-escaping.typ:1316:11
+     │
+1316 │   set text(..(size: base-font-size) + th.body-text-args)
+     │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: arial
+     ┌─ tests/attr-escaping.typ:1316:11
+     │
+1316 │   set text(..(size: base-font-size) + th.body-text-args)
+     │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica neue
+     ┌─ tests/attr-escaping.typ:1372:40
+     │
+1372 │   show table.cell.where(y: 0): set text(..th.table-header-text-args)
+     │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica
+     ┌─ tests/attr-escaping.typ:1372:40
+     │
+1372 │   show table.cell.where(y: 0): set text(..th.table-header-text-args)
+     │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: arial
+     ┌─ tests/attr-escaping.typ:1372:40
+     │
+1372 │   show table.cell.where(y: 0): set text(..th.table-header-text-args)
+     │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica neue
+     ┌─ tests/attr-escaping.typ:1449:17
+     │
+1449 │         set t
+ext(..th.title-text-args)
+     │                  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica
+     ┌─ tests/attr-escaping.typ:1449:17
+     │
+1449 │         set text(..th.title-text-args)
+     │               
+   ^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: arial
+     ┌─ tests/attr-escaping.typ:1449:17
+     │
+1449 │         set text(..th.tit
+le-text-args)
+     │                  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: helvetica neue
+    ┌─ tests/attr-escaping.typ:656:13
+    │
+656 │         te
+xt(..title-args, title)
+    │              ^^^^^^^^^^^^
+
+warning: unknown font family: helvetica
+    ┌─ tests/attr-escaping.typ:656:13
+    │
+656 │         text(..title-
+args, title)
+    │              ^^^^^^^^^^^^
+
+warning: unknown font family: arial
+    ┌─ tests/attr-escaping.typ:656:13
+   
+ │
+656 │         text(..title-args, title)
+    │    
+          ^^^^^^^^^^^^
+
+warning: unknown font family: helvetica neue
+    ┌─ tests/attr-escaping.typ:758:15
+
+    │
+758 │           text(..(size: 0.9 * bas
+e) + overlay("label-text"), upper
+(label))
+    │                ^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+
+warning: unknown font family: helvetica
+    ┌─ tests/attr-escaping.typ:758:15
+    │
+
+758 │           text(..(size: 0.9 * base) 
++ overlay("label-text"), upper(label))
+
+    │                ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown font family: arial
+
+    ┌─ tests/attr-escaping.typ:758:15
+    │
+758 │           text(..(size: 0.
+9 * base) + overlay("label-text"), upper(l
+abel))
+    │                ^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+warning: unknown font family: helvetica neue
+    ┌─ tests/attr-escaping.typ:761:13
+    │
+761 │         text(..(
+size: scale * base) + overlay("text"), 
+body)
+    │              ^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+
+warning: unknown font family: helvetica
+   
+ ┌─ tests/attr-escaping.typ:761:13
+    │
+761 │         t
+ext(..(size: scale * base) + 
+overlay("text"), body)
+    
+│              ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^
+
+warning: unknown font family: arial
+    ┌─ tests/attr-escaping.typ:761:13
+    │
+761 │ 
+        text(..(size: scale * base) + overl
+ay("text"), body)
+    │              ^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+DONE
+
+
+[typst]: Compiling reject-bad-size.typ to reject-bad-size.pdf...
+error: panicked with: poster size must be "WxH" in inches ("48x36") or one of a0, a1, a2; got "a3"
+    ┌─ tests/reject-bad-size.typ:497:4
+    │
+497 │     panic
+(expected + "; got " + repr(size))
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  while calling `resolve-size` at tests/reject-bad-size.typ:1000:25
+    resolve-size(size, orientation)
+
+
+(ERROR) error: panicked with: poster size must be "WxH" in inches ("48x36") or one of a0, a1, a2; got "a3"
+    ┌─ tests/reject-bad-size.typ:497:4
+    │
+497 │     panic(expected + "; got " + repr(size))
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  while calling `resolve-size` at tests/reject-bad-size.typ:1000:25
+    resolve-size(size, orientation)
+
+
+
+(ERROR) Typst compilation failed
+

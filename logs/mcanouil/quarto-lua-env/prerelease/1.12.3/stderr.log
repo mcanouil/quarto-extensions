@@ -1,0 +1,209 @@
+Cloning into 'repo'...
+pandoc 
+  to: html
+  output-file: enabled-block.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in block context, enabled
+  
+Output created: _site/enabled-block.html
+
+pandoc 
+  to: html
+  output-file: disabled-block.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in block context, disabled
+  extensions:
+    lua-env:
+      enabled: false
+  
+Output created: _site/disabled-block.html
+
+pandoc 
+  to: html
+  output-file: enabled-inline.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in inline context, enabled
+  
+Output created: _site/enabled-inline.html
+
+pandoc 
+  to: html
+  output-file: meta-version.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Quarto version through the meta shortcode
+  
+[33mWARNING (/opt/quarto/share/filters/main.lua:19352) Unsupported type 'List' for key lua-env.quarto.version in a meta shortcode.
+[39mOutput created: _site/meta-version.html
+
+pandoc 
+  to: html
+  output-file: disabled-json.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: JSON export, disabled
+  extensions:
+    lua-env:
+      enabled: false
+      json: true
+      json-file: disabled-json.json
+  
+Output created: _site/disabled-json.html
+
+pandoc 
+  to: html
+  output-file: enabled-json.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: JSON export, enabled
+  extensions:
+    lua-env:
+      json: true
+      json-file: enabled-json.json
+  
+[lua-env] Exported metadata to: enabled-json.json
+Output created: _site/enabled-json.html
+
+pandoc 
+  to: html
+  output-file: no-arguments.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode without arguments
+  
+(E) [lua-env] The "lua-env" shortcode needs its "variable" argument.
+Output created: no-arguments.html
+
+pandoc 
+  to: html
+  output-file: missing-variable.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode with a variable that does not exist
+  
+(W) [lua-env] Variable 'quarto.nope' not found in lua-env metadata.
+Output created: _site/missing-variable.html
+
+pandoc 
+  to: html
+  output-file: disabled-inline.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in inline context, disabled
+  extensions:
+    lua-env:
+      enabled: false
+  
+Output created: _site/disabled-inline.html
+
+pandoc 
+  to: html
+  output-file: example.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: lua-env Example
+  subtitle: Quarto Extension
+  author:
+    - name: Mickaël CANOUIL, _Ph.D._
+      orcid: 0000-0002-3396-4549
+      url: https://mickael.canouil.fr
+  extensions:
+    lua-env:
+      json: false
+  
+Output created: example.html
+

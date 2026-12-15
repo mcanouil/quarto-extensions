@@ -1,7 +1,7 @@
 Cloning into 'repo'...
 pandoc 
   to: latex
-  output-file: example_markdown_tables.tex
+  output-file: example_table_cell_styling.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -103,7 +103,7 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example_markdown_tables.pdf
+Output created: example_table_cell_styling.pdf
 
 pandoc 
   to: latex
@@ -160,7 +160,7 @@ Output created: example_tables_frontmatter_configured.pdf
 
 pandoc 
   to: latex
-  output-file: example_grid_tables.tex
+  output-file: example_markdown_tables.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -201,7 +201,7 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example_grid_tables.pdf
+Output created: example_markdown_tables.pdf
 
 pandoc 
   to: latex
@@ -283,60 +283,49 @@ running lualatex - 2
 Output created: example_data_classification_label.pdf
 
 pandoc 
-  to: html
-  output-file: configuration.html
+  to: latex
+  output-file: example_grid_tables.tex
   standalone: true
-  title-prefix: TeXnative
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
+  pdf-engine: lualatex
+  variables:
+    graphics: true
+    tables: true
+  default-image-extension: pdf
+  toc: false
   
 metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  theme:
-    light:
-      - cosmo
-      - theme.scss
-    dark:
-      - cosmo
-      - theme-dark.scss
-  code-copy: true
-  title: Configuration Reference
+  block-headings: true
+  toc-title: Contents
+  cover_page: true
+  letterhead: false
+  dark_background: false
+  urlcolor: magenta
+  linkcolor: magenta
+  colorlinks: true
+  page_numbers: true
+  paragraph_numbers: false
+  papersize: a4
+  disable_justify: true
+  geometry:
+    - top=60mm
+  letterhead_img: bgwhite.jpg
+  letterhead_img_darkbg: bgdark.jpg
+  cover_illustration_img: cover-ill.png
+  cover_illustration_img_darkbg: cover-ill.png
+  classoption: table
   
-Output created: _site/configuration.html
 
-pandoc 
-  to: html
-  output-file: table-formatting.html
-  standalone: true
-  title-prefix: TeXnative
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
+Rendering PDF
+running lualatex - 1
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
   
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  theme:
-    light:
-      - cosmo
-      - theme.scss
-    dark:
-      - cosmo
-      - theme-dark.scss
-  code-copy: true
-  title: Table Formatting
+running lualatex - 2
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
   
-Output created: _site/table-formatting.html
+
+Output created: example_grid_tables.pdf
 
 pandoc 
   to: html
@@ -368,7 +357,7 @@ Output created: _site/data-classification-label.html
 
 pandoc 
   to: html
-  output-file: letterhead.html
+  output-file: table-formatting.html
   standalone: true
   title-prefix: TeXnative
   section-divs: true
@@ -390,9 +379,65 @@ metadata
       - cosmo
       - theme-dark.scss
   code-copy: true
-  title: Letterhead
+  title: Table Formatting
   
-Output created: _site/letterhead.html
+Output created: _site/table-formatting.html
+
+pandoc 
+  to: html
+  output-file: configuration.html
+  standalone: true
+  title-prefix: TeXnative
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme.scss
+    dark:
+      - cosmo
+      - theme-dark.scss
+  code-copy: true
+  title: Configuration Reference
+  
+Output created: _site/configuration.html
+
+pandoc 
+  to: html
+  output-file: cover-page.html
+  standalone: true
+  title-prefix: TeXnative
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme.scss
+    dark:
+      - cosmo
+      - theme-dark.scss
+  code-copy: true
+  title: Cover Page
+  
+Output created: _site/cover-page.html
 
 pandoc 
   to: html
@@ -424,6 +469,34 @@ Output created: _site/index.html
 
 pandoc 
   to: html
+  output-file: letterhead.html
+  standalone: true
+  title-prefix: TeXnative
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme.scss
+    dark:
+      - cosmo
+      - theme-dark.scss
+  code-copy: true
+  title: Letterhead
+  
+Output created: _site/letterhead.html
+
+pandoc 
+  to: html
   output-file: getting-started.html
   standalone: true
   title-prefix: TeXnative
@@ -449,34 +522,6 @@ metadata
   title: Getting Started
   
 Output created: _site/getting-started.html
-
-pandoc 
-  to: html
-  output-file: cover-page.html
-  standalone: true
-  title-prefix: TeXnative
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  theme:
-    light:
-      - cosmo
-      - theme.scss
-    dark:
-      - cosmo
-      - theme-dark.scss
-  code-copy: true
-  title: Cover Page
-  
-Output created: _site/cover-page.html
 
 pandoc 
   to: latex
@@ -570,49 +615,4 @@ running lualatex - 2
   
 
 Output created: template.pdf
-
-pandoc 
-  to: latex
-  output-file: example_table_cell_styling.tex
-  standalone: true
-  pdf-engine: lualatex
-  variables:
-    graphics: true
-    tables: true
-  default-image-extension: pdf
-  toc: false
-  
-metadata
-  block-headings: true
-  toc-title: Contents
-  cover_page: true
-  letterhead: false
-  dark_background: false
-  urlcolor: magenta
-  linkcolor: magenta
-  colorlinks: true
-  page_numbers: true
-  paragraph_numbers: false
-  papersize: a4
-  disable_justify: true
-  geometry:
-    - top=60mm
-  letterhead_img: bgwhite.jpg
-  letterhead_img_darkbg: bgdark.jpg
-  cover_illustration_img: cover-ill.png
-  cover_illustration_img_darkbg: cover-ill.png
-  classoption: table
-  
-
-Rendering PDF
-running lualatex - 1
-  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
-   restricted system commands enabled.
-  
-running lualatex - 2
-  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
-   restricted system commands enabled.
-  
-
-Output created: example_table_cell_styling.pdf
 

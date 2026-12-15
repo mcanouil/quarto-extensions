@@ -1,0 +1,44 @@
+Dependency source policy check passed for mcanouil/quarto-collapse-output.
+Dependency install phase for mcanouil/quarto-collapse-output: renv.lock uv.lock
+Installing R dependencies from renv.lock for mcanouil/quarto-collapse-output.
+# Bootstrapping renv 1.2.3 ---------------------------------------------------
+- Downloading renv ... OK
+- Installing renv  ... OK
+
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+The following required system packages are not installed:
+- pandoc  [required by knitr, rmarkdown]
+The R packages depending on these system packages may fail to install.
+
+An administrator can install these packages with:
+- sudo apt install pandoc
+
+The following package(s) will be updated:
+
+# Repository -----------------------------------------------------------------
+- bslib       [0.12.0 -> 0.11.0]
+- knitr       [1.52 -> 1.51]
+- rmarkdown   [2.32 -> 2.31]
+- sass        [0.5.0 -> 0.4.10]
+- tinytex     [0.62 -> 0.60]
+- xfun        [0.63 -> 0.60]
+
+# Downloading packages -------------------------------------------------------
+[?25l  (0/6) Downloading: xfun, knitr, rmarkdown, tinytex, ...                                                                                                       y tinytex 0.60                             [151 kB in 0.27s]
+  (1/6) Downloading: xfun, knitr, rmarkdown, sass, ...                                                                                                          y xfun 0.60                                [656 kB in 0.28s]
+  (2/6) Downloading: knitr, rmarkdown, sass, bslib                                                                                                              y knitr 1.51                               [1.1 MB in 0.28s]
+  (3/6) Downloading: rmarkdown, sass, bslib                                                                                                                     y rmarkdown 2.31                           [2.7 MB in 0.29s]
+  (4/6) Downloading: sass, bslib                                                                                                                                y bslib 0.11.0                             [6.2 MB in 0.31s]
+  (5/6) Downloading: sass                                                                                                                                       y sass 0.4.10                              [2.5 MB in 0.32s]
+                                                                                Successfully downloaded 6 packages in 0.57 seconds.
+
+# Installing packages --------------------------------------------------------
+                                                                                y sass 0.4.10                              [installed binary]
+                                                                                y xfun 0.60                                [installed binary]
+                                                                                y bslib 0.11.0                             [installed binary]
+                                                                                y knitr 1.51                               [installed binary]
+                                                                                y tinytex 0.60                             [installed binary]
+                                                                                y rmarkdown 2.31                           [installed binary]
+Successfully installed 6 packages in 2.7 seconds.
+[?25hInstalling Python dependencies for mcanouil/quarto-collapse-output.

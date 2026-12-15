@@ -18,9 +18,9 @@ gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include   
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c timezone.c -o timezone.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c utils.c -o utils.o
 gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o warp.so boundary.o change.o coercion.o date.o distance.o divmod.o get.o init.o timezone.o utils.o -L/opt/R/4.6.2/lib/R/lib -lR
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c altrep.c -o altrep.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c init.c -o init.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o vecvec.so altrep.o init.o -L/opt/R/4.6.2/lib/R/lib -lR
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c vecvec.c -o vecvec.o
+gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o vecvec.so init.o vecvec.o -L/opt/R/4.6.2/lib/R/lib -lR
 Running configure script
 -latomic linker flag not needed.
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -DSTRICT_R_HEADERS -DRCPP_NO_MODULES  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o

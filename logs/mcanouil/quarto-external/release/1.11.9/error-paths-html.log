@@ -1,0 +1,33 @@
+
+
+pandoc 
+
+  to: html
+  output-file: error-paths.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Error paths
+  
+
+(E) [external] The "external" shortcode needs its "file" argument.
+
+(E) [external] Line range 'L9-12' is empty in 'included.md'. Check that the file has at least 12 lines and that start <= end.
+
+(E) [external] Section or div '#nope' not found in 'included.md'. Please check that the identifier matches a header or div in the file, or use '#L<start>-<end>' for a line range.
+
+(W) [external] Only markdown files (.md, .markdown, .qmd) are supported. The file 'run.sh' will not be included.
+
+Output created: _site/error-paths.html
+
+

@@ -1,4 +1,47 @@
 Cloning into 'repo'...
+
+pandoc 
+  to: html
+  output-file: _disabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Disabled fixture
+  extensions:
+    remember:
+      enabled: false
+  
+
+Output created: _disabled-fixture.html
+
+
+pandoc 
+  to: html
+  output-file: _enabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Enabled fixture
+  
+
+Output created: _enabled-fixture.html
+
 pandoc 
   to: html
   output-file: example.html
@@ -35,7 +78,7 @@ Output created: example.html
 pandoc 
   to: revealjs
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/example-revealjs.html
+    /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/example-revealjs.html
   standalone: true
   embed-resources: true
   wrap: none

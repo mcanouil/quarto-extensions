@@ -2,45 +2,45 @@ Cloning into 'repo'...
 Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
 Creating virtual environment at: .venv
 Activate with: source .venv/bin/activate
-Resolved 145 packages in 0.89ms
-Downloading hf-xet (4.3MiB)
-Downloading pydantic-core (2.0MiB)
-Downloading jedi (4.7MiB)
-Downloading babel (9.7MiB)
-Downloading notebook (5.3MiB)
-Downloading brotli (1.4MiB)
-Downloading jupyterlab (16.4MiB)
-Downloading pygments (1.2MiB)
+Resolved 145 packages in 1ms
 Downloading ruff (9.8MiB)
-Downloading widgetsnbextension (2.1MiB)
-Downloading numpy (15.9MiB)
+Downloading babel (9.7MiB)
 Downloading pillow (6.6MiB)
-Downloading pyrefly (13.7MiB)
+Downloading jedi (4.7MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading hf-xet (4.3MiB)
+Downloading numpy (15.9MiB)
 Downloading pandas (10.5MiB)
+Downloading widgetsnbextension (2.1MiB)
+Downloading pyrefly (13.7MiB)
 Downloading gradio (29.8MiB)
-Downloading debugpy (3.8MiB)
-Downloading ty (12.8MiB)
 Downloading plotly (8.6MiB)
+Downloading jupyterlab (16.4MiB)
+Downloading ty (12.8MiB)
+Downloading brotli (1.4MiB)
+Downloading debugpy (3.8MiB)
+Downloading notebook (5.3MiB)
+Downloading pygments (1.2MiB)
  Downloaded pygments
  Downloaded brotli
- Downloaded pydantic-core
  Downloaded widgetsnbextension
- Downloaded debugpy
+ Downloaded pydantic-core
  Downloaded hf-xet
- Downloaded jedi
+ Downloaded debugpy
  Downloaded notebook
  Downloaded pillow
+ Downloaded jedi
  Downloaded plotly
- Downloaded babel
  Downloaded ruff
+ Downloaded babel
  Downloaded pandas
- Downloaded pyrefly
  Downloaded ty
+ Downloaded pyrefly
  Downloaded numpy
- Downloaded gradio
  Downloaded jupyterlab
-Prepared 138 packages in 1.33s
-Installed 138 packages in 3.24s
+ Downloaded gradio
+Prepared 137 packages in 1.24s
+Installed 138 packages in 4.07s
  + annotated-doc==0.0.5
  + annotated-types==0.8.0
  + anyio==4.15.1
@@ -179,51 +179,48 @@ Installed 138 packages in 3.24s
  + webencodings==0.6.1
  + websocket-client==1.9.2
  + widgetsnbextension==4.0.16
-Resolved 80 packages in 828ms
+Resolved 79 packages in 682ms
    Building lzstring==1.0.4
-Downloading kiwisolver (1.4MiB)
-Downloading fonttools (5.2MiB)
-Downloading aiohttp (1.8MiB)
-Downloading matplotlib (9.4MiB)
-Downloading shiny (3.9MiB)
 Downloading black (2.0MiB)
-Downloading libsass (9.0MiB)
- Downloaded kiwisolver
- Downloaded aiohttp
+Downloading fonttools (6.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading shiny (3.2MiB)
+Downloading aiohttp (1.8MiB)
+Downloading kiwisolver (1.4MiB)
  Downloaded black
+ Downloaded aiohttp
+ Downloaded kiwisolver
  Downloaded shiny
  Downloaded fonttools
-      Built lzstring==1.0.4
  Downloaded matplotlib
- Downloaded libsass
-Prepared 37 packages in 303ms
+      Built lzstring==1.0.4
+Prepared 33 packages in 292ms
 Uninstalled 1 package in 2ms
-Installed 38 packages in 134ms
+Installed 37 packages in 211ms
  + aiohappyeyeballs==2.7.1
  + aiohttp==3.14.5
  + aiosignal==1.4.0
  + appdirs==1.4.4
- + asgiref==3.13.0
- + black==26.10.1
+ + asgiref==3.14.0
+ + black==26.12.0
  + chevron==0.14.0
  + contourpy==1.4.0
  + cycler==0.12.1
  + entrypoints==0.4.2
- + fonttools==4.68.0
+ + fonttools==4.69.1
  + frozenlist==1.8.0
  + future==1.0.0
  + htmltools==0.7.0
  + kiwisolver==1.5.1
- + libsass==0.23.0
- + linkify-it-py==2.2.0
+ + linkify-it-py==2.2.1
  + lzstring==1.0.4
  + matplotlib==3.11.2
  + mdit-py-plugins==0.7.0
  + multidict==7.2.1
  + mypy-extensions==1.2.0
  - narwhals==2.25.0
- + narwhals==2.28.0
- + opentelemetry-api==1.45.2
+ + narwhals==2.31.0
+ + opentelemetry-api==1.46.1
  + papermill==2.7.0
  + pathspec==1.1.1
  + propcache==0.5.4
@@ -231,115 +228,13 @@ Installed 38 packages in 134ms
  + pytokens==0.4.1
  + questionary==2.1.1
  + setuptools==84.2.1
- + shiny==1.9.0
- + shinychat==0.7.2
- + shinylive==0.8.13
+ + shiny==1.10.1
+ + shinychat==0.8.0
+ + shinylive==0.9.0
  + tenacity==9.2.1
  + watchfiles==1.3.0
  + websockets==17.4
  + yarl==1.25.1
-pandoc 
-  to: html
-  output-file: filter-records.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Filter Records
-  description: Filter an editable Pandas data frame with a Gradio dropdown.
-  
-Output created: ../../_site/playground/tabular/filter-records.html
-
-pandoc 
-  to: html
-  output-file: transpose-matrix.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Transpose Matrix
-  description: Transpose an editable numeric matrix with NumPy.
-  
-Output created: ../../_site/playground/tabular/transpose-matrix.html
-
-pandoc 
-  to: html
-  output-file: kinematics.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Kinematics
-  description: Connect two sliders to a Gradio line plot of projectile motion.
-  
-Output created: ../../_site/playground/tabular/kinematics.html
-
 pandoc 
   to: html
   output-file: index.html
@@ -351,7 +246,7 @@ pandoc
   default-image-extension: png
   toc: true
   css:
-    - ../styles.css
+    - styles.css
   
 metadata
   document-css: false
@@ -364,425 +259,11 @@ metadata
     sidebar-width: 300px
     body-width: 800px
     margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Example Gallery
-  description: Run and edit text, media, data, layout, chat, and model examples in the browser.
+  image: /public/quarto-gradio-bg.png
+  title: Build Gradio apps into Quarto pages
+  description: quarto-gradio runs embedded Python Gradio apps in the reader's browser from static HTML documents.
   
-Output created: ../_site/playground/index.html
-
-pandoc 
-  to: html
-  output-file: tabbed-interface.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Tabbed Interface
-  description: Group two interfaces and a chat app in one Gradio TabbedInterface.
-  
-Output created: ../../_site/playground/design/tabbed-interface.html
-
-pandoc 
-  to: html
-  output-file: layouts.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Layouts
-  description: Compose Gradio rows, columns, tabs, and an accordion in one app.
-  
-Output created: ../../_site/playground/design/layouts.html
-
-pandoc 
-  to: html
-  output-file: sentence-builder.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Sentence Builder
-  description: Combine several Gradio input components into one generated sentence.
-  
-Output created: ../../_site/playground/text/sentence-builder.html
-
-pandoc 
-  to: html
-  output-file: diff-texts.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Diff Texts
-  description: Compare two strings and display additions and removals with Gradio HighlightedText.
-  
-Output created: ../../_site/playground/text/diff-texts.html
-
-pandoc 
-  to: html
-  output-file: sentiment-analysis.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-    requirements:
-      - transformers-js-py==0.19.10
-  title: Sentiment Analysis
-  description: Download a Transformers.js sentiment model and run it through a Python pipeline.
-  
-Output created: ../../_site/playground/transformers/sentiment-analysis.html
-
-pandoc 
-  to: html
-  output-file: chatbot-with-tools.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Tool Status Messages
-  description: Simulate tool progress, failure, and success metadata in a Gradio chatbot.
-  
-Output created: ../../_site/playground/chatbots/chatbot-with-tools.html
-
-pandoc 
-  to: html
-  output-file: chatbot-with-artifacts.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Chatbot with Artifacts
-  description: Render a code artifact beside a Gradio chat response.
-  
-Output created: ../../_site/playground/chatbots/chatbot-with-artifacts.html
-
-pandoc 
-  to: html
-  output-file: streaming-chatbot.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Streaming Chatbot
-  description: Yield partial chat responses from a Python generator.
-  
-Output created: ../../_site/playground/chatbots/streaming-chatbot.html
-
-pandoc 
-  to: html
-  output-file: chatbot.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Chatbot
-  description: Build a minimal synchronous Gradio ChatInterface.
-  
-Output created: ../../_site/playground/chatbots/chatbot.html
-
-pandoc 
-  to: html
-  output-file: generate-tone.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Generate Tone
-  description: Generate an audio waveform from note, octave, and duration controls.
-  
-Output created: ../../_site/playground/media/generate-tone.html
-
-pandoc 
-  to: html
-  output-file: sepia-filter.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Sepia Filter
-  description: Apply a NumPy color transform to an image in the browser.
-  
-Output created: ../../_site/playground/media/sepia-filter.html
-
-pandoc 
-  to: html
-  output-file: video-identity.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  subtitle: Runnable examples for the frozen Gradio Lite 5.45.0 browser runtime.
-  gradio:
-    attributes:
-      playground: true
-      layout: vertical
-  title: Video Identity
-  description: Pass an uploaded video through a Gradio app without changing it.
-  
-Output created: ../../_site/playground/media/video-identity.html
+Output created: _site/index.html
 
 pandoc 
   to: html
@@ -814,36 +295,6 @@ metadata
   search: false
   
 Output created: _site/404.html
-
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  image: /public/quarto-gradio-bg.png
-  title: Build Gradio apps into Quarto pages
-  description: quarto-gradio runs embedded Python Gradio apps in the reader's browser from static HTML documents.
-  
-Output created: _site/index.html
 
 pandoc 
   to: html
@@ -902,122 +353,6 @@ metadata
   description: Understand the frozen Gradio Lite runtime, browser execution, network access, packages, and security boundaries.
   
 Output created: ../../_site/concepts/runtime/index.html
-
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  title: Configuration Reference
-  description: Exact defaults, scope, precedence, and emitted behavior for quarto-gradio document metadata and cell options.
-  
-Output created: ../_site/reference/index.html
-
-pandoc 
-  to: html
-  output-file: troubleshooting.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  title: Troubleshooting
-  description: Diagnose Quarto render failures, missing apps, worker startup errors, package failures, and deployment problems.
-  
-Output created: ../_site/reference/troubleshooting.html
-
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  title: Publish to Static Hosting
-  description: Render quarto-gradio pages as static files and deploy them with the extension assets they require.
-  
-Output created: ../../_site/guide/publish/index.html
-
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  title-prefix: quarto-gradio
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  css:
-    - ../styles.css
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  title: Guides
-  description: Complete authoring, integration, styling, and publishing tasks with quarto-gradio.
-  
-Output created: ../_site/guide/index.html
 
 pandoc 
   to: html
@@ -1096,10 +431,105 @@ metadata
     sidebar-width: 300px
     body-width: 800px
     margin-width: 200px
-  title: Use Reveal.js
-  description: Place an embedded Gradio app on a Quarto Reveal.js slide and verify it during presentation navigation.
+  title: Define Multiple Apps
+  description: Use launch cells to split one Quarto document into several isolated Gradio apps.
   
-Output created: ../../_site/guide/use-with-revealjs/index.html
+Output created: ../../_site/guide/define-multiple-apps/index.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: quarto-gradio
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  css:
+    - ../../styles.css
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  code-copy: true
+  theme: darkly
+  grid:
+    sidebar-width: 300px
+    body-width: 800px
+    margin-width: 200px
+  title: Match Document Styles
+  description: Choose the embedded app color mode and understand the CSS boundary between Quarto and Gradio.
+  
+Output created: ../../_site/guide/customize-styles/index.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: quarto-gradio
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  css:
+    - ../styles.css
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  code-copy: true
+  theme: darkly
+  grid:
+    sidebar-width: 300px
+    body-width: 800px
+    margin-width: 200px
+  title: Guides
+  description: Complete authoring, integration, styling, and publishing tasks with quarto-gradio.
+  
+Output created: ../_site/guide/index.html
+
+pandoc 
+  to: revealjs
+  output-file: reveal-gradio-lite-minimal.html
+  standalone: true
+  title-prefix: quarto-gradio
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1050
+  height: 700
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  search: false
+  theme: dark
+  slideNumber: true
+  
+Output created: ../../_site/guide/use-with-revealjs/reveal-gradio-lite-minimal.html
 
 pandoc 
   to: revealjs
@@ -1144,43 +574,6 @@ metadata
 Output created: ../../_site/guide/use-with-revealjs/reveal-gradio-lite.html
 
 pandoc 
-  to: revealjs
-  output-file: reveal-gradio-lite-minimal.html
-  standalone: true
-  title-prefix: quarto-gradio
-  wrap: none
-  default-image-extension: png
-  html-math-method:
-    method: mathjax
-    url: >-
-      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
-  slide-level: 2
-  
-metadata
-  link-citations: true
-  width: 1050
-  height: 700
-  margin: 0.1
-  center: false
-  navigationMode: linear
-  controlsLayout: edges
-  controlsTutorial: false
-  hash: true
-  history: true
-  hashOneBasedIndex: false
-  fragmentInURL: false
-  transition: none
-  backgroundTransition: none
-  pdfSeparateFragments: false
-  lang: en
-  auto-stretch: true
-  search: false
-  theme: dark
-  slideNumber: true
-  
-Output created: ../../_site/guide/use-with-revealjs/reveal-gradio-lite-minimal.html
-
-pandoc 
   to: html
   output-file: index.html
   standalone: true
@@ -1204,39 +597,34 @@ metadata
     sidebar-width: 300px
     body-width: 800px
     margin-width: 200px
-  title: Match Document Styles
-  description: Choose the embedded app color mode and understand the CSS boundary between Quarto and Gradio.
+  title: Use Reveal.js
+  description: Place an embedded Gradio app on a Quarto Reveal.js slide and verify it during presentation navigation.
   
-Output created: ../../_site/guide/customize-styles/index.html
+Output created: ../../_site/guide/use-with-revealjs/index.html
+
+
+Starting python3 kernel...[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Done
+
+Executing '_install-module-via-requirements.quarto_ipynb'
+  Cell 1/1: ''...Done
 
 pandoc 
   to: html
-  output-file: index.html
+  output-file: _install-module-via-requirements.html
   standalone: true
-  title-prefix: quarto-gradio
   section-divs: true
   html-math-method: mathjax
   wrap: none
   default-image-extension: png
-  toc: true
-  css:
-    - ../../styles.css
   
 metadata
   document-css: false
   link-citations: true
   date-format: long
   lang: en
-  code-copy: true
-  theme: darkly
-  grid:
-    sidebar-width: 300px
-    body-width: 800px
-    margin-width: 200px
-  title: Define Multiple Apps
-  description: Use launch cells to split one Quarto document into several isolated Gradio apps.
   
-Output created: ../../_site/guide/define-multiple-apps/index.html
+Output created: _install-module-via-requirements.html
 
 
 Starting python3 kernel...[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.

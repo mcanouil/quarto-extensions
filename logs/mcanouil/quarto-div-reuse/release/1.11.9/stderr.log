@@ -1,5 +1,50 @@
 Cloning into 'repo'...
 pandoc 
+  to: html
+  output-file: _disabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Disabled fixture
+  extensions:
+    div-reuse:
+      enabled: false
+      vars:
+        who: Ada
+  
+Output created: _disabled-fixture.html
+
+pandoc 
+  to: html
+  output-file: _enabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Enabled fixture
+  extensions:
+    div-reuse:
+      vars:
+        who: Ada
+  
+Output created: _enabled-fixture.html
+
+pandoc 
   to: beamer
   output-file: example.tex
   standalone: true
@@ -44,7 +89,7 @@ Output created: div-reuse-beamer.pdf
 pandoc 
   to: docx
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/div-reuse-docx.docx
+    /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/div-reuse-docx.docx
   default-image-extension: png
   
 metadata
@@ -157,7 +202,7 @@ Output created: div-reuse-latex.pdf
 pandoc 
   to: pptx
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/div-reuse-pptx.pptx
+    /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/div-reuse-pptx.pptx
   default-image-extension: png
   
 metadata
@@ -180,7 +225,7 @@ Output created: div-reuse-pptx.pptx
 pandoc 
   to: revealjs
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/div-reuse-revealjs.html
+    /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/div-reuse-revealjs.html
   standalone: true
   embed-resources: true
   wrap: none

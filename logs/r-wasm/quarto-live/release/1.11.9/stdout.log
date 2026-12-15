@@ -243,9 +243,9 @@ set LDFLAGS=-L/usr/local/lib
 -- Looking for __cplusplus - found
 -- Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 JVM) 
 -- Could NOT find Java (missing: Java_JAVA_EXECUTABLE Java_JAR_EXECUTABLE Java_JAVAC_EXECUTABLE Java_JAVAH_EXECUTABLE Java_JAVADOC_EXECUTABLE) (Required is at least version "1.5")
--- Configuring done (1.6s)
+-- Configuring done (1.8s)
 -- Generating done (0.0s)
--- Build files have been written to: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt-build
+-- Build files have been written to: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt-build
 [  2%] Generating nlopt.hpp
 [  2%] Built target generate-cpp
 [  4%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/direct_wrap.c.o
@@ -300,17 +300,17 @@ set LDFLAGS=-L/usr/local/lib
 [100%] Built target nlopt
 Install the project...
 -- Install configuration: "Release"
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/pkgconfig/nlopt.pc
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/include/nlopt.h
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/include/nlopt.hpp
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/libnlopt.a
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/share/man/man3/nlopt.3
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/share/man/man3/nlopt_minimize.3
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/share/man/man3/nlopt_minimize_constrained.3
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends.cmake
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends-release.cmake
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfig.cmake
--- Installing: /tmp/RtmpijzGxe/R.INSTALL9d0739eb5d5/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfigVersion.cmake
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/pkgconfig/nlopt.pc
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/include/nlopt.h
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/include/nlopt.hpp
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/libnlopt.a
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/share/man/man3/nlopt.3
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/share/man/man3/nlopt_minimize.3
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/share/man/man3/nlopt_minimize_constrained.3
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends.cmake
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends-release.cmake
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfig.cmake
+-- Installing: /tmp/RtmpTpP6kU/R.INSTALL9d06b1da1c4/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfigVersion.cmake
 Moving nlopt/lib to nlopt/lib
 Copying headers found in src/nlopt/include into inst/include
 configure: creating ./config.status
@@ -319,10 +319,31 @@ g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr/local/include    -fpic  -g -O2  -c init_nloptr.c -o init_nloptr.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr/local/include    -fpic  -g -O2  -c nloptr.c -o nloptr.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o nloptr.so dummy.o init_nloptr.o nloptr.o -llapack -lblas -lgfortran -lm -lquadmath nlopt/lib/libnlopt.a -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c RcppEigen.cpp -o RcppEigen.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c fastLm.cpp -o fastLm.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o RcppEigen.so RcppEigen.o RcppExports.o fastLm.o -llapack -lblas -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether g++ -std=gnu++20 accepts -g... yes
+checking for g++ -std=gnu++20 option to enable C++11 features... -std=gnu++11
+checking how to run the C++ preprocessor... g++ -std=gnu++20 -std=gnu++11 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether g++ -std=gnu++20 -std=gnu++11 accepts -g... (cached) yes
+checking for g++ -std=gnu++20 -std=gnu++11 option to enable C++11 features... (cached) -std=gnu++11
+checking what system we are on... running Linux on x86_64
+checking whether we have a suitable tempdir... /tmp
+checking whether on Linux... yes
+checking whether R CMD SHLIB can already compile OpenMP programs... yes
+checking whether on macOS... no
+checking whether .git/ exists... no, consider adding '-Wno-ignored-attributes -Wno-maybe-uninitialized' to ~/.R/Makevars
+checking for OpenMP... found and suitable
+configure: creating ./config.status
+config.status: creating src/Makevars
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c RcppEigen.cpp -o RcppEigen.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c fastLm.cpp -o fastLm.o
+g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o RcppEigen.so RcppEigen.o RcppExports.o fastLm.o -fopenmp -llapack -lblas -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
 No man pages found in package  'fontBitstreamVera' 
 No man pages found in package  'fontLiberation' 
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ilibxlsxwriter/include -DUSE_R_LANG  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c write_xlsx.c -o write_xlsx.o
@@ -384,6 +405,10 @@ g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o sourcetool
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c repel_boxes.cpp -o repel_boxes.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o ggrepel.so RcppExports.o repel_boxes.o -L/opt/R/4.6.2/lib/R/lib -lR
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c read.c -o read.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c reg.c -o reg.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c write.c -o write.o
+gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o jpeg.so read.o reg.o write.o -ljpeg -L/opt/R/4.6.2/lib/R/lib -lR
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include  -I/usr/local/include    -fpic  -g -O2  -c coredata.c -o coredata.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include  -I/usr/local/include    -fpic  -g -O2  -c init.c -o init.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include  -I/usr/local/include    -fpic  -g -O2  -c lag.c -o lag.o
@@ -519,6 +544,26 @@ gfortran  -fpic  -g -O2  -c srqfn.f -o srqfn.o
 gfortran  -fpic  -g -O2  -c srqfnc.f -o srqfnc.o
 gfortran  -fpic  -g -O2  -c srtpai.f -o srtpai.o
 gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o quantreg.so akj.o boot.o bound.o boundc.o brute.o chlfct.o cholesky.o combos.o crqf.o crqfnb.o dsel05.o extract.o frand.o grexp.o idmin.o iswap.o kuantile.o kuantiles.o linpack.o mcmb.o penalty.o pfnb.o powell.o profnb.o pwxy.o qfnb.o qselect.o quantreg_init.o rls.o rq0.o rq1.o rqbr.o rqfn.o rqfnb.o rqfnc.o rqs.o sakj.o sparskit2.o srqfn.o srqfnc.o srtpai.o -llapack -lblas -lgfortran -lm -lquadmath -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
+Compiling bundled 'libfswatch' in place ...
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c init.c -o init.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c watcher.c -o watcher.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c/cevent.cpp -o fswatch/libfswatch/src/libfswatch/c/cevent.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c/libfswatch.cpp -o fswatch/libfswatch/src/libfswatch/c/libfswatch.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c/libfswatch_log.cpp -o fswatch/libfswatch/src/libfswatch/c/libfswatch_log.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/event.cpp -o fswatch/libfswatch/src/libfswatch/c++/event.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/filter.cpp -o fswatch/libfswatch/src/libfswatch/c++/filter.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/libfswatch_exception.cpp -o fswatch/libfswatch/src/libfswatch/c++/libfswatch_exception.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/monitor_factory.cpp -o fswatch/libfswatch/src/libfswatch/c++/monitor_factory.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/path_utils.cpp -o fswatch/libfswatch/src/libfswatch/c++/path_utils.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/poll_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/poll_monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/string/string_utils.cpp -o fswatch/libfswatch/src/libfswatch/c++/string/string_utils.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/fsevents_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/fsevents_monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/kqueue_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/kqueue_monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/inotify_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/inotify_monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/fanotify_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/fanotify_monitor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Ifswatch/libfswatch/src  -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c fswatch/libfswatch/src/libfswatch/c++/fen_monitor.cpp -o fswatch/libfswatch/src/libfswatch/c++/fen_monitor.o
+g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o watcher.so init.o watcher.o fswatch/libfswatch/src/libfswatch/c/cevent.o fswatch/libfswatch/src/libfswatch/c/libfswatch.o fswatch/libfswatch/src/libfswatch/c/libfswatch_log.o fswatch/libfswatch/src/libfswatch/c++/event.o fswatch/libfswatch/src/libfswatch/c++/filter.o fswatch/libfswatch/src/libfswatch/c++/libfswatch_exception.o fswatch/libfswatch/src/libfswatch/c++/monitor.o fswatch/libfswatch/src/libfswatch/c++/monitor_factory.o fswatch/libfswatch/src/libfswatch/c++/path_utils.o fswatch/libfswatch/src/libfswatch/c++/poll_monitor.o fswatch/libfswatch/src/libfswatch/c++/string/string_utils.o fswatch/libfswatch/src/libfswatch/c++/fsevents_monitor.o fswatch/libfswatch/src/libfswatch/c++/kqueue_monitor.o fswatch/libfswatch/src/libfswatch/c++/inotify_monitor.o fswatch/libfswatch/src/libfswatch/c++/fanotify_monitor.o fswatch/libfswatch/src/libfswatch/c++/fen_monitor.o -lpthread -L/opt/R/4.6.2/lib/R/lib -lR
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c helper_functions.cpp -o helper_functions.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c load_workbook.cpp -o load_workbook.o
@@ -527,29 +572,33 @@ g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c write_file.cpp -o write_file.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c write_file_2.cpp -o write_file_2.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o openxlsx.so RcppExports.o helper_functions.o load_workbook.o read_workbook.o write_data.o write_file.o write_file_2.o -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c along.cpp -o along.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c at.cpp -o at.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c cpp11.cpp -o cpp11.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2  -c easing.c -o easing.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c element.cpp -o element.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c element_at.cpp -o element_at.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c fill.cpp -o fill.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c state.cpp -o state.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c along.cpp -o along.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c at.cpp -o at.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c cpp11.cpp -o cpp11.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2  -c easing.c -o easing.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c element.cpp -o element.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c element_at.cpp -o element_at.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c fill.cpp -o fill.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c state.cpp -o state.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o tweenr.so along.o at.o cpp11.o easing.o element.o element_at.o fill.o state.o -L/opt/R/4.6.2/lib/R/lib -lR
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c cpp11.cpp -o cpp11.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c marquee.cpp -o marquee.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2  -c md4c.c -o md4c.o
+g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o marquee.so cpp11.o marquee.o md4c.o -L/opt/R/4.6.2/lib/R/lib -lR
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c init.c -o init.o
 gfortran  -fpic  -g -O2  -c pan.f -o pan.o
 gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o lmtest.so init.o pan.o -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c calcBATS.cpp -o calcBATS.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c calcTBATS.cpp -o calcTBATS.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c etsTargetFunction.cpp -o etsTargetFunction.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c etsTargetFunctionWrapper.cpp -o etsTargetFunctionWrapper.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include    -fpic  -g -O2  -c etscalc.c -o etscalc.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include    -fpic  -g -O2  -c etspolyroot.c -o etspolyroot.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c makeBATSMatrices.cpp -o makeBATSMatrices.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c makeTBATSMatrices.cpp -o makeTBATSMatrices.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c updateMatrices.cpp -o updateMatrices.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c updateTBATSMatrices.cpp -o updateTBATSMatrices.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c calcBATS.cpp -o calcBATS.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c calcTBATS.cpp -o calcTBATS.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c etsTargetFunction.cpp -o etsTargetFunction.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c etsTargetFunctionWrapper.cpp -o etsTargetFunctionWrapper.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include    -fpic  -g -O2  -c etscalc.c -o etscalc.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include    -fpic  -g -O2  -c etspolyroot.c -o etspolyroot.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c makeBATSMatrices.cpp -o makeBATSMatrices.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c makeTBATSMatrices.cpp -o makeTBATSMatrices.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c updateMatrices.cpp -o updateMatrices.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppArmadillo/include' -I/usr/local/include   -fopenmp -DR_NO_REMAP -fpic  -g -O2   -c updateTBATSMatrices.cpp -o updateTBATSMatrices.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o forecast.so RcppExports.o calcBATS.o calcTBATS.o etsTargetFunction.o etsTargetFunctionWrapper.o etscalc.o etspolyroot.o makeBATSMatrices.o makeTBATSMatrices.o updateMatrices.o updateTBATSMatrices.o -fopenmp -llapack -lblas -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
 Warning in setGenericS3.default(name, export = exportGeneric, envir = envir,  :
   Renamed the preexisting function warnings to warnings.default, which was defined in environment R.utils.
@@ -560,35 +609,35 @@ Warning in setMethodS3.default("use", "default", function(pkg = "R.utils",  :
 ** Using libuv found by pkg-config in /usr
 ** PKG_CFLAGS=
 ** PKG_LIBS=-luv -lpthread -ldl -lrt 
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c callback.cpp -o callback.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c callbackqueue.cpp -o callbackqueue.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c filedatasource-unix.cpp -o filedatasource-unix.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c filedatasource-win.cpp -o filedatasource-win.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c fs.cpp -o fs.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c gzipdatasource.cpp -o gzipdatasource.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c http.cpp -o http.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httprequest.cpp -o httprequest.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httpresponse.cpp -o httpresponse.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httpuv.cpp -o httpuv.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c md5.c -o md5.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c mime.cpp -o mime.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c socket.cpp -o socket.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c staticpath.cpp -o staticpath.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c thread.cpp -o thread.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c timegm.cpp -o timegm.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c utils.cpp -o utils.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c uvutil.cpp -o uvutil.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c webapplication.cpp -o webapplication.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-base.cpp -o websockets-base.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-hixie76.cpp -o websockets-hixie76.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-hybi03.cpp -o websockets-hybi03.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-ietf.cpp -o websockets-ietf.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets.cpp -o websockets.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c winutils.cpp -o winutils.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c http-parser/http_parser.c -o http-parser/http_parser.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c sha1/sha1.c -o sha1/sha1.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-0/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c base64/base64.cpp -o base64/base64.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c callback.cpp -o callback.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c callbackqueue.cpp -o callbackqueue.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c filedatasource-unix.cpp -o filedatasource-unix.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c filedatasource-win.cpp -o filedatasource-win.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c fs.cpp -o fs.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c gzipdatasource.cpp -o gzipdatasource.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c http.cpp -o http.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httprequest.cpp -o httprequest.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httpresponse.cpp -o httpresponse.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c httpuv.cpp -o httpuv.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c md5.c -o md5.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c mime.cpp -o mime.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c socket.cpp -o socket.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c staticpath.cpp -o staticpath.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c thread.cpp -o thread.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c timegm.cpp -o timegm.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c utils.cpp -o utils.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c uvutil.cpp -o uvutil.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c webapplication.cpp -o webapplication.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-base.cpp -o websockets-base.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-hixie76.cpp -o websockets-hixie76.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-hybi03.cpp -o websockets-hybi03.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets-ietf.cpp -o websockets-ietf.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c websockets.cpp -o websockets.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c winutils.cpp -o winutils.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c http-parser/http_parser.c -o http-parser/http_parser.o
+gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2  -c sha1/sha1.c -o sha1/sha1.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -pthread -I'/cache/r-lib-1/later/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -DSTRICT_R_HEADERS -fpic  -g -O2   -c base64/base64.cpp -o base64/base64.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o httpuv.so RcppExports.o callback.o callbackqueue.o filedatasource-unix.o filedatasource-win.o fs.o gzipdatasource.o http.o httprequest.o httpresponse.o httpuv.o md5.o mime.o socket.o staticpath.o thread.o timegm.o utils.o uvutil.o webapplication.o websockets-base.o websockets-hixie76.o websockets-hybi03.o websockets-ietf.o websockets.o winutils.o -luv -lpthread -ldl -lrt ./http-parser/http_parser.o ./sha1/sha1.o ./base64/base64.o -pthread -L/opt/R/4.6.2/lib/R/lib -lR
 Found pkg-config cflags and libs!
 Using PKG_CFLAGS=-I/usr/include/freetype2 -I/usr/include/libpng16 
@@ -599,22 +648,23 @@ g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c line_metrics.cpp -o line_metrics.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c versions.cpp -o versions.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o gdtools.so RcppExports.o glyph_metrics.o kerning.o line_metrics.o versions.o -lfreetype -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c bSpline.cpp -o bSpline.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c bezier.cpp -o bezier.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c concaveman.cpp -o concaveman.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c cpp11.cpp -o cpp11.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c deBoor.cpp -o deBoor.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c ellipseEnclose.cpp -o ellipseEnclose.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c enclose.cpp -o enclose.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-0/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c pointPath.cpp -o pointPath.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o ggforce.so bSpline.o bezier.o concaveman.o cpp11.o deBoor.o ellipseEnclose.o enclose.o pointPath.o -L/opt/R/4.6.2/lib/R/lib -lR
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c bSpline.cpp -o bSpline.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c bezier.cpp -o bezier.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c concaveman.cpp -o concaveman.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c cpp11.cpp -o cpp11.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c deBoor.cpp -o deBoor.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c ellipseEnclose.cpp -o ellipseEnclose.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c enclose.cpp -o enclose.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c pointPath.cpp -o pointPath.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/cache/r-lib-1/cpp11/include' -I/usr/local/include    -fpic  -g -O2   -c predicates.cpp -o predicates.o
+g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o ggforce.so bSpline.o bezier.o concaveman.o cpp11.o deBoor.o ellipseEnclose.o enclose.o pointPath.o predicates.o -L/opt/R/4.6.2/lib/R/lib -lR
 Note: ... may be used in an incorrect context 
 Note: ... may be used in an incorrect context 
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c external.cpp -o external.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c glmFamily.cpp -o glmFamily.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c optimizer.cpp -o optimizer.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c predModule.cpp -o predModule.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-0/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c respModule.cpp -o respModule.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c external.cpp -o external.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c glmFamily.cpp -o glmFamily.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c optimizer.cpp -o optimizer.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c predModule.cpp -o predModule.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Matrix/include' -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/cache/r-lib-1/RcppEigen/include' -I/usr/local/include   -DNDEBUG -DEIGEN_DONT_VECTORIZE -fpic  -g -O2   -c respModule.cpp -o respModule.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o lme4.so external.o glmFamily.o optimizer.o predModule.o respModule.o -L/opt/R/4.6.2/lib/R/lib -lR
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
 g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c a_color.cpp -o a_color.o

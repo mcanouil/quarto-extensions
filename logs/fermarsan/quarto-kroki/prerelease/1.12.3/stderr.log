@@ -1,0 +1,96 @@
+Cloning into 'repo'...
+[1/5] index.qmd
+[2/5] intro.qmd
+[3/5] Chapter_1.qmd
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1448  100  1416  100    32   4616    104 --:--:-- --:--:-- --:--:--  4732
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  3034  100  2954  100    80  10644    288 --:--:-- --:--:-- --:--:-- 10953
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    80    0     0  100    80      0    338 --:--:-- --:--:-- --:--:--   337100  1701  100  1621  100    80   1687     83 --:--:-- --:--:-- --:--:--  1770
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    93    0     0  100    93      0    399 --:--:-- --:--:-- --:--:--   399100  1786  100  1693  100    93   1477     81  0:00:01  0:00:01 --:--:--  1559
+[4/5] summary.qmd
+[5/5] references.qmd
+
+pandoc 
+  to: latex
+  output-file: index.tex
+  standalone: true
+  toc: true
+  number-sections: true
+  top-level-division: chapter
+  pdf-engine: lualatex
+  variables:
+    graphics: true
+    tables: true
+  default-image-extension: pdf
+  
+metadata
+  crossref:
+    chapters: true
+  documentclass: scrreprt
+  papersize: letter
+  classoption:
+    - DIV=11
+    - numbers=noendperiod
+  header-includes:
+    - \KOMAoption{captions}{tableheading}
+  block-headings: true
+  bibliography:
+    - references.bib
+  title: Kroki diagrams Test
+  date: 23/03/2026
+  
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    32    0     0  100    32      0    127 --:--:-- --:--:-- --:--:--   126100  1448  100  1416  100    32   1359     30  0:00:01  0:00:01 --:--:--  1390
+
+Error: Inkscape has to be installed and added to PATH.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    80    0     0  100    80      0    333 --:--:-- --:--:-- --:--:--   331100  3034  100  2954  100    80  10440    282 --:--:-- --:--:-- --:--:-- 10720
+
+Error: Inkscape has to be installed and added to PATH.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1701  100  1621  100    80   5003    246 --:--:-- --:--:-- --:--:--  5266
+
+Error: Inkscape has to be installed and added to PATH.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1786  100  1693  100    93   2604    143 --:--:-- --:--:-- --:--:--  2743100  1786  100  1693  100    93   2603    143 --:--:-- --:--:-- --:--:--  2743
+
+Error: Inkscape has to be installed and added to PATH.
+
+
+Rendering PDF
+running lualatex - 1
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+updating tlmgr
+
+updating existing packages
+finding package for scrreprt.cls
+> 1 package to install
+> installing koma-script (1 of 1)
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+  luaotfload | db : Font names database not found, generating new one.
+  luaotfload | db : This can take several minutes; please be patient.
+running lualatex - 2
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+
+Output created: _book/index.html
+

@@ -1,31 +1,5 @@
 Cloning into 'repo'...
 pandoc 
-  to: html
-  output-file: example.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: Acronyms Example
-  acronyms:
-    keys:
-      - shortname: RL
-        longname: Reinforcement Learning
-    loa_title: Glossary
-    insert_loa: end
-    sorting: alphabetical
-    style: short-long
-  
-Output created: example.html
-
-pandoc 
   to: markdown
   output-file: input.md
   standalone: true
@@ -36,23 +10,22 @@ pandoc
 metadata
   keep-yaml: false
   acronyms:
-    include_unused: false
+    insert_loa: false
+    insert_links: false
     keys:
       - shortname: RL
         longname: Reinforcement Learning
-      - shortname: MORL
-        longname: Multi-Objective Reinforcement Learning
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'acronyms' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -64,15 +37,15 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1338: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'acronyms' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -96,23 +69,22 @@ pandoc
 metadata
   keep-yaml: false
   acronyms:
-    include_unused: false
+    insert_loa: false
+    insert_links: false
     keys:
       - shortname: RL
         longname: Reinforcement Learning
-      - shortname: MORL
-        longname: Multi-Objective Reinforcement Learning
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'acronyms' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -124,15 +96,15 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1338: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'acronyms' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/16-not-include-unused/acronyms
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/tests/14-insert-loa-false/acronyms
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:

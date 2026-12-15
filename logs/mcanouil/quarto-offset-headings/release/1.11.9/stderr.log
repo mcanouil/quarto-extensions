@@ -1,8 +1,51 @@
 Cloning into 'repo'...
 pandoc 
   to: html
+  output-file: _disabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: disabled fixture
+  extensions:
+    offset-headings:
+      enabled: false
+      by: 1
+  
+Output created: _disabled-fixture.html
+
+pandoc 
+  to: html
+  output-file: _enabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: enabled fixture
+  extensions:
+    offset-headings:
+      by: 1
+  
+Output created: _enabled-fixture.html
+
+pandoc 
+  to: html
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-7/repo/example-combine.html
+    /home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-combine.html
   standalone: true
   embed-resources: true
   section-divs: true
@@ -25,6 +68,7 @@ metadata
   extensions:
     offset-headings:
       by: 1
+      max-level: 5
       quarto-shift-warning: false
   
 Output created: example-combine.html
@@ -50,6 +94,7 @@ metadata
   extensions:
     offset-headings:
       by: 1
+      max-level: 5
       quarto-shift-warning: false
   papersize: a4
   margin:
@@ -77,6 +122,22 @@ warning: the numeral system `latin` cannot represent zero
     │
 471 │ ===== Beyond the Cascade Depth
     │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    = hint: this will become a hard error in the future
+
+warning: the numeral system `latin` cannot represent zero
+    ┌─ example-combine.typ:479:0
+    │
+479 │ ===== Written Below the Cap
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    = hint: this will become a hard error in the future
+
+warning: the numeral system `latin` cannot represent zero
+    ┌─ example-combine.typ:483:0
+    │
+483 │ ===== Heading Cap Deeper Than the Document Cap
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
     = hint: this will become a hard error in the future
 

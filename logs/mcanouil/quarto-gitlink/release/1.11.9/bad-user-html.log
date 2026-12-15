@@ -27,21 +27,30 @@ metadata
   
 
 (E) [gitlink] Failed to load custom platforms from 'bad-user-platforms.yml':
-threecap:
-  - Issue pattern must have one or two capture groups: (%w+)/(%w+)#(%d+)
+nocap:
+  - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
+unbalanced:
+  - Invalid Lua regex in issue[1]: invalid pattern capture
+  - Invalid Lua regex in issue[2]: unfinished capture
+  - Invalid Lua regex in issue[3]: malformed pattern (ends with '%')
+  - Invalid Lua regex in issue[4]: malformed pattern (missing ']')
+  - Invalid Lua regex in issue[5]: malformed pattern (missing arguments to '%b')
+  - Invalid Lua regex in issue[6]: missing '[' after '%f' in pattern
+  - Invalid Lua regex in issue[7]: invalid capture index %2
+  - Invalid Lua regex in issue[8]: invalid capture index %1
+poscap:
+  - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
+noat:
+  - User pattern must start with "@" (e.g., "@([%w%-]+)")
 twocap:
   - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
 posmix:
   - Issue pattern must have one or two capture groups: ()#(%d+)
   - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
-nocap:
-  - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
-noat:
-  - User pattern must start with "@" (e.g., "@([%w%-]+)")
 listuser:
   - User pattern must be a single string, not a list (e.g., user: "@([%w%-]+)")
-poscap:
-  - User pattern must have exactly one capture group, for the username (e.g., "@([%w%-]+)")
+threecap:
+  - Issue pattern must have one or two capture groups: (%w+)/(%w+)#(%d+)
 Using the built-in platforms only.
 
 (E) [gitlink] Unsupported platform: 'listuser'. Supported platforms are: bitbucket, codeberg, gitea, github, gitlab.

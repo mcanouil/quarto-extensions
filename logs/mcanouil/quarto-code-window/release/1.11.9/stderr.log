@@ -1,103 +1,34 @@
 Cloning into 'repo'...
+Installing package into '/cache/r-lib-0'
+(as 'lib' is unspecified)
+trying URL 'https://packagemanager.posit.co/cran/latest/src/contrib/renv_1.3.1.tar.gz'
+Content type 'binary/octet-stream' length 1563989 bytes (1.5 MB)
+==================================================
+downloaded 1.5 MB
+
+* installing *source* package 'renv' ...
+** this is package 'renv' version '1.3.1'
+** package 'renv' successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (renv)
+
+The downloaded source packages are in
+	'/tmp/Rtmpx0AyjO/downloaded_packages'
 pandoc 
   to: html
-  output-file: /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/index.html
-  standalone: true
-  embed-resources: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: Code Window
-  subtitle: Quarto Extension
-  author:
-    - name: Mickaël CANOUIL, _Ph.D._
-      orcid: 0000-0002-3396-4549
-      url: https://mickael.canouil.fr
-  code-annotations: below
-  
-Output created: index.html
-
-pandoc 
-  to: revealjs
-  output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/example-revealjs.html
-  standalone: true
-  embed-resources: true
-  wrap: none
-  default-image-extension: png
-  html-math-method:
-    method: mathjax
-    url: >-
-      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
-  slide-level: 2
-  toc: true
-  
-metadata
-  link-citations: true
-  width: 1050
-  height: 700
-  margin: 0.1
-  center: false
-  navigationMode: linear
-  controlsLayout: edges
-  controlsTutorial: false
-  hash: true
-  history: true
-  hashOneBasedIndex: false
-  fragmentInURL: false
-  transition: none
-  backgroundTransition: none
-  pdfSeparateFragments: false
-  lang: en
-  auto-stretch: true
-  title: Code Window
-  subtitle: Quarto Extension
-  author:
-    - name: Mickaël CANOUIL, _Ph.D._
-      orcid: 0000-0002-3396-4549
-      url: https://mickael.canouil.fr
-  code-annotations: below
-  
-Output created: example-revealjs.html
-
-pandoc 
-  to: typst
-  output-file: example.typ
-  standalone: true
-  shift-heading-level-by: -1
-  default-image-extension: svg
-  wrap: none
-  citeproc: false
-  toc: true
-  
-metadata
-  title: Code Window
-  subtitle: Quarto Extension
-  author:
-    - name: Mickaël CANOUIL, _Ph.D._
-      orcid: 0000-0002-3396-4549
-      url: https://mickael.canouil.fr
-  code-annotations: below
-  papersize: a4
-  margin:
-    x: 2.5cm
-    'y': 2.5cm
-  
-[typst]: Compiling example.typ to example.pdf...DONE
-
-Output created: example-typst.pdf
-
-pandoc 
-  to: html
-  output-file: disabled-block.html
+  output-file: enabled-switch-on.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -109,18 +40,18 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: A block that turns the chrome off
+  title: The switch left on
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'code-window' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -132,15 +63,15 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1338: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'code-window' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -155,7 +86,7 @@ ERROR: Pandoc conversion failed (exit code 83)
 Render failed, retrying once...
 pandoc 
   to: html
-  output-file: disabled-block.html
+  output-file: enabled-switch-on.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -167,18 +98,18 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: A block that turns the chrome off
+  title: The switch left on
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'code-window' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:
@@ -190,15 +121,15 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1338: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
-Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window as a JSON filter.
+Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window as a JSON filter.
 Please make sure the file exists and is executable.
 
 Did you intend 'code-window' as a Lua filter in an extension?
 If so, make sure you've spelled the name of the extension correctly.
 
 The original Pandoc error follows below.
-Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window':
-Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/tests/fixtures/code-window
+Error running filter '/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window':
+Could not find executable /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/tests/fixtures/code-window
 [39mError running filter '/opt/quarto/share/filters/main.lua':
 /opt/quarto/share/filters/main.lua:591: FATAL QUARTO ERROR
 stack traceback:

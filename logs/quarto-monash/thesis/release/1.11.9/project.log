@@ -2,23 +2,27 @@
 
 processing file: index.qmd
 
-1/9                  
+1/11                  
 
-2/9 [unnamed-chunk-1]
+2/11 [unnamed-chunk-1]
 
-3/9                  
+3/11                  
 
-4/9 [unnamed-chunk-2]
+4/11 [unnamed-chunk-2]
 
-5/9                  
+5/11                  
 
-6/9 [unnamed-chunk-3]
+6/11 [unnamed-chunk-3]
 
-7/9                  
+7/11                  
 
-8/9 [unnamed-chunk-4]
+8/11 [unnamed-chunk-4]
 
-9/9                  
+9/11                  
+
+10/11 [unnamed-chunk-5]
+
+11/11                  
 
 output file: index.knit.md
 
@@ -27,23 +31,27 @@ output file: index.knit.md
 
 processing file: index.qmd
 
-1/9                  
+1/11                  
 
-2/9 [unnamed-chunk-1]
+2/11 [unnamed-chunk-1]
 
-3/9                  
+3/11                  
 
-4/9 [unnamed-chunk-2]
+4/11 [unnamed-chunk-2]
 
-5/9                  
+5/11                  
 
-6/9 [unnamed-chunk-3]
+6/11 [unnamed-chunk-3]
 
-7/9                  
+7/11                  
 
-8/9 [unnamed-chunk-4]
+8/11 [unnamed-chunk-4]
 
-9/9                  
+9/11                  
+
+10/11 [unnamed-chunk-5]
+
+11/11                  
 
 output file: index.knit.md
 
@@ -116,29 +124,22 @@ The downlit and xml2 packages are required for code linking
 
 pandoc 
 
-  to: latex
-  output-file: index.tex
+  to: typst-citations
+  output-file: index.typ
   standalone: true
   toc: true
   number-sections: true
   top-level-division: chapter
-  pdf-engine: pdflatex
-  variables:
-    graphics: true
-    tables: true
-    secnumdepth: 2
-  default-image-extension: pdf
+  default-image-extension: svg
+  wrap: none
   toc-depth: 2
-  cite-method: biblatex
   
 
 metadata
 
   crossref:
     chapters: true
-  documentclass: report
-  papersize: a4
-  block-headings: false
+  section-numbering: 1.1.a
   date-format: D MMMM YYYY
   number-depth: 2
   knitr:
@@ -146,18 +147,14 @@ metadata
       echo: false
       warning: false
       message: false
-  fontsize: 11pt
-  geometry:
-    - top=2.5cm
-    - bottom=2.5cm
-    - left=2.5cm
-    - right=2.5cm
-  biblio-style: authoryear-comp
-  colorlinks: true
-  linestretch: 1.5
+  papersize: a4
+  font-paths:
+    - _extensions/monashthesis/fonts
+  link-citations: true
+  toc-title: Table of contents
+  csl: _extensions/monashthesis/monash-thesis.csl
   bibliography:
     - thesisrefs.bib
-  csl: american-statistical-association.csl
   degreetype: Doctor of Philosophy
   submitted: 2024
   affiliation: Department of Econometrics & Business Statistics
@@ -166,56 +163,8 @@ metadata
   author: Susan Su
   
 
-
-Rendering PDF
-
-running pdflatex - 1
-
-  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
-   restricted \write18 enabled.
-  entering extended mode
-  
-
-generating bibliography
-
-command biber not found, attempting install
-
-finding package for biber
-
-> 1 package to install
-
-> installing biber (1 of 1)
-
-  INFO - This is Biber 2.22
-  INFO - Logfile is 'index.blg'
-  INFO - Reading 'index.bcf'
-  INFO - Found 10 citekeys in bib section 0
-  INFO - Processing section 0
-  INFO - Looking for bibtex file 'thesisrefs.bib' for section 0
-  INFO - LaTeX decoding ...
-  INFO - Found BibTeX data source 'thesisrefs.bib'
-  INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-  INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-  INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
-  INFO - No sort tailoring available for locale 'en-US'
-  INFO - Writing 'index.bbl' with encoding 'UTF-8'
-  INFO - Output to index.bbl
-  
-
-running pdflatex - 2
-
-  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
-   restricted \write18 enabled.
-  entering extended mode
-  
-
-running pdflatex - 3
-
-  This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
-   restricted \write18 enabled.
-  entering extended mode
-  
-
+[typst]: Compiling index.typ to index.pdf...
+DONE
 
 
 Output created: _book/index.html

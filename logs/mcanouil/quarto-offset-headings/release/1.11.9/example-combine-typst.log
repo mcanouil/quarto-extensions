@@ -22,6 +22,7 @@ metadata
   extensions:
     offset-headings:
       by: 1
+      max-level: 5
       quarto-shift-warning: false
   papersize: a4
   margin:
@@ -30,7 +31,8 @@ metadata
   
 
 [typst]: Compiling example-combine.typ to example-combine.pdf...
-warning: the numeral system `latin` cannot represent zero
+warning
+: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:463:0
     │
 463 │ ==== Capped Combined Level
@@ -42,8 +44,7 @@ warning: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:467:0
     │
 467 │ ==== Cascaded and Capped Subsection
-    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
     = hint: this will become a hard error in the future
 
@@ -52,6 +53,24 @@ warning: the numeral system `latin` cannot represent zero
     │
 471 │ ===== Beyond the Cascade Depth
     │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    = hint: this will become a hard error in the future
+
+warning: the numeral system `latin` cannot represent zero
+    ┌─ example-combine.typ:479:0
+    │
+479 │
+ ===== Written Below the Cap
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    = hint: this will become a hard error in the future
+
+warning: the numeral system `latin` cannot represent zero
+    ┌─ example-combine.typ:483:0
+    │
+483 │ ===== Heading Cap Deeper Than the Document Cap
+    │ ^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
     │
     = hint: this will become a hard error in the future
 

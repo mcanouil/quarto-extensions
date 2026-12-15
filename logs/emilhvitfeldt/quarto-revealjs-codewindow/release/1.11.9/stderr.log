@@ -1,22 +1,4 @@
 Cloning into 'repo'...
-pandoc 
-  to: html
-  output-file: example-html.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: codewindow HTML Example
-  
-Output created: example-html.html
-
 
 
 processing file: example.qmd
@@ -179,4 +161,22 @@ metadata
   footer: <https://github.com/emilhvitfeldt/quarto-revealjs-codewindow>
   
 Output created: example.html
+
+pandoc 
+  to: html
+  output-file: example-html.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: codewindow HTML Example
+  
+Output created: example-html.html
 

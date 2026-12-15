@@ -1,7 +1,8 @@
 Cloning into 'repo'...
+
 pandoc 
   to: html
-  output-file: snippet.html
+  output-file: enabled-block.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -13,9 +14,132 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: Snippet
+  title: Shortcode in block context, enabled
   
-Output created: snippet.html
+Output created: _site/enabled-block.html
+
+
+pandoc 
+  to: html
+  output-file: disabled-block.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in block context, disabled
+  extensions:
+    external:
+      enabled: false
+  
+Output created: _site/disabled-block.html
+
+
+pandoc 
+  to: html
+  output-file: error-paths.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Error paths
+  
+(E) [external] The "external" shortcode needs its "file" argument.
+(E) [external] Line range 'L9-12' is empty in 'included.md'. Check that the file has at least 12 lines and that start <= end.
+(E) [external] Section or div '#nope' not found in 'included.md'. Please check that the identifier matches a header or div in the file, or use '#L<start>-<end>' for a line range.
+(W) [external] Only markdown files (.md, .markdown, .qmd) are supported. The file 'run.sh' will not be included.
+Output created: _site/error-paths.html
+
+
+pandoc 
+  to: html
+  output-file: enabled-inline.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in inline context, enabled
+  
+Output created: _site/enabled-inline.html
+
+pandoc 
+  to: html
+  output-file: included-callout.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Included file with a callout
+  
+Output created: included-callout.html
+
+
+pandoc 
+  to: html
+  output-file: q2-include.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Include a qmd file three times
+  
+Output created: _site/q2-include.html
+
+
+pandoc 
+  to: html
+  output-file: disabled-inline.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode in inline context, disabled
+  extensions:
+    external:
+      enabled: false
+  
+Output created: _site/disabled-inline.html
 
 pandoc 
   to: html
@@ -40,4 +164,22 @@ metadata
       url: https://mickael.canouil.fr
   
 Output created: example.html
+
+pandoc 
+  to: html
+  output-file: snippet.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Snippet
+  
+Output created: snippet.html
 

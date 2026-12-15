@@ -1,0 +1,47 @@
+
+
+processing file: template.qmd
+
+1/4                  
+
+2/4 [unnamed-chunk-1]
+
+3/4                  
+
+4/4 [unnamed-chunk-2]
+
+output file: template.knit.md
+
+
+(ERROR) Theme file compilation failed:
+
+Error: There is no module with namespace "sass-color".
+     ╷
+3133 │ @if (sass-color.blackness($backgroundColor) > $code-block-theme-dark-threshhold) {
+     │      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     ╵
+
+Stack trace:
+    at dartCommand (file:///opt/quarto/bin/quarto.js:87371:11)
+    at async dartCompile (file:///opt/quarto/bin/quarto.js:87325:3)
+    at async file:///opt/quarto/bin/quarto.js:95014:9
+    at async SassCache.setFromHash (file:///opt/quarto/bin/quarto.js:87492:7)
+    at async compileSass (file:///opt/quarto/bin/quarto.js:94817:19)
+    at async revealTheme (file:///opt/quarto/bin/quarto.js:180782:15)
+    at async Object.formatExtras (file:///opt/quarto/bin/quarto.js:180935:23)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120562:56)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122330:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132162:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132139:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131855:9)
+    at async render (file:///opt/quarto/bin/quarto.js:137420:19)
+    at async file:///opt/quarto/bin/quarto.js:137688:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137516:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16873:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16750:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:184197:5)
+    at async file:///opt/quarto/bin/quarto.js:184226:5
+    at async file:///opt/quarto/bin/quarto.js:184080:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:184082:5)
+    at async file:///opt/quarto/bin/quarto.js:184219:3
+

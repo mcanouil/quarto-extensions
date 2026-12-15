@@ -2,32 +2,32 @@ Cloning into 'repo'...
 Using CPython 3.13.18
 Creating virtual environment at: .venv
 Activate with: source .venv/bin/activate
-Resolved 128 packages in 1ms
-Downloading kiwisolver (1.4MiB)
-Downloading pandas (11.7MiB)
-Downloading setuptools (1.1MiB)
-Downloading jedi (1.5MiB)
+Resolved 128 packages in 0.88ms
 Downloading pygments (1.2MiB)
-Downloading polars-runtime-32 (38.4MiB)
-Downloading fonttools (4.7MiB)
-Downloading babel (9.7MiB)
-Downloading widgetsnbextension (2.1MiB)
-Downloading notebook (13.7MiB)
-Downloading numpy (15.9MiB)
-Downloading scipy (34.0MiB)
-Downloading jupyterlab (11.7MiB)
-Downloading statsmodels (10.0MiB)
-Downloading matplotlib (8.3MiB)
-Downloading debugpy (4.1MiB)
-Downloading pyarrow (40.8MiB)
-Downloading plotnine (1.3MiB)
+Downloading setuptools (1.1MiB)
 Downloading pillow (6.3MiB)
+Downloading numpy (15.9MiB)
+Downloading pyarrow (40.8MiB)
+Downloading debugpy (4.1MiB)
+Downloading fonttools (4.7MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading babel (9.7MiB)
+Downloading pandas (11.7MiB)
+Downloading jedi (1.5MiB)
+Downloading jupyterlab (11.7MiB)
+Downloading plotnine (1.3MiB)
+Downloading scipy (34.0MiB)
+Downloading polars-runtime-32 (38.4MiB)
+Downloading notebook (13.7MiB)
+Downloading matplotlib (8.3MiB)
+Downloading statsmodels (10.0MiB)
+Downloading widgetsnbextension (2.1MiB)
  Downloaded setuptools
  Downloaded pygments
  Downloaded plotnine
  Downloaded kiwisolver
- Downloaded widgetsnbextension
  Downloaded jedi
+ Downloaded widgetsnbextension
  Downloaded debugpy
  Downloaded fonttools
  Downloaded pillow
@@ -41,8 +41,8 @@ Downloading pillow (6.3MiB)
  Downloaded scipy
  Downloaded polars-runtime-32
  Downloaded pyarrow
-Prepared 123 packages in 2.12s
-Installed 123 packages in 4.49s
+Prepared 123 packages in 3.42s
+Installed 123 packages in 7.50s
  + ansicolors==1.1.8
  + anyio==4.11.0
  + argon2-cffi==25.1.0
@@ -166,6 +166,45 @@ Installed 123 packages in 4.49s
  + webencodings==0.5.1
  + websocket-client==1.9.0
  + widgetsnbextension==4.0.14
+pandoc 
+  to: html
+  output-file: _disabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Disabled fixture
+  extensions:
+    collapse-output:
+      enabled: false
+  
+Output created: _disabled-fixture.html
+
+pandoc 
+  to: html
+  output-file: _enabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Enabled fixture
+  
+Output created: _enabled-fixture.html
+
 
 Starting python3 kernel...Done
 

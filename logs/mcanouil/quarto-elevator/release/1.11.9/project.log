@@ -1,17 +1,34 @@
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.reference specified in a var shortcode.
+(ERROR) The extension Clip is incompatible with this quarto version.
 
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.reference specified in a var shortcode.
+Extension requires: >=1.12.1
+Quarto version: 1.11.9
 
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.wizard-reference specified in a var shortcode.
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.reference specified in a var shortcode.
-
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.wizard-reference specified in a var shortcode.
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.reference specified in a var shortcode.
-
-WARNING (/opt/quarto/share/filters/main.lua:19195) Unknown var extension.wizard-reference specified in a var shortcode.
-
-
-
-Output created: _site/example.html
-
+Stack trace:
+    at validateExtension (file:///opt/quarto/bin/quarto.js:86267:11)
+    at readExtension (file:///opt/quarto/bin/quarto.js:86433:3)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86042:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86048:33)
+    at async readExtension (file:///opt/quarto/bin/quarto.js:86296:30)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86042:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86048:33)
+    at async loadExtensions (file:///opt/quarto/bin/quarto.js:85942:104)
+    at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85806:25)
+    at async extensionShortcodes (file:///opt/quarto/bin/quarto.js:95929:27)
+    at async quartoFilterParams (file:///opt/quarto/bin/quarto.js:95872:25)
+    at async filterParamsJson (file:///opt/quarto/bin/quarto.js:95544:8)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120873:22)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122325:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132111:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132088:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131804:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:132375:23)
+    at async file:///opt/quarto/bin/quarto.js:137620:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137448:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16906:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16783:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:183993:5)
+    at async file:///opt/quarto/bin/quarto.js:184022:5
+    at async file:///opt/quarto/bin/quarto.js:183876:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183878:5)
+    at async file:///opt/quarto/bin/quarto.js:184015:3
 

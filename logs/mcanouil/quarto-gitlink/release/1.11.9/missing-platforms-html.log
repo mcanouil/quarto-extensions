@@ -1,0 +1,37 @@
+
+
+pandoc 
+
+  to: html
+  output-file: missing-platforms.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  csl: apa.csl
+  extensions:
+    gitlink:
+      platform: github
+      repository-name: quarto-dev/quarto-cli
+      custom-platforms-file: does-not-exist.yml
+  title: Missing custom platforms file
+  
+
+(E) [gitlink] Failed to load custom platforms from 'does-not-exist.yml':
+Failed to load platforms from does-not-exist.yml
+Using the built-in platforms only.
+
+
+
+Output created: missing-platforms.html
+
+

@@ -1,5 +1,122 @@
 Cloning into 'repo'...
 pandoc 
+  to: html
+  output-file: q2-inline-brand.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: q2 inline brand
+  brand:
+    color:
+      primary: '#123456'
+  
+Output created: q2-inline-brand.html
+
+pandoc 
+  to: html
+  output-file: q2-no-brand.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: q2 no brand
+  
+Output created: q2-no-brand.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: q2 project brand
+  
+Output created: index.html
+
+pandoc 
+  to: html
+  output-file: _dark-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: dark fixture
+  theme:
+    light: flatly
+    dark: darkly
+  
+Output created: _dark-fixture.html
+
+pandoc 
+  to: html
+  output-file: _disabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: disabled fixture
+  extensions:
+    highlight-text:
+      enabled: false
+  
+Output created: _disabled-fixture.html
+
+pandoc 
+  to: html
+  output-file: _enabled-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: enabled fixture
+  
+Output created: _enabled-fixture.html
+
+pandoc 
   to: beamer
   output-file: example.tex
   standalone: true
@@ -80,7 +197,7 @@ Output created: highlight-beamer.pdf
 pandoc 
   to: docx
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-6/repo/highlight-docx.docx
+    /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/highlight-docx.docx
   default-image-extension: png
   
 metadata
@@ -363,7 +480,7 @@ Output created: highlight-xelatex.pdf
 pandoc 
   to: pptx
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-6/repo/highlight-pptx.pptx
+    /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/highlight-pptx.pptx
   default-image-extension: png
   
 metadata
@@ -401,7 +518,7 @@ Output created: highlight-pptx.pptx
 pandoc 
   to: revealjs
   output-file: >-
-    /home/runner/work/quarto-extensions/quarto-extensions/test-6/repo/highlight-revealjs.html
+    /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/highlight-revealjs.html
   standalone: true
   embed-resources: true
   wrap: none

@@ -14,23 +14,29 @@ The following package(s) will be updated:
 # Repository -----------------------------------------------------------------
 - Matrix        [1.7-6 -> 1.7-5]
 - Rcpp          [1.1.2 -> 1.1.1-1.1]
+- S7            [1.0.1 -> 0.2.2]
 - bslib         [0.12.0 -> 0.11.0]
-- curl          [8.1.0 -> 7.1.0]
+- curl          [8.3.0 -> 7.1.0]
 - data.table    [1.18.6.1 -> 1.18.4]
-- ggplot2       [4.0.4 -> 4.0.3]
+- ggplot2       [4.0.5 -> 4.0.3]
 - httr          [1.4.9 -> 1.4.8]
 - knitr         [1.52 -> 1.51]
 - lattice       [0.23-1 -> 0.22-9]
-- openssl       [2.5.0 -> 2.4.2]
+- openssl       [3.0.0 -> 2.4.2]
 - otel          [0.3.0 -> 0.2.0]
+- processx      [3.10.0 -> 3.9.0]
 - renv          [1.3.1 -> 1.2.3]
-- reticulate    [1.47.0 -> 1.46.0]
+- reticulate    [1.48.0 -> 1.46.0]
 - rlang         [1.3.0 -> 1.2.0]
 - rmarkdown     [2.32 -> 2.31]
+- sass          [0.5.0 -> 0.4.10]
 - stringi       [1.8.9 -> 1.8.7]
-- tinytex       [0.61 -> 0.60]
-- xfun          [0.62 -> 0.59]
-- zip           [3.0.2 -> 3.0.0]
+- svglite       [2.3.0 -> 2.2.2]
+- systemfonts   [1.3.6 -> 1.3.2]
+- textshaping   [1.1.0 -> 1.0.5]
+- tinytex       [0.62 -> 0.60]
+- vctrs         [0.7.4 -> 0.7.3]
+- xfun          [0.63 -> 0.59]
 - AsioHeaders   [* -> 1.30.2-1]
 - chromote      [* -> 0.5.1]
 - cpp11         [* -> 0.5.5]
@@ -44,45 +50,54 @@ The following package(s) will be updated:
 - viridis       [* -> 0.6.5]
 - webshot2      [* -> 0.1.2]
 - websocket     [* -> 1.4.4]
+- zip           [* -> 3.0.0]
 
 # Downloading packages -------------------------------------------------------
-[?25l  (0/32) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y tinytex 0.60                             [151 kB in 0.54s]
-  (1/32) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y lazyeval 0.2.3                           [191 kB in 0.54s]
-  (2/32) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y later 1.4.8                              [162 kB in 0.54s]
-  (3/32) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y xfun 0.59                                [645 kB in 0.56s]
-  (4/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y crosstalk 1.2.2                          [416 kB in 0.56s]
-  (5/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y chromote 0.5.1                           [651 kB in 0.56s]
-  (6/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y openssl 2.4.2                            [1.3 MB in 0.57s]
-  (7/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y curl 7.1.0                               [777 kB in 0.57s]
-  (8/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y data.table 1.18.4                        [3.0 MB in 0.57s]
-  (9/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                   y plotly 4.12.0                            [3.9 MB in 0.58s]
-  (10/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                  y Matrix 1.7-5                             [5.0 MB in 0.59s]
-  (11/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                  y ellipsis 0.3.3                           [26 kB in 0.59s]
-  (12/32) Downloading: bslib, ggplot2, websocket, lattice, ...                                                                                                  y bslib 0.11.0                             [6.2 MB in 0.61s]
-  (13/32) Downloading: ggplot2, websocket, lattice, viridis, ...                                                                                                y ggplot2 4.0.3                            [8.5 MB in 0.62s]
-  (14/32) Downloading: websocket, lattice, viridis, webshot2, ...                                                                                               y lattice 0.22-9                           [1.4 MB in 0.62s]
-  (15/32) Downloading: websocket, viridis, webshot2, zip, ...                                                                                                   y viridis 0.6.5                            [3.0 MB in 83s]
-  (16/32) Downloading: websocket, webshot2, zip, stringi, ...                                                                                                   y zip 3.0.0                                [959 kB in 78s]
-  (17/32) Downloading: websocket, webshot2, stringi, promises, ...                                                                                              y cpp11 0.5.5                              [309 kB in 43s]
-  (18/32) Downloading: websocket, webshot2, stringi, promises, ...                                                                                              y httr 1.4.8                               [485 kB in 47s]
-  (19/32) Downloading: websocket, webshot2, stringi, promises, ...                                                                                              y otel 0.2.0                               [283 kB in 52s]
-  (20/32) Downloading: websocket, webshot2, stringi, promises, ...                                                                                              y promises 1.5.0                           [1.7 MB in 66s]
-  (21/32) Downloading: websocket, webshot2, stringi, rmarkdown, ...                                                                                             y websocket 1.4.4                          [451 kB in 0.65s]
-  (22/32) Downloading: webshot2, stringi, rmarkdown, reticulate, ...                                                                                            y rmarkdown 2.31                           [2.7 MB in 72s]
-  (23/32) Downloading: webshot2, stringi, reticulate, gridExtra, ...                                                                                            y stringi 1.8.7                            [3.5 MB in 79s]
-  (24/32) Downloading: webshot2, reticulate, gridExtra, knitr, ...                                                                                              y knitr 1.51                               [1.1 MB in 41s]
-  (25/32) Downloading: webshot2, reticulate, gridExtra, rlang, ...                                                                                              y rlang 1.2.0                              [1.6 MB in 44s]
-  (26/32) Downloading: webshot2, reticulate, gridExtra, AsioHeaders, ...                                                                                        y AsioHeaders 1.30.2-1                     [666 kB in 45s]
-  (27/32) Downloading: webshot2, reticulate, gridExtra, Rcpp, ...                                                                                               y gridExtra 2.3.1                          [528 kB in 46s]
-  (28/32) Downloading: webshot2, reticulate, Rcpp, renv                                                                                                         y webshot2 0.1.2                           [572 kB in 0.14s]
-  (29/32) Downloading: reticulate, Rcpp, renv                                                                                                                   y renv 1.2.3                               [2.5 MB in 67s]
-  (30/32) Downloading: reticulate, Rcpp                                                                                                                         y Rcpp 1.1.1-1.1                           [2.3 MB in 92s]
-  (31/32) Downloading: reticulate                                                                                                                               y reticulate 1.46.0                        [1.7 MB in 0.13s]
-                                                                                Successfully downloaded 32 packages in 0.97 seconds.
+[?25l  (0/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y processx 3.9.0                           [413 kB in 0.53s]
+  (1/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y crosstalk 1.2.2                          [416 kB in 0.53s]
+  (2/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y textshaping 1.0.5                        [78 kB in 0.54s]
+  (3/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y S7 0.2.2                                 [330 kB in 0.54s]
+  (4/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y tinytex 0.60                             [151 kB in 0.54s]
+  (5/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y curl 7.1.0                               [777 kB in 0.55s]
+  (6/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y lattice 0.22-9                           [1.4 MB in 0.55s]
+  (7/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y vctrs 0.7.3                              [1.9 MB in 0.56s]
+  (8/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y chromote 0.5.1                           [651 kB in 0.56s]
+  (9/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                      y data.table 1.18.4                        [3.0 MB in 0.56s]
+  (10/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                     y sass 0.4.10                              [2.5 MB in 0.57s]
+  (11/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                     y lazyeval 0.2.3                           [191 kB in 40s]
+  (12/39) Downloading: xfun, bslib, ggplot2, websocket, ...                                                                                                     y websocket 1.4.4                          [451 kB in 0.58s]
+  (13/39) Downloading: xfun, bslib, ggplot2, Matrix, ...                                                                                                        y later 1.4.8                              [162 kB in 40s]
+  (14/39) Downloading: xfun, bslib, ggplot2, Matrix, ...                                                                                                        y xfun 0.59                                [645 kB in 0.58s]
+  (15/39) Downloading: bslib, ggplot2, Matrix, plotly, ...                                                                                                      y ellipsis 0.3.3                           [26 kB in 38s]
+  (16/39) Downloading: bslib, ggplot2, Matrix, plotly, ...                                                                                                      y Matrix 1.7-5                             [5.0 MB in 0.6s]
+  (17/39) Downloading: bslib, ggplot2, plotly, openssl, ...                                                                                                     y bslib 0.11.0                             [6.2 MB in 0.6s]
+  (18/39) Downloading: ggplot2, plotly, openssl, viridis, ...                                                                                                   y openssl 2.4.2                            [1.3 MB in 70s]
+  (19/39) Downloading: ggplot2, plotly, viridis, webshot2, ...                                                                                                  y webshot2 0.1.2                           [572 kB in 63s]
+  (20/39) Downloading: ggplot2, plotly, viridis, zip, ...                                                                                                       y promises 1.5.0                           [1.7 MB in 67s]
+  (21/39) Downloading: ggplot2, plotly, viridis, zip, ...                                                                                                       y cpp11 0.5.5                              [309 kB in 63s]
+  (22/39) Downloading: ggplot2, plotly, viridis, zip, ...                                                                                                       y plotly 4.12.0                            [3.9 MB in 0.1s]
+  (23/39) Downloading: ggplot2, viridis, zip, stringi, ...                                                                                                      y zip 3.0.0                                [959 kB in 79s]
+  (24/39) Downloading: ggplot2, viridis, stringi, rmarkdown, ...                                                                                                y gridExtra 2.3.1                          [528 kB in 59s]
+  (25/39) Downloading: ggplot2, viridis, stringi, rmarkdown, ...                                                                                                y ggplot2 4.0.3                            [8.5 MB in 0.64s]
+  (26/39) Downloading: viridis, stringi, rmarkdown, httr, ...                                                                                                   y viridis 0.6.5                            [3.0 MB in 87s]
+  (27/39) Downloading: stringi, rmarkdown, httr, otel, ...                                                                                                      y httr 1.4.8                               [485 kB in 65s]
+  (28/39) Downloading: stringi, rmarkdown, otel, reticulate, ...                                                                                                y otel 0.2.0                               [283 kB in 64s]
+  (29/39) Downloading: stringi, rmarkdown, reticulate, knitr, ...                                                                                               y stringi 1.8.7                            [3.5 MB in 82s]
+  (30/39) Downloading: rmarkdown, reticulate, knitr, rlang, ...                                                                                                 y knitr 1.51                               [1.1 MB in 45s]
+  (31/39) Downloading: rmarkdown, reticulate, rlang, AsioHeaders, ...                                                                                           y rmarkdown 2.31                           [2.7 MB in 75s]
+  (32/39) Downloading: reticulate, rlang, AsioHeaders, Rcpp, ...                                                                                                y AsioHeaders 1.30.2-1                     [666 kB in 43s]
+  (33/39) Downloading: reticulate, rlang, Rcpp, renv, ...                                                                                                       y rlang 1.2.0                              [1.6 MB in 49s]
+  (34/39) Downloading: reticulate, Rcpp, renv, svglite, ...                                                                                                     y Rcpp 1.1.1-1.1                           [2.3 MB in 52s]
+  (35/39) Downloading: reticulate, renv, svglite, systemfonts                                                                                                   y renv 1.2.3                               [2.5 MB in 63s]
+  (36/39) Downloading: reticulate, svglite, systemfonts                                                                                                         y systemfonts 1.3.2                        [596 kB in 86s]
+  (37/39) Downloading: reticulate, svglite                                                                                                                      y svglite 2.2.2                            [126 kB in 0.12s]
+  (38/39) Downloading: reticulate                                                                                                                               y reticulate 1.46.0                        [1.7 MB in 0.24s]
+                                                                                Successfully downloaded 39 packages in 1 second.
 
 # Installing packages --------------------------------------------------------
                                                                                 y AsioHeaders 1.30.2-1                     [installed binary]
                                                                                 y Rcpp 1.1.1-1.1                           [installed binary]
+                                                                                y S7 0.2.2                                 [installed binary]
                                                                                 y cpp11 0.5.5                              [installed binary]
                                                                                 y curl 7.1.0                               [installed binary]
                                                                                 y data.table 1.18.4                        [installed binary]
@@ -90,6 +105,7 @@ The following package(s) will be updated:
                                                                                 y lattice 0.22-9                           [installed binary]
                                                                                 y openssl 2.4.2                            [installed binary]
                                                                                 y otel 0.2.0                               [installed binary]
+                                                                                y processx 3.9.0                           [installed binary]
                                                                                 y renv 1.2.3                               [installed binary]
                                                                                 y rlang 1.2.0                              [installed binary]
                                                                                 y stringi 1.8.7                            [installed binary]
@@ -97,23 +113,28 @@ The following package(s) will be updated:
                                                                                 y zip 3.0.0                                [installed binary]
                                                                                 y Matrix 1.7-5                             [installed binary]
                                                                                 y httr 1.4.8                               [installed binary]
-                                                                                y bslib 0.11.0                             [installed binary]
                                                                                 y ellipsis 0.3.3                           [installed binary]
-                                                                                y ggplot2 4.0.3                            [installed binary]
                                                                                 y later 1.4.8                              [installed binary]
                                                                                 y lazyeval 0.2.3                           [installed binary]
+                                                                                y sass 0.4.10                              [installed binary]
+                                                                                y vctrs 0.7.3                              [installed binary]
                                                                                 y knitr 1.51                               [installed binary]
                                                                                 y tinytex 0.60                             [installed binary]
-                                                                                y viridis 0.6.5                            [installed binary]
                                                                                 y promises 1.5.0                           [installed binary]
                                                                                 y websocket 1.4.4                          [installed binary]
                                                                                 y crosstalk 1.2.2                          [installed binary]
-                                                                                y rmarkdown 2.31                           [installed binary]
+                                                                                y bslib 0.11.0                             [installed binary]
+                                                                                y ggplot2 4.0.3                            [installed binary]
                                                                                 y chromote 0.5.1                           [installed binary]
+                                                                                y rmarkdown 2.31                           [installed binary]
                                                                                 y plotly 4.12.0                            [installed binary]
+                                                                                y viridis 0.6.5                            [installed binary]
                                                                                 y webshot2 0.1.2                           [installed binary]
-  (31/32) Installing: reticulate                                                  (31/32) Installing: reticulate                                                  (31/32) Installing: reticulate                                                  (31/32) Installing: reticulate                                                  (31/32) Installing: reticulate                                                                                                                                y reticulate 1.46.0                        [built from source in 19s]
-Successfully installed 32 packages in 27 seconds.
+  (35/39) Installing: systemfonts, reticulate                                     (35/39) Installing: systemfonts, reticulate                                     (35/39) Installing: systemfonts, reticulate                                     (35/39) Installing: systemfonts, reticulate                                     (35/39) Installing: systemfonts, reticulate                                     (35/39) Installing: systemfonts, reticulate                                                                                                                   y reticulate 1.46.0                        [built from source in 25s]
+  (36/39) Installing: systemfonts                                                 (36/39) Installing: systemfonts                                                                                                                               y systemfonts 1.3.2                        [built from source in 34s]
+  (37/39) Installing: textshaping                                                 (37/39) Installing: textshaping                                                 (37/39) Installing: textshaping                                                 (37/39) Installing: textshaping                                                                                                                               y textshaping 1.0.5                        [built from source in 11s]
+  (38/39) Installing: svglite                                                     (38/39) Installing: svglite                                                     (38/39) Installing: svglite                                                                                                                                   y svglite 2.2.2                            [built from source in 7.0s]
+Successfully installed 39 packages in 57 seconds.
 [?25h
 The following loaded package(s) have been updated:
 - renv

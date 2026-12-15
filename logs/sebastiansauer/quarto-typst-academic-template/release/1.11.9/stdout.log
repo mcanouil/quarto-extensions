@@ -1,9 +1,5 @@
 Dependency install phase for sebastiansauer/quarto-typst-academic-template: auto-detect
 Auto-detecting R dependencies for sebastiansauer/quarto-typst-academic-template (knitr engine, no renv.lock).
-** libs
-using C compiler: 'gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c renv.c -o renv.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o renv.so renv.o -L/opt/R/4.6.2/lib/R/lib -lR
 Installing R packages: easystats, modelsummary, tinytable, ggpubr 
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c colorspace.c -o colorspace.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c init.c -o init.o
@@ -254,13 +250,13 @@ set LDFLAGS=-L/usr/local/lib
 -- Looking for __cplusplus - found
 -- Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 JVM) 
 -- Could NOT find Java (missing: Java_JAVA_EXECUTABLE Java_JAR_EXECUTABLE Java_JAVAC_EXECUTABLE Java_JAVAH_EXECUTABLE Java_JAVADOC_EXECUTABLE) (Required is at least version "1.5")
--- Configuring done (2.7s)
+-- Configuring done (2.1s)
 -- Generating done (0.0s)
--- Build files have been written to: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt-build
+-- Build files have been written to: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt-build
 [  2%] Generating nlopt.hpp
 [  2%] Built target generate-cpp
-[  6%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/DIRect.c.o
 [  6%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/direct_wrap.c.o
+[  6%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/DIRect.c.o
 [  8%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/DIRserial.c.o
 [ 10%] Building C object CMakeFiles/nlopt.dir/src/algs/direct/DIRsubrout.c.o
 [ 12%] Building C object CMakeFiles/nlopt.dir/src/algs/cdirect/cdirect.c.o
@@ -299,8 +295,8 @@ set LDFLAGS=-L/usr/local/lib
 [ 79%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/global.cc.o
 [ 81%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/linalg.cc.o
 [ 83%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/local.cc.o
-[ 85%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/stogo.cc.o
-[ 87%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/tools.cc.o
+[ 85%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/tools.cc.o
+[ 87%] Building CXX object CMakeFiles/nlopt.dir/src/algs/stogo/stogo.cc.o
 [ 89%] Building CXX object CMakeFiles/nlopt.dir/src/algs/ags/evolvent.cc.o
 [ 91%] Building CXX object CMakeFiles/nlopt.dir/src/algs/ags/solver.cc.o
 [ 93%] Building CXX object CMakeFiles/nlopt.dir/src/algs/ags/local_optimizer.cc.o
@@ -311,17 +307,17 @@ set LDFLAGS=-L/usr/local/lib
 [100%] Built target nlopt
 Install the project...
 -- Install configuration: "Release"
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/pkgconfig/nlopt.pc
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/include/nlopt.h
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/include/nlopt.hpp
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/libnlopt.a
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/share/man/man3/nlopt.3
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/share/man/man3/nlopt_minimize.3
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/share/man/man3/nlopt_minimize_constrained.3
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends.cmake
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends-release.cmake
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfig.cmake
--- Installing: /tmp/RtmptCWHxM/R.INSTALL92d6627325f/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfigVersion.cmake
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/pkgconfig/nlopt.pc
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/include/nlopt.h
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/include/nlopt.hpp
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/libnlopt.a
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/share/man/man3/nlopt.3
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/share/man/man3/nlopt_minimize.3
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/share/man/man3/nlopt_minimize_constrained.3
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends.cmake
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/cmake/nlopt/NLoptLibraryDepends-release.cmake
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfig.cmake
+-- Installing: /tmp/RtmpaHBtvO/R.INSTALL8b51e521c98/nloptr/src/nlopt/lib/cmake/nlopt/NLoptConfigVersion.cmake
 Moving nlopt/lib to nlopt/lib
 Copying headers found in src/nlopt/include into inst/include
 configure: creating ./config.status
@@ -330,10 +326,31 @@ g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr/local/include    -fpic  -g -O2  -c init_nloptr.c -o init_nloptr.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Inlopt/include  -I/usr/local/include    -fpic  -g -O2  -c nloptr.c -o nloptr.o
 g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o nloptr.so dummy.o init_nloptr.o nloptr.o -llapack -lblas -lgfortran -lm -lquadmath nlopt/lib/libnlopt.a -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c RcppEigen.cpp -o RcppEigen.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -I../inst/include -fpic  -g -O2   -c fastLm.cpp -o fastLm.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o RcppEigen.so RcppEigen.o RcppExports.o fastLm.o -llapack -lblas -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether g++ -std=gnu++20 accepts -g... yes
+checking for g++ -std=gnu++20 option to enable C++11 features... -std=gnu++11
+checking how to run the C++ preprocessor... g++ -std=gnu++20 -std=gnu++11 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether g++ -std=gnu++20 -std=gnu++11 accepts -g... (cached) yes
+checking for g++ -std=gnu++20 -std=gnu++11 option to enable C++11 features... (cached) -std=gnu++11
+checking what system we are on... running Linux on x86_64
+checking whether we have a suitable tempdir... /tmp
+checking whether on Linux... yes
+checking whether R CMD SHLIB can already compile OpenMP programs... yes
+checking whether on macOS... no
+checking whether .git/ exists... no, consider adding '-Wno-ignored-attributes -Wno-maybe-uninitialized' to ~/.R/Makevars
+checking for OpenMP... found and suitable
+configure: creating ./config.status
+config.status: creating src/Makevars
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c RcppEigen.cpp -o RcppEigen.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
+g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I../inst/include -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fopenmp  -fpic  -g -O2   -c fastLm.cpp -o fastLm.o
+g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o RcppEigen.so RcppEigen.o RcppExports.o fastLm.o -fopenmp -llapack -lblas -lgfortran -lm -lquadmath -L/opt/R/4.6.2/lib/R/lib -lR
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c all_missing.c -o all_missing.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c any_infinite.c -o any_infinite.o
 gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c any_missing.c -o any_missing.o

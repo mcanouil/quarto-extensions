@@ -1,0 +1,36 @@
+
+
+pandoc 
+
+  to: typst
+  output-file: typst.typ
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  
+
+metadata
+
+  csl: apa.csl
+  extensions:
+    gitlink:
+      platform: github
+      repository-name: mcanouil/quarto-gitlink
+      mentions:
+        - jdoe
+  title: Citations and mentions in Typst
+  bibliography:
+    - refs.bib
+  
+
+[typst]: Compiling typst.typ to typst.pdf...
+DONE
+
+
+
+
+Output created: typst.pdf
+
+
