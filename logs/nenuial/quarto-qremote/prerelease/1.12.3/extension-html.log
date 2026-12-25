@@ -1,0 +1,41 @@
+
+
+pandoc 
+
+  to: html
+  output-file: extension.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: Quarto extension
+  description: Per-slide timing, a countdown in the speaker view, and remote control for Quarto reveal.js presentations.
+  
+
+Output created: _site/extension.html
+
+
