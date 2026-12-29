@@ -63,6 +63,17 @@ Add one of the following topics to your GitHub repository to display a status ba
 
 If multiple status topics are present, the priority order is: `superseded` > `deprecated` > `archived` > `experimental` > `stable`.
 
+## Repository Basics
+
+Each card shows four icons for the basics of a repository.
+A line through an icon means that the item is missing.
+Select the icons to open a checklist that tells how to add each missing item.
+
+- {{< iconify bi:card-text >}} **Description**: The repository has a description.
+- {{< iconify bi:tags >}} **Topics**: At least one topic says what the extension does. Topics such as `quarto` or `quarto-extension` do not count.
+- {{< iconify bi:bookmark >}} **Stable version**: At least one release or tag has a stable version, such as `1.2.3` or `v1.2.3`. Pre-releases do not count.
+- {{< iconify bi:file-earmark-text >}} **Licence**: GitHub finds a licence in the repository.
+
 ## Disclaimer
 
 This project is an independent community resource and is not affiliated with or endorsed by Quarto or its maintainers.

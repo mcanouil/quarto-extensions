@@ -383,6 +383,49 @@ $status-neutral: if($is-dark, #a8b0ba, #5a5f66);
   }
 }
 
+// ===========================================================================
+// REPOSITORY BASICS
+// ===========================================================================
+.basics-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 24px;
+  min-height: 24px;
+  margin-left: -0.25rem;
+  padding: 0.125rem 0.25rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: none;
+  font-size: 0.9rem;
+  line-height: 1;
+
+  &:hover {
+    background-color: body-mix(88%);
+  }
+}
+
+.basics-present {
+  color: $status-positive;
+}
+
+.basics-missing,
+.basics-missing-text {
+  color: $accent-example;
+}
+
+.basics-missing {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% -0.15em auto;
+    border-top: 2px solid currentcolor;
+    transform: rotate(-45deg);
+  }
+}
+
 #extension-modal .table {
   font-size: 0.875rem;
 }
