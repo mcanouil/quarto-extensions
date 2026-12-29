@@ -9,9 +9,8 @@ on:
 
 permissions: {}
 
-# Keyed on the triggering run so that summaries for two pull requests in flight
-# at once do not cancel one another; a superseded run for the same pull request
-# still cancels, because each new Check Extensions run gets a fresh id.
+# Keyed on the triggering run, so summaries for two pull requests in flight at
+# once do not cancel one another.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
   cancel-in-progress: true
@@ -19,7 +18,10 @@ concurrency:
 jobs:
   check-summary:
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.event == 'pull_request'
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'skipped' &&
+      github.event.workflow_run.conclusion != 'cancelled'
     timeout-minutes: 5
     permissions:
       actions: read
