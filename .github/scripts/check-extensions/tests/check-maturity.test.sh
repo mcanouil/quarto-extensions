@@ -67,6 +67,16 @@ run_check() {
 	printf '%s %s' "${status}" "$(sed -n 's/^errors=//p' "${WORK}/output")"
 }
 
+# Print the error for a repository of the given age, with the date on which
+# it becomes old enough.
+# Arguments:
+#   $1 - Age of the repository in days
+young_error() {
+	local eligible
+	eligible=$(jq -rn --argjson age "$1" 'now + (30 - $age) * 86400 | todate[:10]')
+	printf '1 [{"line":"1","message":"Repository was created %s days ago. It must be at least 30 days old. The pull request stays on hold, and the check runs again by itself on %s or the day after."}]' "$1" "${eligible}"
+}
+
 install_gh
 
 check "an old and active repository raises nothing" \
@@ -78,11 +88,11 @@ check "a repository of exactly 30 days raises nothing" \
 	"$(run_check 30 1 false)"
 
 check "a repository of 29 days is too young" \
-	'1 [{"line":"1","message":"Repository was created 29 days ago. It must be at least 30 days old."}]' \
+	"$(young_error 29)" \
 	"$(run_check 29 1 false)"
 
 check "a repository created today is too young" \
-	'1 [{"line":"1","message":"Repository was created 0 days ago. It must be at least 30 days old."}]' \
+	"$(young_error 0)" \
 	"$(run_check 0 0 false)"
 
 check "a last push 365 days ago raises nothing" \

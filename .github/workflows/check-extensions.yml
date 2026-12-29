@@ -3,7 +3,10 @@ name: Check Extensions
 on:
   workflow_dispatch:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # The scheduled release of a held submission removes its hold label, and
+    # that removal starts the check again. The removal of another label runs
+    # nothing.
+    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
     branches:
       - main
 
@@ -15,14 +18,16 @@ env:
   NUMBER: ${{ github.event.pull_request.number }}
   CSV_FILE: "extensions/quarto-extensions.csv"
 
+# The removal of a label other than the hold label gets its own group, so
+# that it does not cancel a check in progress before its jobs are skipped.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}${{ github.event.action == 'unlabeled' && github.event.label.name != 'Status: Blocked :lock:' && '-ignored' || '' }}"
   cancel-in-progress: true
 
 jobs:
   check-submission:
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: "${{ github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) && (github.event.action != 'unlabeled' || github.event.label.name == 'Status: Blocked :lock:') }}"
     timeout-minutes: 10
     outputs:
       submission: ${{ steps.check-submission.outputs.SUBMISSION }}
@@ -173,7 +178,7 @@ jobs:
       - check-submission
       - check-metadata
       - check-render
-    if: always() && github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository)
+    if: "always() && github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) && (github.event.action != 'unlabeled' || github.event.label.name == 'Status: Blocked :lock:')"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

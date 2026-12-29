@@ -10,14 +10,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib.sh
 source "${SCRIPT_DIR}/lib.sh"
 
-MIN_AGE_DAYS=30
 MAX_IDLE_DAYS=365
 
-# Whole days since the creation and since the last push, then the archived
-# flag. A repository without a push counts from its creation.
-METADATA_FILTER='
+# Whole days since the creation and since the last push, the archived flag,
+# then the date on which the repository is MIN_AGE_DAYS old. A repository
+# without a push counts from its creation.
+METADATA_FILTER="
 	def days_since: (now - fromdate) / 86400 | floor;
-	[(.created_at | days_since), (.pushed_at // .created_at | days_since), .archived] | @tsv'
+	[
+		(.created_at | days_since),
+		(.pushed_at // .created_at | days_since),
+		.archived,
+		(.created_at | fromdate + ${MIN_AGE_DAYS} * 86400 | todate[:10])
+	] | @tsv"
 
 while IFS=, read -r entry; do
 	repo=$(entry_repo "${entry}")
@@ -25,9 +30,9 @@ while IFS=, read -r entry; do
 		add_error "${entry}" "Could not retrieve repository metadata to verify its age and activity."
 		continue
 	fi
-	IFS=$'\t' read -r age_days idle_days archived <<<"${metadata}"
+	IFS=$'\t' read -r age_days idle_days archived eligible <<<"${metadata}"
 	if [[ "${age_days}" -lt "${MIN_AGE_DAYS}" ]]; then
-		add_error "${entry}" "Repository was created ${age_days} days ago. It must be at least ${MIN_AGE_DAYS} days old."
+		add_error "${entry}" "Repository was created ${age_days} days ago. It must be at least ${MIN_AGE_DAYS} days old. The pull request stays on hold, and the check runs again by itself on ${eligible} or the day after."
 	fi
 	if [[ "${archived}" == "true" ]]; then
 		add_error "${entry}" "Repository is archived."

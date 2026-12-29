@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
+      contents: read
       pull-requests: read
     steps:
       - name: Download artifact
@@ -102,6 +103,26 @@ jobs:
             --create-if-none \
             --edit-last \
             --repo "${GITHUB_REPOSITORY}"
+
+      # The scripts come from the default branch, never from the pull request.
+      - name: Checkout the check scripts
+        if: steps.pr.outputs.number != ''
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/check-extensions
+            .github/scripts/test-extensions/retry.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Hold a submission that is too young
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          CSV_FILE: "extensions/quarto-extensions.csv"
+        shell: bash
+        run: bash .github/scripts/check-extensions/hold.sh apply "${PR_NUMBER}"
 
       - name: Normalise title and label
         if: steps.pr.outputs.number != ''
