@@ -1,38 +1,30 @@
 name: Check Extensions Summary
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows:
       - "Check Extensions"
     types:
       - completed
 
-permissions:
-  pull-requests: write
-
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+permissions: {}
 
 # Keyed on the triggering run so that summaries for two pull requests in flight
 # at once do not cancel one another; a superseded run for the same pull request
 # still cancels, because each new Check Extensions run gets a fresh id.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.workflow_run.id || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
   cancel-in-progress: true
 
 jobs:
   check-summary:
     runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: read
     steps:
-      - name: Get the token
-        id: token
-        uses: mcanouil/release-actions/token@v1
-        with:
-          app-id: ${{ vars.APP_ID }}
-          app-key: ${{ secrets.APP_KEY }}
-          require-app: true
-
       - name: Download artifact
         id: download-artifact
         continue-on-error: true
@@ -41,30 +33,85 @@ jobs:
           name: extensions-check-summary
           path: "${{ runner.temp }}/artifacts/"
           run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ steps.token.outputs.token }}
-      - name: Generate summary report
+          github-token: ${{ github.token }}
+
+      # The artifact comes from a run that a fork controls, so nothing in it
+      # may choose the pull request. GitHub sets the head repository, branch
+      # and commit of the triggering run, and only the pull request that the
+      # run belongs to matches all three.
+      - name: Resolve the pull request
+        id: pr
         if: steps.download-artifact.outputs.download-path != ''
         env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-          DOWNLOAD_PATH: ${{ steps.download-artifact.outputs.download-path }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SUMMARY: ${{ steps.download-artifact.outputs.download-path }}/summary.md
         shell: bash
         run: |
-          gh pr comment "$(cat "${DOWNLOAD_PATH}/pr_number")" \
-            --body-file "${DOWNLOAD_PATH}/summary.md" \
+          set -euo pipefail
+          if [[ -z "${HEAD_OWNER}" || -z "${HEAD_BRANCH}" ]]; then
+            echo "::notice::The head repository or branch of the run is gone. No comment is posted."
+            exit 0
+          fi
+          numbers=$(
+            gh api --method GET "repos/${GITHUB_REPOSITORY}/pulls" \
+              -f state=open -f per_page=100 -f head="${HEAD_OWNER}:${HEAD_BRANCH}" |
+              jq -r --arg sha "${HEAD_SHA}" --arg head "${HEAD_REPO}" --arg base "${GITHUB_REPOSITORY}" \
+                '.[] | select(.head.sha == $sha and .head.repo.full_name == $head and .base.repo.full_name == $base) | .number'
+          )
+          if [[ ! "${numbers}" =~ ^[0-9]+$ ]]; then
+            echo "::notice::No single open pull request has ${HEAD_OWNER}:${HEAD_BRANCH} at ${HEAD_SHA} as its head. No comment is posted."
+            exit 0
+          fi
+          if [[ ! -f "${SUMMARY}" || -L "${SUMMARY}" ]]; then
+            echo "::error::The artifact holds no regular summary.md file."
+            exit 1
+          fi
+          size=$(stat -c '%s' "${SUMMARY}")
+          if ((size > 60000)); then
+            echo "::error::summary.md is ${size} bytes. The limit is 60000 bytes."
+            exit 1
+          fi
+          echo "number=${numbers}" >>"${GITHUB_OUTPUT}"
+
+      - name: Get the token
+        id: token
+        if: steps.pr.outputs.number != ''
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+          require-app: true
+          permission-pull-requests: write
+
+      - name: Generate summary report
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          SUMMARY: ${{ steps.download-artifact.outputs.download-path }}/summary.md
+        shell: bash
+        run: |
+          gh pr comment "${PR_NUMBER}" \
+            --body-file "${SUMMARY}" \
             --create-if-none \
             --edit-last \
             --repo "${GITHUB_REPOSITORY}"
+
       - name: Normalise title and label
-        if: steps.download-artifact.outputs.download-path != ''
+        if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-          DOWNLOAD_PATH: ${{ steps.download-artifact.outputs.download-path }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
         shell: bash
         run: |
-          PR_NUMBER=$(cat "${DOWNLOAD_PATH}/pr_number")
           TITLE=$(gh pr view "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --json title --jq .title)
-          LOWER=$(echo "${TITLE}" | tr '[:upper:]' '[:lower:]')
-          if echo "${LOWER}" | grep -qE '^[a-z]+(\([^)]*\))?!?:[[:space:]]'; then
+          LOWER=$(tr '[:upper:]' '[:lower:]' <<<"${TITLE}")
+          conventional='^[a-z]+(\([^)]*\))?!?:[[:space:]]'
+          if [[ "${LOWER}" =~ ${conventional} ]]; then
             NEW_TITLE="${LOWER}"
           else
             NEW_TITLE="chore: ${LOWER}"
@@ -74,6 +121,7 @@ jobs:
             args+=(--title "${NEW_TITLE}")
           fi
           gh pr edit "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" "${args[@]}"
+
       - name: Workflow completion
         env:
           DOWNLOAD_PATH: ${{ steps.download-artifact.outputs.download-path }}
