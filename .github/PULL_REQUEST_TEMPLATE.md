@@ -12,6 +12,7 @@ I confirm that I have checked that:
   - There are no special characters/strings in the **Description**, such as `'<style>'` instead of `` `<style>` ``.
 - [ ] The GitHub repository contains **Topics**.
 - [ ] The GitHub repository contains a **Release** with **Tag**.
+- [ ] The GitHub repository is at least 30 days old, is not archived, and has a push in the last 365 days.
 - [ ] The GitHub repository has `example.qmd` or `template.qmd` file.
 - [ ] The GitHub repository has only one extension or a set of extensions.
 

@@ -19,6 +19,7 @@ To add your extension to this list, please submit a pull request to this reposit
 >   - Avoid special characters/strings in the **Description**, such as `'<style>'` instead of `` `<style>` ``.
 > - Your GitHub repository contains **Topics**.
 > - Your GitHub repository contains a **Release** with **Tag**.
+> - Your GitHub repository is at least 30 days old, is not archived, and has a push in the last 365 days.
 > - Your GitHub repository has `example.qmd` or `template.qmd` file.
 > - Your GitHub repository has only one extension or a set of extensions under `_extensions`.
 

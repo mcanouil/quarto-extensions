@@ -73,13 +73,14 @@ jobs:
     env:
       DIFF: ${{ needs.check-submission.outputs.diff }}
     outputs:
-      failed: ${{ steps.duplicate.outcome == 'failure' || steps.topics.outcome == 'failure' || steps.description.outcome == 'failure' || steps.release.outcome == 'failure' || steps.redirection.outcome == 'failure' || steps.structure.outcome == 'failure' }}
+      failed: ${{ steps.duplicate.outcome == 'failure' || steps.topics.outcome == 'failure' || steps.description.outcome == 'failure' || steps.release.outcome == 'failure' || steps.redirection.outcome == 'failure' || steps.structure.outcome == 'failure' || steps.maturity.outcome == 'failure' }}
       duplicate-errors: ${{ steps.duplicate.outputs.errors || '[]' }}
       topics-errors: ${{ steps.topics.outputs.errors || '[]' }}
       description-errors: ${{ steps.description.outputs.errors || '[]' }}
       release-errors: ${{ steps.release.outputs.errors || '[]' }}
       redirection-errors: ${{ steps.redirection.outputs.errors || '[]' }}
       structure-errors: ${{ steps.structure.outputs.errors || '[]' }}
+      maturity-errors: ${{ steps.maturity.outputs.errors || '[]' }}
       release-notes: ${{ steps.release.outputs.notes || '[]' }}
       wizard-notes: ${{ steps.wizard.outputs.notes || '[]' }}
     steps:
@@ -117,6 +118,11 @@ jobs:
         continue-on-error: true
         shell: bash
         run: bash .github/scripts/check-extensions/check-structure.sh
+      - name: Check for repository age and activity
+        id: maturity
+        continue-on-error: true
+        shell: bash
+        run: bash .github/scripts/check-extensions/check-maturity.sh
       - name: Check for Quarto Wizard support
         id: wizard
         continue-on-error: true
@@ -186,6 +192,7 @@ jobs:
           RELEASE_ERRORS: ${{ needs.check-metadata.outputs.release-errors }}
           REDIRECTION_ERRORS: ${{ needs.check-metadata.outputs.redirection-errors }}
           STRUCTURE_ERRORS: ${{ needs.check-metadata.outputs.structure-errors }}
+          MATURITY_ERRORS: ${{ needs.check-metadata.outputs.maturity-errors }}
           RELEASE_NOTES: ${{ needs.check-metadata.outputs.release-notes }}
           WIZARD_NOTES: ${{ needs.check-metadata.outputs.wizard-notes }}
           RENDER_RESULT: ${{ needs.check-render.result }}
@@ -214,6 +221,7 @@ jobs:
           "${RELEASE_ERRORS}" \
           "${REDIRECTION_ERRORS}" \
           "${STRUCTURE_ERRORS}" \
+          "${MATURITY_ERRORS}" \
           "${RENDER_ERRORS}"; do
             if [[ "${errors_json}" != "[]" && "${errors_json}" != "" ]]; then
               errors_found=true
@@ -233,6 +241,7 @@ jobs:
             "${RELEASE_ERRORS}" \
             "${REDIRECTION_ERRORS}" \
             "${STRUCTURE_ERRORS}" \
+            "${MATURITY_ERRORS}" \
             "${RENDER_ERRORS}"; do
               if [[ "${errors_json}" != "[]" && "${errors_json}" != "" ]]; then
                 while read -r error_obj; do
