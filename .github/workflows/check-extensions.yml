@@ -311,8 +311,7 @@ jobs:
           fi
 
           mkdir -p ./extensions-check-summary
-          echo ${NUMBER} > ./extensions-check-summary/pr_number
-          cp ${GITHUB_STEP_SUMMARY} ./extensions-check-summary/summary.md
+          cp "${GITHUB_STEP_SUMMARY}" ./extensions-check-summary/summary.md
 
       - uses: actions/upload-artifact@v7
         if: needs.check-submission.outputs.submission == 'true'
