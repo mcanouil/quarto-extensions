@@ -35,6 +35,7 @@ $status-positive: if($is-dark, #6cc4a1, #1f6b4d);
 $status-caution: if($is-dark, #5cc2d0, #0f6c78);
 $status-negative: if($is-dark, #f28b7f, #a32d21);
 $status-neutral: if($is-dark, #a8b0ba, #5a5f66);
+$status-missing: if($is-dark, #e0a458, #8f5511);
 
 // ===========================================================================
 // BRAND GLYPHS
@@ -361,7 +362,8 @@ $status-neutral: if($is-dark, #a8b0ba, #5a5f66);
   min-height: 0;
 }
 
-.test-badge-btn {
+.test-badge-btn,
+.basics-btn {
   font-size: 0.75rem;
   line-height: 1.2;
   display: inline-flex;
@@ -383,38 +385,21 @@ $status-neutral: if($is-dark, #a8b0ba, #5a5f66);
   }
 }
 
-// ===========================================================================
-// REPOSITORY BASICS
-// ===========================================================================
 .basics-btn {
-  display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
-  min-width: 24px;
   min-height: 24px;
   margin-left: -0.25rem;
-  padding: 0.125rem 0.25rem;
-  border: none;
-  border-radius: 0.25rem;
-  background: none;
-  font-size: 0.9rem;
-  line-height: 1;
-
-  &:hover {
-    background-color: body-mix(88%);
-  }
 }
 
 .basics-present {
   color: $status-positive;
 }
 
-.basics-missing,
-.basics-missing-text {
-  color: $accent-example;
+.basics-missing {
+  color: $status-missing;
 }
 
-.basics-missing {
+.basics-btn .basics-missing {
   position: relative;
 
   &::after {

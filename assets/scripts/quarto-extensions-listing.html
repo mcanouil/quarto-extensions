@@ -462,10 +462,10 @@
         title: `Repository basics of ${item.title}`,
         body: `<ul class="list-group list-group-flush">
           ${repositoryBasics(item).map((basic) => `<li class="list-group-item d-flex gap-3">
-            <i class="bi ${basic.present ? 'bi-check-circle-fill basics-present' : 'bi-circle basics-missing-text'}" aria-hidden="true"></i>
+            <i class="bi ${basic.present ? 'bi-check-circle-fill basics-present' : 'bi-circle basics-missing'}" aria-hidden="true"></i>
             <div>
               <p class="fw-bold mb-1">${basic.name}
-                <span class="fw-normal ${basic.present ? 'visually-hidden' : 'basics-missing-text'}">${basic.present ? 'present' : 'missing'}</span></p>
+                <span class="fw-normal ${basic.present ? 'visually-hidden' : 'basics-missing'}">${basic.present ? 'present' : 'missing'}</span></p>
               <p class="small mb-0">${escapeHtml(basic.present ? basic.detail : basic.fix)}</p>
             </div>
           </li>`).join('')}
