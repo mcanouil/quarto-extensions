@@ -106,6 +106,11 @@ check 'every container has a name and is removed' \
 			| if $calls[$n + 1] == ["rm", "-f", $name] then $name else "\($name):kept" end]
 		| join(" ")' "${RUN}/calls")"
 
+check 'no container mounts the published logs' '0' \
+	"$(jq -s --arg logs "${RUN}/logs" '
+		[.[] | . as $call | range(length) | select($call[.] == "-v") | $call[. + 1]
+			| select(startswith($logs))] | length' "${RUN}/calls")"
+
 # shellcheck disable=SC2016 # The container expands the payload.
 run_batch timeout "${BATCH}" '[[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]] && exit 124; exit 0'
 check 'a timed-out container is removed' '["rm","-f","render-test-0"]' \
@@ -129,12 +134,6 @@ check 'an empty batch gives an empty result' '0 []' "${RUN_STATUS} $(jq -c . "${
 published() {
 	cat "${RUN}/logs/o/first/release/1.11.9/$1" 2>/dev/null || true
 }
-
-run_batch mounts "${BATCH}" 'exit 0'
-check 'no container mounts the published logs' '0' \
-	"$(jq -s --arg logs "${RUN}/logs" '
-		[.[] | . as $call | range(length) | select($call[.] == "-v") | $call[. + 1]
-			| select(startswith($logs))] | length' "${RUN}/calls")"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 run_batch linked-stderr "${BATCH}" '

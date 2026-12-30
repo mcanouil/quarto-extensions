@@ -37,13 +37,12 @@ done
 # change. Fails if the old path is still there, so that the caller never
 # writes through a link.
 # Arguments:
-#   $1 - Work directory
-#   $2 - Name of the directory
+#   $1 - Path, directly below the work directory
 fresh_dir() {
-	local workdir="$1" name="$2"
-	chmod u+rwx "${workdir}" || true
-	remove_tree "${workdir}/${name}"
-	mkdir -m 700 "${workdir}/${name}"
+	local path="$1"
+	chmod u+rwx "${path%/*}" || true
+	remove_tree "${path}"
+	mkdir -m 700 "${path}"
 }
 
 # Copy the logs of a finished container to the published logs. Takes three
@@ -88,7 +87,7 @@ docker_run_render() {
 		return 1
 		;;
 	esac
-	fresh_dir "${workdir}" logs || return 1
+	fresh_dir "${workdir}/logs" || return 1
 	local run_status=0
 	run_container "render-$(basename "${workdir}")" "${run_timeout}" -i \
 		--user "${DOCKER_USER}" \
@@ -195,7 +194,7 @@ run_framework() {
 		# The catalogue supplies the project, so the repository's own
 		# tests/_quarto.yml is never read and none of its render scripts run.
 		tests_dir="${workdir}/framework-tests"
-		fresh_dir "${workdir}" framework-tests || return 0
+		fresh_dir "${tests_dir}" || return 0
 		printf 'project:\n  type: default\n  output-dir: _output\n' >"${tests_dir}/_quarto.yml"
 		mount_cache="no"
 		if [[ "${mode}" == "schema" ]]; then

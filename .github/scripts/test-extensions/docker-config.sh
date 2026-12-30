@@ -37,12 +37,8 @@ run_container() {
 #   $1 - Path
 remove_tree() {
 	local path="$1"
-	if [[ -L "${path}" ]]; then
-		rm -f "${path}" || true
-	else
-		chmod -R u+rwX "${path}" 2>/dev/null || true
-		rm -rf "${path}" || true
-	fi
+	[[ -L "${path}" ]] || chmod -R u+rwX "${path}" 2>/dev/null || true
+	rm -rf "${path}" || true
 	if [[ -e "${path}" ]] || [[ -L "${path}" ]]; then
 		echo "::warning::Could not remove ${path}."
 	fi
