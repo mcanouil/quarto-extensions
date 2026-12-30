@@ -1,0 +1,48 @@
+name: Release Held Submissions
+
+# A submission of a repository younger than 30 days is put on hold with a
+# label. Each day, this workflow removes the label from the submissions whose
+# repository is now old enough, and the removal starts Check Extensions again.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # A label removed with the default token triggers no workflow, so the
+      # check would never run again.
+      - name: Get the token
+        id: token
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+          require-app: true
+          permission-pull-requests: write
+
+      - name: Checkout the check scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/check-extensions
+            .github/scripts/test-extensions/retry.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Release the submissions that are old enough
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          CSV_FILE: "extensions/quarto-extensions.csv"
+        shell: bash
+        run: bash .github/scripts/check-extensions/hold.sh release
