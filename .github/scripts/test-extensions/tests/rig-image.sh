@@ -47,6 +47,15 @@ loads() {
 	path=$(cd "${WORKDIR}/repo/sub" && Rscript -e "suppressMessages(library($1)); cat(find.package('$1'))") || path="none"
 	if [[ "${path}" == "${R_LIBS_USER}/$1" ]]; then result "loads_$1" yes; else result "loads_$1" "${path}"; fi
 }
+# Run the dependency step on the clone, as render-extensions.sh does.
+deps() {
+	local status=0
+	mkdir -p "${WORKDIR}/logs"
+	(cd "${WORKDIR}/repo" && EXT_ID=o/case LOG_DIR="${WORKDIR}/logs" bash <"${WORKDIR}/deps-install.sh") || status=$?
+	cat "${WORKDIR}"/logs/*.log
+	result other_versions "$(grep -c '^R package versions differ' "${WORKDIR}/logs/stdout.log")"
+	return "${status}"
+}
 EOF
 readonly PRELUDE
 
@@ -58,6 +67,7 @@ run_case() {
 	local name="$1" body="$2" workdir="${WORK}/$1"
 	mkdir -p "${workdir}/cache"
 	touch "${workdir}/results"
+	cp "${HERE}/../deps-install.sh" "${workdir}/deps-install.sh"
 	# The metadata of the repositories is large, so the cases share one download.
 	if [[ -d "${WORK}/seed" ]]; then
 		cp -R "${WORK}/seed" "${workdir}/cache/rig"
@@ -233,6 +243,45 @@ status_of plain_name install cli
 status_of double_dash install -- cli
 EOF
 
+start_case step_activation <<'EOF'
+cd "${WORKDIR}/repo"
+write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
+mkdir -p renv/library
+echo 'source("renv/activate.R")' >.Rprofile
+echo '.libPaths("renv/library")' >renv/activate.R
+library_first() { Rscript -e 'cat(basename(.libPaths()[1]))'; }
+result before "$(library_first)"
+status_of deps deps
+result after "$(library_first)"
+loads cli
+EOF
+
+start_case step_repository <<'EOF'
+cd "${WORKDIR}/repo"
+write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
+sed 's#https://p3m.dev/cran/latest#https://cran.example.com#; s#"Repository":"CRAN"#"Repository":"Other"#' renv.lock >other
+mv other renv.lock
+status_of deps deps
+loads cli
+EOF
+
+start_case step_damaged <<'EOF'
+cd "${WORKDIR}/repo"
+write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
+for file in metadata/packages-v2.db p3m/p3m-status.json; do
+	truncate -s "$(($(stat -c %s "${RIG_CACHE_DIR}/${file}") / 2))" "${RIG_CACHE_DIR}/${file}"
+done
+status_of deps deps
+loads cli
+EOF
+
+start_case step_versions <<'EOF'
+cd "${WORKDIR}/repo"
+write_lock 4.3.1 ",\"Packages\":{$(package praise 0.0.1)}"
+status_of deps deps
+loads praise
+EOF
+
 wait
 
 expect registry import ok "imports a lock file of R 4.3.1"
@@ -284,6 +333,23 @@ expect commands double_dash failed "does not accept -- before a name"
 expect concurrency import ok "imports the source packages"
 expect concurrency sync ok "installs the source packages"
 expect concurrency peak 1 "RIG_CONCURRENT_INSTALLS limits rig pkg sync"
+
+expect step_activation before library "the activation of the repository hides the library"
+expect step_activation deps ok "the dependency step succeeds"
+expect step_activation after r-lib "the activation no longer hides the library"
+expect step_activation loads_cli yes "loads the package"
+
+expect step_repository deps ok "the dependency step replaces another repository"
+expect step_repository other_versions 0 "installs the locked versions"
+expect step_repository loads_cli yes "loads the package"
+
+expect step_damaged deps ok "the dependency step replaces a damaged metadata cache"
+expect step_damaged other_versions 0 "installs the locked versions"
+expect step_damaged loads_cli yes "loads the package"
+
+expect step_versions deps ok "the dependency step replaces a version that does not exist"
+expect step_versions other_versions 1 "says that the versions differ"
+expect step_versions loads_praise yes "loads the current version"
 
 if [[ -n "${RIG_IMAGE_KEEP:-}" ]]; then
 	mkdir -p "${RIG_IMAGE_KEEP}"

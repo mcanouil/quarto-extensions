@@ -23,6 +23,9 @@ echo "Quarto version: ${quarto_version} (${QUARTO_CHANNEL})"
 
 ext_count=$(jq 'length' clone-manifest.json)
 
+# The source policy and the dependency step must read the same allowlist.
+export DEP_POLICY_ALLOWLIST_FILE="${DEP_POLICY_ALLOWLIST_FILE:-${GITHUB_WORKSPACE}/.github/scripts/test-extensions/dependency-policy-allowlist.txt}"
+
 # Make a new, empty directory in a work directory that a container could
 # change. Fails if the old path is still there, so that the caller never
 # writes through a link.
@@ -69,16 +72,12 @@ docker_run_render() {
 		"${DOCKER_SECURITY_OPTS[@]}" \
 		"$@" \
 		-e NO_COLOR=1 \
-		-e RENV_CONFIG_SANDBOX_ENABLED=FALSE \
-		-e RENV_CONFIG_PPM_ENABLED=TRUE \
-		-e RENV_CONFIG_REPOS_OVERRIDE="https://packagemanager.posit.co/cran/latest" \
 		-e QUARTO_CHROMIUM="/usr/bin/google-chrome-stable" \
 		-e LOG_DIR="${workdir}/logs" \
 		-e HOME="${workdir}" \
 		-e XDG_CACHE_HOME="${workdir}/.cache" \
 		-e TEXMFVAR="/tmp/texmf-var" \
 		-e TEXMFCONFIG="/tmp/texmf-config" \
-		-e RENV_PATHS_CACHE="${workdir}/cache/renv" \
 		-e UV_CACHE_DIR="${workdir}/cache/uv" \
 		-e JULIA_DEPOT_PATH="${workdir}/cache/julia:" \
 		-e R_LIBS_USER="${workdir}/cache/r-lib" \
@@ -337,9 +336,14 @@ render_extension() {
 				dep_sources+=("auto-detect")
 			fi
 			echo "Dependency install phase for ${id}: ${dep_sources[*]}" >>"${log_dir}/stdout.log"
+			local allowlisted=false
+			if grep -Fxq -e "${id}" "${DEP_POLICY_ALLOWLIST_FILE}" 2>/dev/null; then
+				allowlisted=true
+			fi
 			run_dep_install() {
 				docker_run_render 600 "${workdir}" "${log_dir}" "${render_dir}" \
 					-e EXT_ID="${id}" \
+					-e ALLOWLISTED="${allowlisted}" \
 					<"${SCRIPT_DIR}/deps-install.sh"
 			}
 			dep_rc=0

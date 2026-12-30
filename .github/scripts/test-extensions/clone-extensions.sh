@@ -85,7 +85,7 @@ clone_extension() {
   fi
 
   install -d -m 700 "${workdir}" "${log_dir}" "${workdir}/.cache" \
-    "${workdir}/cache/renv" "${workdir}/cache/uv" "${workdir}/cache/julia" "${workdir}/cache/r-lib" \
+    "${workdir}/cache/uv" "${workdir}/cache/julia" "${workdir}/cache/r-lib" \
     "${workdir}/cache/rig"
   touch "${log_dir}/stdout.log" "${log_dir}/stderr.log"
   chmod 600 "${log_dir}/stdout.log" "${log_dir}/stderr.log"
