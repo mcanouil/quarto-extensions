@@ -302,11 +302,21 @@ check 'a narrow JPEG is not enlarged' \
 reset
 check 'the record stores the name of the owner' 'Owner' "$(published alpha author)"
 
+# Rewrite a JSON file in place.
+# Arguments:
+#   $1 - File
+#   $@ - jq arguments, ending with the filter
+edit_json() {
+	local file="$1"
+	shift
+	jq "$@" "${file}" >"${work}/edit.tmp"
+	mv "${work}/edit.tmp" "${file}"
+}
+
 for name in 'null' '""'; do
 	reset
 	github_has 4 v1 alpha beta
-	jq ".data[].owner.name = ${name}" "${STUB_DIR}/response.json" >"${work}/response.tmp"
-	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+	edit_json "${STUB_DIR}/response.json" ".data[].owner.name = ${name}"
 	run_main true
 	check "an owner with the name ${name} is stored by login" 'owner' "$(published alpha author)"
 done
@@ -314,8 +324,7 @@ done
 reset
 github_has 3 v1 alpha beta
 record="${work}/run/repo/extensions/owner/alpha/extension.json"
-jq '."owner/alpha".author = "null"' "${record}" >"${work}/record.tmp"
-mv "${work}/record.tmp" "${record}"
+edit_json "${record}" '."owner/alpha".author = "null"'
 git -C "${work}/run/repo" commit --quiet -am "store a wrong author"
 run_main false
 check 'a stored author that differs is corrected' \
@@ -357,12 +366,12 @@ check 'a filtered run keeps other files' \
 #   $1 - Repository name
 #   $2 - Type of the error, for example NOT_FOUND; empty for no error
 github_cannot_read() {
-	jq --arg name "$1" --arg type "${2:-}" '
+	# shellcheck disable=SC2016 # the variables belong to jq
+	edit_json "${STUB_DIR}/response.json" --arg name "$1" --arg type "${2:-}" '
 		(.data | to_entries[] | select(.value.name == $name) | .key) as $alias
 		| .data[$alias] = null
 		| if $type == "" then . else .errors = [{type: $type, path: [$alias]}] end
-	' "${STUB_DIR}/response.json" >"${work}/response.tmp"
-	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+	'
 }
 
 # Print the number of log lines that contain a text.
@@ -421,10 +430,10 @@ check 'a blank line in the CSV is ignored' \
 #   $1 - Old repository name
 #   $2 - New repository name
 github_renamed() {
-	jq --arg old "$1" --arg new "$2" '
+	# shellcheck disable=SC2016 # the variables belong to jq
+	edit_json "${STUB_DIR}/response.json" --arg old "$1" --arg new "$2" '
 		.data |= map_values(if .name == $old then .name = $new | .nameWithOwner = "owner/" + $new else . end)
-	' "${STUB_DIR}/response.json" >"${work}/response.tmp"
-	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+	'
 }
 
 # Set the lines of the CSV on main.

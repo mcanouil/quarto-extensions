@@ -156,7 +156,8 @@ prefetch_repo_info() {
 #   $1 - repo: Repository in owner/repo format
 #   $2 - Cache directory
 # Returns:
-#   The record as compact JSON via stdout; fails when there is no record
+#   The record as compact JSON via stdout. Without a record, 2 when GitHub
+#   cannot find the repository, and 1 for every other failure.
 read_repo_info() {
   local repo="$1"
   local cache_dir="$2"
@@ -166,12 +167,17 @@ read_repo_info() {
   if [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null; then
     return
   fi
-  if [[ -e "${base}.missing" ]]; then
-    return 1
+  if [[ ! -e "${base}.missing" ]]; then
+    printf '%s\n' "${repo}" | bash "${LIB_DIR}/prefetch-repo-info.sh" "${cache_dir}" >/dev/null
+    if [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null; then
+      return
+    fi
   fi
 
-  printf '%s\n' "${repo}" | bash "${LIB_DIR}/prefetch-repo-info.sh" "${cache_dir}" >/dev/null
-  [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null
+  if [[ -e "${base}.missing" ]]; then
+    return 2
+  fi
+  return 1
 }
 
 # Report whether a stored record still matches the repository, so that the
@@ -252,6 +258,21 @@ skip_missing_entry() {
   keep_stored_entry "${entry}" "${stored_dir}"
 }
 
+# Count the record of an entry as published.
+#
+# A rename counts only here, when the record under the new name is stored.
+# Modifies global arrays: valid_dirs, renamed_extensions
+# Arguments:
+#   $1 - Directory that holds the record
+#   $2 - Rename as "old -> new", or empty
+accept_entry() {
+  valid_dirs+=("$1")
+  if [[ -n "$2" ]]; then
+    renamed_extensions+=("$2")
+  fi
+  echo "::endgroup::"
+}
+
 # Main function to process extensions from CSV
 # Uses global variables: CSV_ENTRIES, CSV_FILE, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
 # Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, renamed_extensions, valid_dirs
@@ -274,9 +295,10 @@ process_extensions() {
     repo=$(echo "${entry}" | cut -d'/' -f1,2)
     stored_dir="${EXTENSIONS_DIR}/${repo,,}"
 
-    local repo_info
-    if ! repo_info=$(read_repo_info "${repo}" "${cache_dir}"); then
-      if [[ -e "${cache_dir}/${repo//\//__}.missing" ]]; then
+    local repo_info read_status=0
+    repo_info=$(read_repo_info "${repo}" "${cache_dir}") || read_status=$?
+    if [[ "${read_status}" -ne 0 ]]; then
+      if [[ "${read_status}" -eq 2 ]]; then
         skip_missing_entry "${entry}" "${stored_dir}"
       else
         skip_failed_entry "${entry}" "repository metadata" "${stored_dir}"
@@ -311,8 +333,8 @@ process_extensions() {
       entry="${new_entry}"
     fi
 
-    # A rename counts only when its new record is stored. Until then, the
-    # record under the old name is the one to keep.
+    # Until the new record of a rename is stored, the record under the old name
+    # is the one to keep.
     local extension_dir="${EXTENSIONS_DIR}/${nameWithOwner}"
     local extension_json_file="${extension_dir}/extension.json"
     local extension_card_file="${extension_dir}/extension.webp"
@@ -337,11 +359,7 @@ process_extensions() {
         if [[ "${card_current}" == true ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
           echo "Skipping ${entry}: author, updatedAt, pushedAt and latest release match the existing record"
           skipped_extensions+=("${entry}")
-          valid_dirs+=("${extension_dir}")
-          if [[ -n "${rename}" ]]; then
-            renamed_extensions+=("${rename}")
-          fi
-          echo "::endgroup::"
+          accept_entry "${extension_dir}" "${rename}"
           continue
         elif [[ "${card_current}" == false ]]; then
           echo "Processing ${entry}: social card missing or changed"
@@ -428,10 +446,6 @@ process_extensions() {
 
     git_stage_and_commit "${extension_json_file}" "${extension_card_file}"
     updated_extensions+=("${entry}")
-    valid_dirs+=("${extension_dir}")
-    if [[ -n "${rename}" ]]; then
-      renamed_extensions+=("${rename}")
-    fi
-    echo "::endgroup::"
+    accept_entry "${extension_dir}" "${rename}"
   done < <(echo "$CSV_ENTRIES" | sort -f)
 }
