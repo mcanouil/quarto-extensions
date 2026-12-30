@@ -23,16 +23,6 @@ echo "Quarto version: ${quarto_version} (${QUARTO_CHANNEL})"
 
 ext_count=$(jq 'length' clone-manifest.json)
 
-# Package caches shared across extensions within this job only (never
-# persisted across jobs or runs, so cache poisoning is bounded to one batch).
-# The R library is per shard: concurrent install.packages into one library
-# is racy; renv, uv, and Julia caches are concurrency-safe.
-cache_root="${GITHUB_WORKSPACE}/cache"
-install -d -m 700 "${cache_root}/renv" "${cache_root}/uv" "${cache_root}/julia"
-for ((w = 0; w < RENDER_CONCURRENCY; w++)); do
-	install -d -m 700 "${cache_root}/r-lib-${w}"
-done
-
 # Make a new, empty directory in a work directory that a container could
 # change. Fails if the old path is still there, so that the caller never
 # writes through a link.
@@ -70,23 +60,8 @@ collect_logs() {
 # Run a script from stdin in a container for one entry. The container writes
 # its logs to LOG_DIR in the work directory, and never sees the published logs.
 docker_run_render() {
-	local run_timeout="$1" workdir="$2" log_dir="$3" render_dir="$4" shard="$5" mount_cache="$6"
-	shift 6
-	local cache_mount=()
-	# The shared cache is a read-write surface across repositories within this
-	# job, so only a caller that actually needs packages mounts it. A case
-	# statement, rather than an if, means a typo in a caller's mount_cache
-	# argument fails loudly instead of silently falling through to "no cache".
-	case "${mount_cache}" in
-	yes)
-		cache_mount=(-v "${cache_root}:/cache")
-		;;
-	no) ;;
-	*)
-		echo "::error::Invalid mount_cache value '${mount_cache}'. Expected 'yes' or 'no'." >&2
-		return 1
-		;;
-	esac
+	local run_timeout="$1" workdir="$2" log_dir="$3" render_dir="$4"
+	shift 4
 	fresh_dir "${workdir}/logs" || return 1
 	local run_status=0
 	run_container "render-$(basename "${workdir}")" "${run_timeout}" -i \
@@ -103,11 +78,10 @@ docker_run_render() {
 		-e XDG_CACHE_HOME="${workdir}/.cache" \
 		-e TEXMFVAR="/tmp/texmf-var" \
 		-e TEXMFCONFIG="/tmp/texmf-config" \
-		-e RENV_PATHS_CACHE="/cache/renv" \
-		-e UV_CACHE_DIR="/cache/uv" \
-		-e JULIA_DEPOT_PATH="/cache/julia:" \
-		-e R_LIBS_USER="/cache/r-lib-${shard}" \
-		"${cache_mount[@]}" \
+		-e RENV_PATHS_CACHE="${workdir}/cache/renv" \
+		-e UV_CACHE_DIR="${workdir}/cache/uv" \
+		-e JULIA_DEPOT_PATH="${workdir}/cache/julia:" \
+		-e R_LIBS_USER="${workdir}/cache/r-lib" \
 		-v "${workdir}:${workdir}" \
 		-w "${render_dir}" \
 		render-image \
@@ -169,26 +143,19 @@ framework_runs() {
 # Run the pinned framework against one clone. Its JSON is collected with the
 # logs of the container, so it travels with the logs the entry publishes.
 #
-# `suite` renders the repository's own documents and so keeps the dependency
-# cache. `schema` and `conformance` render only documents the framework
-# generates, which are markdown with shortcode invocations and no executable
-# cells, so they need no packages and mount no cache: that keeps them out of
-# the one surface shared between repositories.
-#
 # The root is the clone root, not the render directory. detect_test_mode reads
 # repository-root paths, and for a project entry the render directory is the
 # project path below it, holding neither _extensions/ nor tests/. Rooting here
 # keeps the framework looking where the mode was decided.
 run_framework() {
-	local mode="$1" workdir="$2" log_dir="$3" shard="$4" pre_status="$5"
+	local mode="$1" workdir="$2" log_dir="$3"
 	local repo_root="${workdir}/repo"
-	local tests_dir layers mount_cache
+	local tests_dir layers
 
 	case "${mode}" in
 	suite)
 		tests_dir="${repo_root}/tests"
 		layers=(--layer conformance --layer render --layer smoke)
-		mount_cache="yes"
 		;;
 	schema | conformance)
 		# The catalogue supplies the project, so the repository's own
@@ -196,7 +163,6 @@ run_framework() {
 		tests_dir="${workdir}/framework-tests"
 		fresh_dir "${tests_dir}" || return 0
 		printf 'project:\n  type: default\n  output-dir: _output\n' >"${tests_dir}/_quarto.yml"
-		mount_cache="no"
 		if [[ "${mode}" == "schema" ]]; then
 			layers=(--layer conformance --layer smoke)
 		else
@@ -208,17 +174,7 @@ run_framework() {
 		;;
 	esac
 
-	# A repository that has already failed the dependency source policy or a
-	# dependency install has not earned write access to a cache shared with
-	# every other repository in this job. framework_runs already refuses to
-	# call this function for such an entry; the shared cache is the one channel
-	# between repositories, so it keeps its own guard rather than trusting a
-	# caller to hold the line.
-	if [[ "${pre_status}" != "pass" ]]; then
-		mount_cache="no"
-	fi
-
-	docker_run_render "${FRAMEWORK_TIMEOUT}" "${workdir}" "${log_dir}" "${repo_root}" "${shard}" "${mount_cache}" \
+	docker_run_render "${FRAMEWORK_TIMEOUT}" "${workdir}" "${log_dir}" "${repo_root}" \
 		-v "${FRAMEWORK_DIR}:${FRAMEWORK_DIR}:ro" \
 		<<-EOF || true
 			set -uo pipefail
@@ -331,7 +287,6 @@ override_applies() {
 
 render_extension() {
 	local i="$1"
-	local shard="${2:-0}"
 
 	local id ext_type status workdir render_dir log_dir log_path ext
 	IFS=$'\x1f' read -r id ext_type status workdir render_dir log_dir log_path < <(
@@ -381,7 +336,7 @@ render_extension() {
 			fi
 			echo "Dependency install phase for ${id}: ${dep_sources[*]}" >>"${log_dir}/stdout.log"
 			run_dep_install() {
-				docker_run_render 600 "${workdir}" "${log_dir}" "${render_dir}" "${shard}" yes \
+				docker_run_render 600 "${workdir}" "${log_dir}" "${render_dir}" \
 					-e EXT_ID="${id}" \
 					<"${SCRIPT_DIR}/deps-install.sh"
 			}
@@ -411,7 +366,7 @@ render_extension() {
 		# Phase B: Render
 		if [[ "${status}" == "pass" ]]; then
 			render_rc=0
-			docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" "${shard}" yes \
+			docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" \
 				-e EXT_TYPE="${ext_type}" \
 				-e EXT_ID="${id}" \
 				-e WORKDIR="${workdir}" \
@@ -439,7 +394,7 @@ render_extension() {
 	fw_skip=0
 	fw_rendered=0
 	if [[ "$(framework_runs "${test_mode}" "${pre_framework_status}")" == "yes" ]]; then
-		run_framework "${test_mode}" "${workdir}" "${log_dir}" "${shard}" "${pre_framework_status}"
+		run_framework "${test_mode}" "${workdir}" "${log_dir}"
 		# The fallback branches of framework_verdict always emit a trailing
 		# newline, but `|| true` keeps this shard alive even if a future change
 		# to that contract lets a delimiter-less read hit EOF again.
@@ -488,6 +443,7 @@ render_extension() {
 		'{id: $id, type: $t, status: $s, log: $l, quarto_version: $qv, quarto_channel: $qc, stage: $st, failure_reason: $fr, test_mode: $test_mode, cases: {total: $fw_total, pass: $fw_pass, fail: $fw_fail, skip: $fw_skip}}' \
 		>"${results_dir}/${i}.json"
 
+	echo "Package cache for ${id}: $(du -sh "${workdir}/cache" 2>/dev/null | awk '{print $1}')"
 	remove_tree "${workdir}"
 }
 
@@ -498,7 +454,7 @@ render_shard() {
 	local shard="$1"
 	local i
 	for ((i = shard; i < ext_count; i += RENDER_CONCURRENCY)); do
-		render_extension "${i}" "${shard}"
+		render_extension "${i}"
 	done
 }
 
@@ -537,7 +493,6 @@ if [[ "${ext_count}" -gt 0 ]] && [[ "${render_count}" -eq 0 ]]; then
 fi
 
 echo "Rendered ${render_count}/${ext_count} extensions."
-echo "Shared cache size: $(du -sh "${cache_root}" 2>/dev/null | cut -f1)"
 df -h /
 echo "Results:"
 jq '.' results.json
