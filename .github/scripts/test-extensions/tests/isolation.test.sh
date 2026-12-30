@@ -1,0 +1,242 @@
+#!/usr/bin/env bash
+# Tests for the isolation between the entries of a batch. Run directly:
+# tests/isolation.test.sh
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck source=SCRIPTDIR/../../quarto-wizard/tests/helpers.sh
+source "${HERE}/../../quarto-wizard/tests/helpers.sh"
+# shellcheck source=SCRIPTDIR/../docker-config.sh
+source "${HERE}/../docker-config.sh"
+
+WORK="$(mktemp -d)"
+trap 'chmod -R u+rwX "${WORK}" 2>/dev/null; rm -rf "${WORK}"' EXIT
+
+mkdir -p "${WORK}/bin"
+cat >"${WORK}/bin/docker" <<'STUB'
+#!/usr/bin/env bash
+jq -cn '$ARGS.positional' --args -- "$@" >>"${GITHUB_WORKSPACE}/calls"
+[[ "$1" == "run" ]] || exit 0
+if [[ "$*" == *"quarto --version"* ]]; then
+	echo "1.11.9"
+	exit 0
+fi
+unset EXT_TYPE EXT_ID
+PHASE=""
+[[ "$*" == *"git clone"* ]] && PHASE="clone"
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+	-e)
+		export "${2?}"
+		shift
+		;;
+	-v)
+		[[ "$2" == *extension-test* ]] && PHASE="framework"
+		shift
+		;;
+	esac
+	shift
+done
+if [[ -z "${PHASE}" ]]; then
+	if [[ -n "${EXT_TYPE:-}" ]]; then PHASE="render"; else PHASE="deps"; fi
+fi
+export PHASE STUB_WORKDIR="${HOME}"
+STUB_STDIN="$(mktemp "${GITHUB_WORKSPACE}/stdin.XXXXXX")"
+export STUB_STDIN
+[[ "${PHASE}" == "clone" ]] || cat >"${STUB_STDIN}"
+bash -c "${STUB_PAYLOAD}"
+STUB
+cat >"${WORK}/bin/timeout" <<'STUB'
+#!/usr/bin/env bash
+while [[ "$1" == -* ]]; do shift; done
+shift
+exec "$@"
+STUB
+printf '#!/usr/bin/env bash\nexit 0\n' >"${WORK}/bin/git"
+chmod +x "${WORK}/bin/docker" "${WORK}/bin/timeout" "${WORK}/bin/git"
+
+# Run the clone and render scripts on one batch in a new workspace.
+# Sets RUN to the workspace and RUN_STATUS to the exit status.
+# The file "keep" of the workspace stands for a file that no entry owns.
+# Arguments:
+#   $1 - Name of the workspace
+#   $2 - Content of extensions-batch.json
+#   $3 - Shell code that each container runs, with PHASE (clone, deps, render
+#        or framework), STUB_WORKDIR, STUB_STDIN and the -e pairs in its
+#        environment
+run_batch() {
+	RUN="${WORK}/$1"
+	RUN_STATUS=0
+	mkdir -p "${RUN}/extension-test/_extensions/extension-test"
+	touch "${RUN}/extension-test/_extensions/extension-test/run.lua" "${RUN}/calls"
+	printf '%s' "$2" >"${RUN}/extensions-batch.json"
+	printf 'keep' >"${RUN}/keep"
+	(
+		cd "${RUN}"
+		export PATH="${WORK}/bin:${PATH}" QUARTO_CHANNEL=release GITHUB_WORKSPACE="${RUN}" \
+			RENDER_CONCURRENCY=1 STUB_PAYLOAD="$3"
+		bash "${HERE}/../clone-extensions.sh" && bash "${HERE}/../render-extensions.sh"
+	) >"${RUN}/log" 2>&1 || RUN_STATUS=$?
+}
+
+# Print each result of the last batch as id|status|stage|failure_reason.
+results() {
+	if [[ -f "${RUN}/results.json" ]]; then
+		jq -r '[.[] | "\(.id)|\(.status)|\(.stage)|\(.failure_reason)"] | join(" ")' "${RUN}/results.json"
+	else
+		echo "no results.json"
+	fi
+}
+
+exists() {
+	if [[ -e "$1" ]] || [[ -L "$1" ]]; then echo "yes"; else echo "no"; fi
+}
+
+BATCH='[{"id":"o/first","type":"document"},{"id":"o/second","type":"document"}]'
+
+run_batch named "${BATCH}" 'exit 0'
+check 'every container has a name and is removed' \
+	'render-test-0 render-test-1 render-test-0 render-test-0 render-test-1 render-test-1' \
+	"$(jq -rs '
+		. as $calls
+		| [range(length) | select($calls[.][0] == "run" and ($calls[.] | index("-v")))
+			| . as $n | $calls[$n] as $call
+			| (if ($call | index("--name")) then $call[($call | index("--name")) + 1] else "unnamed" end) as $name
+			| if $calls[$n + 1] == ["rm", "-f", $name] then $name else "\($name):kept" end]
+		| join(" ")' "${RUN}/calls")"
+
+check 'no container mounts the published logs' '0' \
+	"$(jq -s --arg logs "${RUN}/logs" '
+		[.[] | . as $call | range(length) | select($call[.] == "-v") | $call[. + 1]
+			| select(startswith($logs))] | length' "${RUN}/calls")"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch timeout "${BATCH}" '[[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]] && exit 124; exit 0'
+check 'a timed-out container is removed' '["rm","-f","render-test-0"]' \
+	"$(grep -A 1 -F '"EXT_TYPE=document"' "${RUN}/calls" | sed -n 2p)"
+check 'a timed-out render keeps its reason' 'o/first|fail|render|timeout o/second|pass||' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch locked "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		mkdir -p "${STUB_WORKDIR}/a/b"
+		chmod 000 "${STUB_WORKDIR}/a"
+	fi'
+check 'an entry that cannot be cleaned does not stop the next one' \
+	'o/first|pass|| o/second|pass||' "$(results)"
+check 'a directory without permissions is removed' 'no' "$(exists "${RUN}/test-0")"
+
+run_batch empty '[]' 'exit 0'
+check 'an empty batch gives an empty result' '0 []' "${RUN_STATUS} $(jq -c . "${RUN}/results.json")"
+
+# Print a published log of o/first in the last batch.
+published() {
+	cat "${RUN}/logs/o/first/release/1.11.9/$1" 2>/dev/null || true
+}
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch linked-stderr "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "deps|o/first" ]]; then
+		ln -sf "${GITHUB_WORKSPACE}/keep" "${LOG_DIR}/stderr.log"
+		exit 1
+	fi'
+check 'a linked stderr.log is not written through' 'keep' "$(cat "${RUN}/keep")"
+check 'a linked stderr.log does not stop the batch' 'o/first|fail|deps|exit 1 o/second|pass||' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch linked-log "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		ln -s "${GITHUB_WORKSPACE}/keep" "${LOG_DIR}/x.log"
+		printf "own" >"${STUB_WORKDIR}/x.log"
+		exit 1
+	fi'
+check 'a linked extra log is not written through' 'keep' "$(cat "${RUN}/keep")"
+check 'an extra log of the work directory is published' 'own' "$(published x.log)"
+check 'a linked extra log does not stop the batch' 'o/first|fail|render|exit 1 o/second|pass||' "$(results)"
+
+SCHEMA_BATCH='[{"id":"o/first","type":"document","test_mode":"schema"},{"id":"o/second","type":"document"}]'
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch linked-project "${SCHEMA_BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		mkdir -p "${STUB_WORKDIR}/framework-tests"
+		ln -s "${GITHUB_WORKSPACE}/keep" "${STUB_WORKDIR}/framework-tests/_quarto.yml"
+	fi'
+check 'a replaced framework directory is not written through' 'keep' "$(cat "${RUN}/keep")"
+check 'a replaced framework directory does not stop the batch' 'o/first|pass|| o/second|pass||' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch locked-workdir "${SCHEMA_BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		mkdir "${GITHUB_WORKSPACE}/other"
+		ln -s "${GITHUB_WORKSPACE}/other" "${STUB_WORKDIR}/framework-tests"
+		chmod 500 "${STUB_WORKDIR}"
+	fi'
+check 'a read-only work directory does not keep a link' '' "$(ls -A "${RUN}/other")"
+check 'a read-only work directory does not stop the batch' 'o/first|pass|| o/second|pass||' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch linked-logs "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		mkdir "${GITHUB_WORKSPACE}/other"
+		echo "other" >"${GITHUB_WORKSPACE}/other/stdout.log"
+		rm -rf "${STUB_WORKDIR}/logs"
+		ln -s "${GITHUB_WORKSPACE}/other" "${STUB_WORKDIR}/logs"
+	fi'
+check 'the target of a replaced log directory is kept' 'other' "$(cat "${RUN}/other/stdout.log")"
+check 'a replaced log directory is ignored' '0' "$(published stdout.log | grep -c other || true)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch unreadable "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		rm -f "${LOG_DIR}/stdout.log"
+		touch "${LOG_DIR}/stderr.log"
+		chmod 000 "${LOG_DIR}/stderr.log"
+	fi'
+check 'a missing or unreadable log does not stop the batch' 'o/first|pass|| o/second|pass||' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch retry "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "deps|o/first" ]]; then
+		if [[ -f "${STUB_WORKDIR}/tried" ]]; then
+			echo "try-2" >>"${LOG_DIR}/stderr.log"
+			exit 0
+		fi
+		touch "${STUB_WORKDIR}/tried"
+		echo "try-1" >>"${LOG_DIR}/stderr.log"
+		exit 1
+	fi'
+check 'both install attempts are published in order' 'try-1 retrying once try-2' \
+	"$(published stderr.log | grep -oE 'try-[12]|retrying once' | paste -sd ' ' -)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch clone-failure "${BATCH}" '
+	if [[ "${PHASE}" == "clone" && "${STUB_WORKDIR}" == */test-0 ]]; then
+		echo "clone broke" >&2
+		exit 1
+	fi'
+check 'a clone failure has a result' 'o/first|fail|clone|clone failed o/second|pass||' "$(results)"
+check 'a clone failure keeps its log' 'clone broke' "$(published stderr.log)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch verdict '[{"id":"o/first","type":"document","test_mode":"suite"}]' '
+	if [[ "${PHASE}" == "framework" ]]; then
+		json="$(sed -n "s/.*--json \"\([^\"]*\)\".*/\1/p" "${STUB_STDIN}")"
+		printf "%s" "{\"status\":\"pass\",\"summary\":{\"total\":3,\"pass\":3,\"fail\":0,\"skip\":0},\"layers\":{\"render\":{\"total\":2,\"pass\":2,\"fail\":0,\"skip\":0}}}" >"${json}"
+	fi'
+check 'the framework verdict still arrives' '3 3 0 0' \
+	"$(jq -r '.[0].cases | "\(.total) \(.pass) \(.fail) \(.skip)"' "${RUN}/results.json")"
+check 'the framework report is published' 'pass' "$(published extension-test.json | jq -r .status)"
+
+mkdir "${WORK}/target"
+touch "${WORK}/target/file"
+chmod 500 "${WORK}/target"
+ln -s "${WORK}/target" "${WORK}/link"
+status=0
+remove_tree "${WORK}/link" || status=$?
+check 'remove_tree removes a symlink' '0 no' "${status} $(exists "${WORK}/link")"
+check 'remove_tree keeps the target of a symlink' 'yes read-only' \
+	"$(exists "${WORK}/target/file") $(if [[ -w "${WORK}/target" ]]; then echo "writable"; else echo "read-only"; fi)"
+
+finish
