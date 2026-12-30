@@ -47,6 +47,13 @@ loads() {
 	path=$(cd "${WORKDIR}/repo/sub" && Rscript -e "suppressMessages(library($1)); cat(find.package('$1'))") || path="none"
 	if [[ "${path}" == "${R_LIBS_USER}/$1" ]]; then result "loads_$1" yes; else result "loads_$1" "${path}"; fi
 }
+# Cut the metadata files of rig to half, as a failed run can leave them.
+damage_cache() {
+	local file
+	for file in metadata/packages-v2.db p3m/p3m-status.json; do
+		truncate -s "$(($(stat -c %s "${RIG_CACHE_DIR}/${file}") / 2))" "${RIG_CACHE_DIR}/${file}"
+	done
+}
 # Run the dependency step on the clone, as render-extensions.sh does.
 deps() {
 	local status=0
@@ -225,9 +232,7 @@ status_of first_import import
 status_of first_sync sync
 second() { mkdir "$1" && cp renv.lock "$1" && (cd "$1" && import && sync); }
 status_of second_run second ../second
-for file in metadata/packages-v2.db p3m/p3m-status.json; do
-	truncate -s "$(($(stat -c %s "${RIG_CACHE_DIR}/${file}") / 2))" "${RIG_CACHE_DIR}/${file}"
-done
+damage_cache
 status_of damaged_run second ../damaged
 rm -rf "${RIG_CACHE_DIR}/metadata" "${RIG_CACHE_DIR}/p3m"
 status_of cleaned_run second ../cleaned
@@ -237,6 +242,8 @@ EOF
 start_case commands <<'EOF'
 status_of info rig pkg info --json cli
 status_of info_unknown rig pkg info --json notARealPkgXyz123
+# deps-install.sh reads this text to tell an unknown name from a failed lookup.
+result unknown_message "$(rig pkg info --json --with-repos Bioconductor notARealPkgXyz123 | jq '.error | startswith("Could not find package")')"
 printf 'library(cli)\nDT::datatable(1)\n' >script.R
 result scan "$(rig proj scan --json . | jq -r '[.packages[].package] | sort | join(" ")')"
 status_of plain_name install cli
@@ -268,9 +275,7 @@ EOF
 start_case step_damaged <<'EOF'
 cd "${WORKDIR}/repo"
 write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
-for file in metadata/packages-v2.db p3m/p3m-status.json; do
-	truncate -s "$(($(stat -c %s "${RIG_CACHE_DIR}/${file}") / 2))" "${RIG_CACHE_DIR}/${file}"
-done
+damage_cache
 status_of deps deps
 loads cli
 EOF
@@ -326,6 +331,7 @@ expect retry loads_cli yes "loads the package"
 
 expect commands info ok "finds a package"
 expect commands info_unknown failed "reports an unknown package"
+expect commands unknown_message true "says that it could not find the package"
 expect commands scan "DT cli" "finds the packages that the code uses"
 expect commands plain_name ok "installs a name"
 expect commands double_dash failed "does not accept -- before a name"

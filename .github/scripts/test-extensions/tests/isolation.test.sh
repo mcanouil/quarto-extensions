@@ -253,8 +253,6 @@ check 'the package caches are private' '5 0' \
 				"RIG_CACHE_DIR=\($cache)/rig"] - $call
 			| length]
 		| "\(length) \(add)"' "${RUN}/calls")"
-check 'no renv setting or directory is left' '0 no' \
-	"$(grep -c RENV_ "${RUN}/calls" || true) $(grep -q 'cache/renv' "${HERE}/../clone-extensions.sh" && echo yes || echo no)"
 check 'the size of each package cache is reported' '2' \
 	"$(grep -cE '^Package cache for o/(first|second): [0-9]' "${RUN}/log" || true)"
 

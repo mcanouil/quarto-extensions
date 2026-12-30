@@ -112,6 +112,10 @@ ensure_image_baseline() {
 install_packages() {
 	local installed name info
 	local missing=()
+	if [[ -z "$1" ]]; then
+		echo "No additional R packages to install." >>"${LOG_DIR}/stdout.log"
+		return 0
+	fi
 	# --vanilla: the .Rprofile of a repository can hide the installed packages.
 	installed=$(Rscript --vanilla -e 'writeLines(rownames(installed.packages()))' 2>>"${LOG_DIR}/stderr.log") || return 1
 	while IFS= read -r name <&3; do
@@ -197,19 +201,17 @@ for target in lock["targets"]:
 # Install the packages of renv.lock. rig runs in a scratch directory, so that
 # no file of the repository can change the project that it installs.
 install_from_lock() {
-	local clone="${PWD}" scratch names
+	local scratch names
 	scratch=$(mktemp -d) || return 1
-	clean_lock "${clone}/renv.lock" "${scratch}/renv.lock" || return 1
-	cd "${scratch}" || return 1
-	if rig proj renv import -r "$(rig default)" >>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"; then
-		check_lock rproj.lock || return 1
-		if rig pkg sync rproj.lock --no-install-r --no-sysreqs --library "${R_LIBS_USER}" \
+	clean_lock renv.lock "${scratch}/renv.lock" || return 1
+	if (cd "${scratch}" && rig proj renv import -r "$(rig default)") \
+		>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"; then
+		check_lock "${scratch}/rproj.lock" || return 1
+		if (cd "${scratch}" && rig pkg sync rproj.lock --no-install-r --no-sysreqs --library "${R_LIBS_USER}") \
 			>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"; then
-			cd "${clone}" || return 1
 			return 0
 		fi
 	fi
-	cd "${clone}" || return 1
 	echo "R package versions differ from renv.lock for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
 	names=$(jq -r '.Packages | to_entries[]
 		| select(.value.Source == "Repository" or .value.Source == "Bioconductor") | .key' "${scratch}/renv.lock") || return 1
