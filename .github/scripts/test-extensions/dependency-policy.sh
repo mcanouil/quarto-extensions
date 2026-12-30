@@ -54,18 +54,23 @@ if [[ -f uv.lock ]]; then
 fi
 
 if [[ -f renv.lock ]]; then
-  if jq -e '
+  # A lock file the check cannot read is refused, so the count must be a
+  # single 0 for the file to pass. White space in a source name is ignored.
+  if ! non_registry=$(jq -r '
     [
       (.Packages // {})
       | to_entries[]
       | .value
       | select(
-          ((.Source // "") | ascii_downcase) as $s
+          ((.Source // "") | gsub("\\s"; "") | ascii_downcase) as $s
           | ($s == "git" or $s == "github" or $s == "gitlab" or $s == "bitbucket" or $s == "url")
         )
     ]
-    | length > 0
-  ' renv.lock >/dev/null 2>&1; then
+    | length
+  ' renv.lock 2>/dev/null); then
+    echo "::error::Dependency policy violation in renv.lock. The file cannot be read."
+    errors=1
+  elif [[ "${non_registry}" != "0" ]]; then
     echo "::error::Dependency policy violation in renv.lock. Non-registry package source detected."
     errors=1
   fi
