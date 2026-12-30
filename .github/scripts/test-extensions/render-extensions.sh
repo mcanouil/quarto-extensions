@@ -51,7 +51,7 @@ docker_run_render() {
 		return 1
 		;;
 	esac
-	timeout --kill-after=30 "${run_timeout}" docker run --rm -i \
+	run_container "render-$(basename "${workdir}")" "${run_timeout}" -i \
 		--user "${DOCKER_USER}" \
 		"${DOCKER_SECURITY_OPTS[@]}" \
 		"$@" \
@@ -433,10 +433,6 @@ render_extension() {
 		echo "::warning::Result: ${id} FAILED"
 	fi
 
-	# Clean up workdir now that logs are copied
-	chmod -R u+w "${workdir}" 2>/dev/null || true
-	rm -rf "${workdir}"
-
 	jq -cn \
 		--arg id "${id}" \
 		--arg t "${ext_type}" \
@@ -453,6 +449,8 @@ render_extension() {
 		--argjson fw_skip "${fw_skip}" \
 		'{id: $id, type: $t, status: $s, log: $l, quarto_version: $qv, quarto_channel: $qc, stage: $st, failure_reason: $fr, test_mode: $test_mode, cases: {total: $fw_total, pass: $fw_pass, fail: $fw_fail, skip: $fw_skip}}' \
 		>"${results_dir}/${i}.json"
+
+	remove_tree "${workdir}"
 }
 
 # Static interleaved sharding: shard w renders indices i where
