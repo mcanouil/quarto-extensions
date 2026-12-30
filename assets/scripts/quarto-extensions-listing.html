@@ -155,6 +155,37 @@
       return STATUSES.find((status) => lower.has(status.name)) || null;
     };
 
+    const repositoryBasics = (item) => [
+      {
+        name: 'Description',
+        icon: 'bi-card-text',
+        present: item.hasDescription,
+        detail: 'Shown on the card and used by the search.',
+        fix: 'Add a description in the About section of the repository.'
+      },
+      {
+        name: 'Topics',
+        icon: 'bi-tags',
+        present: item.hasTopics,
+        detail: 'Used by the category filter and the search.',
+        fix: 'Add topics that say what the extension does. Topics such as "quarto" or "quarto-extension" do not count.'
+      },
+      {
+        name: 'Stable version',
+        icon: 'bi-bookmark',
+        present: Boolean(item.version),
+        detail: `Latest version: ${item.version}.`,
+        fix: 'Publish a release with a tag such as 1.2.3 or v1.2.3. Pre-releases do not count.'
+      },
+      {
+        name: 'Licence',
+        icon: 'bi-file-earmark-text',
+        present: item.license !== 'none',
+        detail: `Licence on GitHub: ${item.license}.`,
+        fix: 'Add a LICENSE file to the repository, so that people know how they can use the extension.'
+      }
+    ];
+
     // -----------------------------------------------------------------------
     // URL state
     // -----------------------------------------------------------------------
@@ -267,6 +298,21 @@
       <button type="button" class="badge bg-light text-dark border-0 me-1 category-badge"
         data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('');
 
+    const basicsButton = (item) => {
+      const basics = repositoryBasics(item);
+      const missing = basics.filter((basic) => !basic.present).map((basic) => basic.name.toLowerCase());
+      const label = [
+        `Repository basics: ${basics.length - missing.length} of ${basics.length}.`,
+        missing.length ? `Missing: ${missing.join(', ')}.` : '',
+        'View the checklist.'
+      ].filter(Boolean).join(' ');
+      return `<button type="button" class="basics-btn" data-modal="basics" data-key="${escapeHtml(item.key)}"
+        aria-label="${escapeHtml(label)}">
+        ${basics.map((basic) => `<i class="bi ${basic.icon} ${basic.present ? 'basics-present' : 'basics-missing'}"
+          title="${basic.name}: ${basic.present ? 'present' : 'missing'}" aria-hidden="true"></i>`).join('')}
+      </button>`;
+    };
+
     const cardMarkup = (item) => {
       const banner = statusBanner(item.categories);
       const image = item.image || PLACEHOLDER;
@@ -305,6 +351,7 @@
             </p>
             <p class="card-text flex-grow-1 extension-description">${escapeHtml(item.description)}</p>
             <div class="card-categories mb-2">${categoryBadges(item)}</div>
+            <div class="mb-1">${basicsButton(item)}</div>
             <div class="card-footer-info d-flex justify-content-between align-items-center small text-muted">
               <span><i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
                 <span class="visually-hidden">Stars:</span> ${item.stars}</span>
@@ -411,6 +458,19 @@
           </li>
         </ul>`
       }),
+      basics: (item) => ({
+        title: `Repository basics of ${item.title}`,
+        body: `<ul class="list-group list-group-flush">
+          ${repositoryBasics(item).map((basic) => `<li class="list-group-item d-flex gap-3">
+            <i class="bi ${basic.present ? 'bi-check-circle-fill basics-present' : 'bi-circle basics-missing'}" aria-hidden="true"></i>
+            <div>
+              <p class="fw-bold mb-1">${basic.name}
+                <span class="fw-normal ${basic.present ? 'visually-hidden' : 'basics-missing'}">${basic.present ? 'present' : 'missing'}</span></p>
+              <p class="small mb-0">${escapeHtml(basic.present ? basic.detail : basic.fix)}</p>
+            </div>
+          </li>`).join('')}
+        </ul>`
+      }),
       tests: (item) => {
         const rows = item.tests
           .slice()
@@ -450,12 +510,13 @@
       }
     };
 
-    const openModal = (kind, key) => {
-      const item = byKey.get(key);
+    const openModal = (kind, trigger) => {
+      const item = byKey.get(trigger.dataset.key);
       if (!item || !modalContent[kind]) return;
       const { title, body } = modalContent[kind](item);
       els.modalTitle.textContent = title;
       els.modalBody.innerHTML = body;
+      els.modal.addEventListener('hidden.bs.modal', () => trigger.focus(), { once: true });
       window.bootstrap.Modal.getOrCreateInstance(els.modal).show();
     };
 
@@ -555,7 +616,7 @@
 
       const trigger = event.target.closest('[data-modal]');
       if (trigger) {
-        openModal(trigger.dataset.modal, trigger.dataset.key);
+        openModal(trigger.dataset.modal, trigger);
       }
     });
 

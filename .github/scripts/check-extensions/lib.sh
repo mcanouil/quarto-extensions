@@ -8,6 +8,10 @@ LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=../test-extensions/retry.sh
 source "${LIB_DIR}/../test-extensions/retry.sh"
 
+# Minimum age of a submitted repository, in days.
+# shellcheck disable=SC2034  # The scripts that source this file read it.
+MIN_AGE_DAYS=30
+
 errors_json="[]"
 notes_json="[]"
 

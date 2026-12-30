@@ -3,7 +3,10 @@ name: Check Extensions
 on:
   workflow_dispatch:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # The scheduled release of a held submission removes its hold label, and
+    # that removal starts the check again. The removal of another label runs
+    # nothing.
+    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
     branches:
       - main
 
@@ -15,14 +18,16 @@ env:
   NUMBER: ${{ github.event.pull_request.number }}
   CSV_FILE: "extensions/quarto-extensions.csv"
 
+# The removal of a label other than the hold label gets its own group, so
+# that it does not cancel a check in progress before its jobs are skipped.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}${{ github.event.action == 'unlabeled' && github.event.label.name != 'Status: Blocked :lock:' && '-ignored' || '' }}"
   cancel-in-progress: true
 
 jobs:
   check-submission:
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) }}
+    if: "${{ github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) && (github.event.action != 'unlabeled' || github.event.label.name == 'Status: Blocked :lock:') }}"
     timeout-minutes: 10
     outputs:
       submission: ${{ steps.check-submission.outputs.SUBMISSION }}
@@ -73,13 +78,14 @@ jobs:
     env:
       DIFF: ${{ needs.check-submission.outputs.diff }}
     outputs:
-      failed: ${{ steps.duplicate.outcome == 'failure' || steps.topics.outcome == 'failure' || steps.description.outcome == 'failure' || steps.release.outcome == 'failure' || steps.redirection.outcome == 'failure' || steps.structure.outcome == 'failure' }}
+      failed: ${{ steps.duplicate.outcome == 'failure' || steps.topics.outcome == 'failure' || steps.description.outcome == 'failure' || steps.release.outcome == 'failure' || steps.redirection.outcome == 'failure' || steps.structure.outcome == 'failure' || steps.maturity.outcome == 'failure' }}
       duplicate-errors: ${{ steps.duplicate.outputs.errors || '[]' }}
       topics-errors: ${{ steps.topics.outputs.errors || '[]' }}
       description-errors: ${{ steps.description.outputs.errors || '[]' }}
       release-errors: ${{ steps.release.outputs.errors || '[]' }}
       redirection-errors: ${{ steps.redirection.outputs.errors || '[]' }}
       structure-errors: ${{ steps.structure.outputs.errors || '[]' }}
+      maturity-errors: ${{ steps.maturity.outputs.errors || '[]' }}
       release-notes: ${{ steps.release.outputs.notes || '[]' }}
       wizard-notes: ${{ steps.wizard.outputs.notes || '[]' }}
     steps:
@@ -117,6 +123,11 @@ jobs:
         continue-on-error: true
         shell: bash
         run: bash .github/scripts/check-extensions/check-structure.sh
+      - name: Check for repository age and activity
+        id: maturity
+        continue-on-error: true
+        shell: bash
+        run: bash .github/scripts/check-extensions/check-maturity.sh
       - name: Check for Quarto Wizard support
         id: wizard
         continue-on-error: true
@@ -167,7 +178,7 @@ jobs:
       - check-submission
       - check-metadata
       - check-render
-    if: always() && github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository)
+    if: "always() && github.event.pull_request.draft != true && (github.event.pull_request.head.ref != 'ci/sort-extensions' || github.event.pull_request.head.repo.full_name != github.repository) && (github.event.action != 'unlabeled' || github.event.label.name == 'Status: Blocked :lock:')"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -186,6 +197,7 @@ jobs:
           RELEASE_ERRORS: ${{ needs.check-metadata.outputs.release-errors }}
           REDIRECTION_ERRORS: ${{ needs.check-metadata.outputs.redirection-errors }}
           STRUCTURE_ERRORS: ${{ needs.check-metadata.outputs.structure-errors }}
+          MATURITY_ERRORS: ${{ needs.check-metadata.outputs.maturity-errors }}
           RELEASE_NOTES: ${{ needs.check-metadata.outputs.release-notes }}
           WIZARD_NOTES: ${{ needs.check-metadata.outputs.wizard-notes }}
           RENDER_RESULT: ${{ needs.check-render.result }}
@@ -214,6 +226,7 @@ jobs:
           "${RELEASE_ERRORS}" \
           "${REDIRECTION_ERRORS}" \
           "${STRUCTURE_ERRORS}" \
+          "${MATURITY_ERRORS}" \
           "${RENDER_ERRORS}"; do
             if [[ "${errors_json}" != "[]" && "${errors_json}" != "" ]]; then
               errors_found=true
@@ -233,6 +246,7 @@ jobs:
             "${RELEASE_ERRORS}" \
             "${REDIRECTION_ERRORS}" \
             "${STRUCTURE_ERRORS}" \
+            "${MATURITY_ERRORS}" \
             "${RENDER_ERRORS}"; do
               if [[ "${errors_json}" != "[]" && "${errors_json}" != "" ]]; then
                 while read -r error_obj; do
@@ -311,8 +325,7 @@ jobs:
           fi
 
           mkdir -p ./extensions-check-summary
-          echo ${NUMBER} > ./extensions-check-summary/pr_number
-          cp ${GITHUB_STEP_SUMMARY} ./extensions-check-summary/summary.md
+          cp "${GITHUB_STEP_SUMMARY}" ./extensions-check-summary/summary.md
 
       - uses: actions/upload-artifact@v7
         if: needs.check-submission.outputs.submission == 'true'

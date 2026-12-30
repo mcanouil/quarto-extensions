@@ -13,12 +13,14 @@ on:
       - ".github/scripts/test-extensions/**"
       - ".github/scripts/quarto-wizard/**"
       - ".github/scripts/check-extensions/**"
+      - "assets/scripts/**/*.sh"
       - ".github/workflows/test-scripts.yml"
   pull_request:
     paths:
       - ".github/scripts/test-extensions/**"
       - ".github/scripts/quarto-wizard/**"
       - ".github/scripts/check-extensions/**"
+      - "assets/scripts/**/*.sh"
       - ".github/workflows/test-scripts.yml"
 
 concurrency:
@@ -39,6 +41,7 @@ jobs:
             .github/scripts/test-extensions
             .github/scripts/quarto-wizard
             .github/scripts/check-extensions
+            assets/scripts
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -52,4 +55,7 @@ jobs:
           .github/scripts/quarto-wizard/tests/prefetch.test.sh
           .github/scripts/quarto-wizard/tests/extension.test.sh
           .github/scripts/check-extensions/tests/check-release.test.sh
+          .github/scripts/check-extensions/tests/check-maturity.test.sh
+          .github/scripts/check-extensions/tests/hold.test.sh
           .github/scripts/check-extensions/tests/preflight-render.test.sh
+          assets/scripts/tests/build-index.test.sh
