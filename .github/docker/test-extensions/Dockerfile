@@ -24,7 +24,8 @@ RUN lib="$(R RHOME)/site-library" \
     ggplot2 dplyr tidyverse \
     kableExtra palmerpenguins gt tibble ragg \
     magick V8 \
-    && rm -rf /root/.cache/rig
+    && rm -rf /root/.cache/rig \
+    && Rscript -e 'library(rmarkdown)'
 
 # Common LaTeX packages to avoid runtime CTAN mirror dependency
 RUN if command -v tlmgr >/dev/null 2>&1; then \

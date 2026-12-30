@@ -37,7 +37,9 @@ status_of() {
 write_lock() { printf '{"R":{"Version":"%s","Repositories":[{"Name":"CRAN","URL":"https://p3m.dev/cran/latest"}]}%s}\n' "$1" "$2" >renv.lock; }
 package() { printf '"%s":{"Package":"%s","Version":"%s","Source":"Repository","Repository":"CRAN"}' "$1" "$1" "$2"; }
 import() { rig proj renv import -r "${image_r}"; }
-sync() { rig pkg sync --library "${R_LIBS_USER}" --no-install-r --no-sysreqs; }
+sync_command=(rig pkg sync --library "${R_LIBS_USER}" --no-install-r --no-sysreqs)
+sync() { "${sync_command[@]}"; }
+hosts() { result hosts "$(sed -n '/^sources = /p' rproj.lock | grep -oE 'https?://[^/"]+' | sort -u | paste -sd ' ' -)"; }
 install() { rig pkg install --no-sysreqs --library "${R_LIBS_USER}" "$@"; }
 # Load a package from a directory of the clone, as a render does.
 loads() {
@@ -108,11 +110,10 @@ write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
 status_of import import
 status_of sync sync
 loads cli
-result hosts "$(sed -n '/^sources = /p' rproj.lock | grep -oE 'https?://[^/"]+' | sort -u | paste -sd ' ' -)"
+hosts
 EOF
 wait
-mkdir "${WORK}/seed"
-cp -R "${WORK}/registry/cache/rig/." "${WORK}/seed"
+cp -R "${WORK}/registry/cache/rig" "${WORK}/seed"
 
 start_case concurrency <<'EOF'
 cat >peak.py <<'PY'
@@ -147,7 +148,7 @@ PY
 write_lock 4.3.1 ",\"Packages\":{$(package R6 2.5.1),$(package labeling 0.4.2)}"
 status_of import import
 export RIG_CONCURRENT_INSTALLS=1
-status_of sync python3 peak.py peak rig pkg sync --library "${R_LIBS_USER}" --no-install-r --no-sysreqs
+status_of sync python3 peak.py peak "${sync_command[@]}"
 result peak "$(cat peak)"
 EOF
 
@@ -184,7 +185,7 @@ version=$(rig pkg info --json --with-repos Bioconductor BiocGenerics | jq -r '.V
 bioc_lock "${image_r}" "${release}" "${version}"
 status_of current_import import
 status_of current_sync sync
-result hosts "$(sed -n '/^sources = /p' rproj.lock | grep -oE 'https?://[^/"]+' | sort -u | paste -sd ' ' -)"
+hosts
 EOF
 
 start_case parent_project <<'EOF'
@@ -212,7 +213,7 @@ start_case retry <<'EOF'
 write_lock 4.3.1 ",\"Packages\":{$(package cli 3.6.6)}"
 status_of first_import import
 status_of first_sync sync
-second() { rm -rf "$1" && mkdir "$1" && cp renv.lock "$1" && (cd "$1" && import && sync); }
+second() { mkdir "$1" && cp renv.lock "$1" && (cd "$1" && import && sync); }
 status_of second_run second ../second
 for file in metadata/packages-v2.db p3m/p3m-status.json; do
 	truncate -s "$(($(stat -c %s "${RIG_CACHE_DIR}/${file}") / 2))" "${RIG_CACHE_DIR}/${file}"
