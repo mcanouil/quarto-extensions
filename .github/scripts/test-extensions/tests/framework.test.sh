@@ -164,9 +164,8 @@ check 'a prior pass is overridden by the same framework result' 'yes' \
 eval_function run_framework
 
 # run_framework's only externally observable action is the docker_run_render
-# call it makes, so that call is stubbed here to capture the root it was
-# given rather than run for real: this proves the decision without a
-# container. The constants below stand in for the readonly ones
+# call it makes, so that call is stubbed here to capture the root it is given,
+# without a container. The constants below stand in for the readonly ones
 # render-extensions.sh sets at top level, which this eval does not pick up.
 # Read by the eval'd run_framework body, which shellcheck cannot see through
 # the sed extraction above.
