@@ -190,25 +190,6 @@ record_is_current() {
   [[ "${stored}" == "${current}" ]]
 }
 
-# Report whether the stored social card still matches the repository.
-#
-# The URL holds a hash that changes with the card. The image host limits the
-# request rate, so one needless download can cost minutes of waiting. The hash
-# also depends on who asks: compare only URLs that the workflow token fetched.
-# Arguments:
-#   $1 - record_file: Stored extension.json
-#   $2 - key: Lower-cased entry the record is stored under
-#   $3 - card_url: Current card URL
-#   $4 - card_file: Stored card
-card_is_current() {
-  local record_file="$1"
-  local key="$2"
-  local card_url="$3"
-  local card_file="$4"
-
-  [[ -f "${card_file}" && "$(stored_card_url "${record_file}" "${key}")" == "${card_url}" ]]
-}
-
 # Print the card URL of a stored record, or nothing without one.
 # Arguments:
 #   $1 - record_file: Stored extension.json
@@ -319,9 +300,13 @@ process_extensions() {
 
     repo_info=$(echo "${repo_info}" | jq --arg author "${author}" '. + {author: $author}')
 
-    local card_url card_current=false
+    # The URL holds a hash that changes with the card. The image host limits the
+    # request rate, so one needless download can cost minutes of waiting. The hash
+    # also depends on who asks: compare only URLs that the workflow token fetched.
+    local card_url previous_card_url card_current=false
     card_url=$(echo "${repo_info}" | jq -r '.openGraphImageUrl')
-    if card_is_current "${extension_json_file}" "${entry,,}" "${card_url}" "${extension_card_file}"; then
+    previous_card_url=$(stored_card_url "${extension_json_file}" "${entry,,}")
+    if [[ -f "${extension_card_file}" && "${previous_card_url}" == "${card_url}" ]]; then
       card_current=true
     fi
 
@@ -406,10 +391,6 @@ process_extensions() {
     # field from extension.json, so this is the only per-extension artefact
     # beyond the record itself.
     if [[ "${card_current}" == false ]] && ! extension_image_file "${card_url}" "${extension_card_file}"; then
-      # Keep the URL of the stored card, so that the card stays out of date and
-      # the next run tries the download again.
-      local previous_card_url
-      previous_card_url=$(stored_card_url "${extension_json_file}" "${entry,,}")
       if [[ -n "${previous_card_url}" ]]; then
         repo_info=$(echo "${repo_info}" | jq --arg url "${previous_card_url}" '. + {openGraphImageUrl: $url}')
       fi

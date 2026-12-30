@@ -92,8 +92,6 @@ echo "::notice title=Updated Extensions::Count: ${#updated_extensions[@]}"
 if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
   echo "::notice title=Renamed Extensions (Auto-Fixed)::Count: ${#renamed_extensions[@]}"
 fi
-# A failed entry keeps its stored record, so it does not fail the run: that
-# would also hold back the tests and the deployment of every other entry.
 if [[ ${#failed_extensions[@]} -gt 0 ]]; then
   echo "::warning title=Extensions Not Refreshed::Count: ${#failed_extensions[@]}"
 fi
