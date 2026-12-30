@@ -1,0 +1,25 @@
+pandoc 
+
+  to: html
+  output-file: missing-variable.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Shortcode with a variable that does not exist
+  
+
+(W) [lua-env] Variable 'quarto.nope' not found in lua-env metadata.
+
+Output created: _site/missing-variable.html
+
+

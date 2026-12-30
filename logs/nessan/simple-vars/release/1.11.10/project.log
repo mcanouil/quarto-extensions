@@ -1,0 +1,66 @@
+pandoc 
+
+  to: html
+  output-file: index.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: The `simple-vars` Extension
+  
+
+Error running filter '/opt/quarto/share/filters/main.lua':
+...amples/example01/_extensions/simple-vars/simple-vars.lua:157: invalid capture index %7
+stack traceback:
+	...amples/example01/_extensions/simple-vars/simple-vars.lua:157: in function <...amples/example01/_extensions/simple-vars/simple-vars.lua:155>
+	[C]: in ?
+	[C]: in method 'walk'
+	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	/opt/quarto/share/filters/main.lua:577: in local 'checked_walk'
+	/opt/quarto/share/filters/main.lua:632: in function 'run_emulated_filter'
+	/opt/quarto/share/filters/main.lua:1320: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
+	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
+stack traceback:
+	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	/opt/quarto/share/filters/main.lua:577: in local 'checked_walk'
+	/opt/quarto/share/filters/main.lua:632: in function 'run_emulated_filter'
+	/opt/quarto/share/filters/main.lua:1320: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
+	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
+
+(ERROR) Error running filter '/opt/quarto/share/filters/main.lua':
+...amples/example01/_extensions/simple-vars/simple-vars.lua:157: invalid capture index %7
+stack traceback:
+	...amples/example01/_extensions/simple-vars/simple-vars.lua:157: in function <...amples/example01/_extensions/simple-vars/simple-vars.lua:155>
+	[C]: in ?
+	[C]: in method 'walk'
+	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	/opt/quarto/share/filters/main.lua:577: in local 'checked_walk'
+	/opt/quarto/share/filters/main.lua:632: in function 'run_emulated_filter'
+	/opt/quarto/share/filters/main.lua:1320: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
+	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
+stack traceback:
+	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	/opt/quarto/share/filters/main.lua:577: in local 'checked_walk'
+	/opt/quarto/share/filters/main.lua:632: in function 'run_emulated_filter'
+	/opt/quarto/share/filters/main.lua:1320: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
+	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
+
+(ERROR) Pandoc conversion failed (exit code 83)
+

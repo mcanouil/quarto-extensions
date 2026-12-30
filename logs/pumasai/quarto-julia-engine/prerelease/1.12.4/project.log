@@ -1,0 +1,27 @@
+Starting julia control server process. This might take a while...
+
+(ERROR) NotFound: Failed to spawn 'julia': entity not found
+
+Stack trace:
+    at spawnChildInner (ext:deno_process/40_process.js:1:3101)
+    at spawnChild (ext:deno_process/40_process.js:1:3387)
+    at Command.spawn (ext:deno_process/40_process.js:1:10833)
+    at ensureQuartoNotebookRunnerEnvironment (file:///home/runner/work/quarto-extensions/quarto-extensions/test-24/repo/_extensions/julia-engine/julia-engine.js:936:24)
+    at startOrReuseJuliaServer (file:///home/runner/work/quarto-extensions/quarto-extensions/test-24/repo/_extensions/julia-engine/julia-engine.js:849:13)
+    at getJuliaServerConnection (file:///home/runner/work/quarto-extensions/quarto-extensions/test-24/repo/_extensions/julia-engine/julia-engine.js:995:28)
+    at executeJulia (file:///home/runner/work/quarto-extensions/quarto-extensions/test-24/repo/_extensions/julia-engine/julia-engine.js:1096:22)
+    at Object.execute (file:///home/runner/work/quarto-extensions/quarto-extensions/test-24/repo/_extensions/julia-engine/julia-engine.js:750:26)
+    at renderExecute (file:///opt/quarto/bin/quarto.js:132937:46)
+    at renderFileInternal (file:///opt/quarto/bin/quarto.js:133196:41)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:132986:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:133558:23)
+    at async file:///opt/quarto/bin/quarto.js:138819:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:138647:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:23590:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:23467:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:185351:5)
+    at async file:///opt/quarto/bin/quarto.js:185380:5
+    at async file:///opt/quarto/bin/quarto.js:185234:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:185236:5)
+    at async file:///opt/quarto/bin/quarto.js:185373:3
+

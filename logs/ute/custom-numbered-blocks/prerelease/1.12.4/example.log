@@ -1,0 +1,23 @@
+(ERROR) Include directive failed.
+  in file /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example.qmd, 
+  could not find file /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/list-of-news.qmd.
+
+Stack trace:
+    at retrieveInclude (file:///opt/quarto/bin/quarto.js:82710:13)
+    at standaloneInclude (file:///opt/quarto/bin/quarto.js:82743:9)
+    at processMarkdownIncludes (file:///opt/quarto/bin/quarto.js:82981:30)
+    at expandIncludes (file:///opt/quarto/bin/quarto.js:83012:9)
+    at async projectResolveFullMarkdownForFile (file:///opt/quarto/bin/quarto.js:90744:21)
+    at async fileExecutionEngine (file:///opt/quarto/bin/quarto.js:91177:22)
+    at async fileExecutionEngineAndTarget (file:///opt/quarto/bin/quarto.js:91203:18)
+    at async render (file:///opt/quarto/bin/quarto.js:138559:22)
+    at async file:///opt/quarto/bin/quarto.js:138819:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:138647:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:23590:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:23467:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:185351:5)
+    at async file:///opt/quarto/bin/quarto.js:185380:5
+    at async file:///opt/quarto/bin/quarto.js:185234:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:185236:5)
+    at async file:///opt/quarto/bin/quarto.js:185373:3
+

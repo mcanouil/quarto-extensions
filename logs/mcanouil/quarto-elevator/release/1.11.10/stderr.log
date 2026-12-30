@@ -1,0 +1,86 @@
+Cloning into 'repo'...
+[ 1/13] tests/disabled-inline.qmd
+[ 2/13] tests/enabled-block.qmd
+[ 3/13] tests/nested/page.qmd
+[ 4/13] tests/call-order.qmd
+[ 5/13] tests/enabled-inline.qmd
+[ 6/13] tests/non-html.qmd
+[ 7/13] tests/disabled-block.qmd
+[ 8/13] example.qmd
+[ 9/13] docs/examples.qmd
+ERROR: The extension Clip is incompatible with this quarto version.
+
+Extension requires: >=1.12.1
+Quarto version: 1.11.10
+
+Stack trace:
+    at validateExtension (file:///opt/quarto/bin/quarto.js:86310:11)
+    at readExtension (file:///opt/quarto/bin/quarto.js:86476:3)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86085:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86091:33)
+    at async readExtension (file:///opt/quarto/bin/quarto.js:86339:30)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86085:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86091:33)
+    at async loadExtensions (file:///opt/quarto/bin/quarto.js:85985:104)
+    at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85849:25)
+    at async extensionShortcodes (file:///opt/quarto/bin/quarto.js:95971:27)
+    at async quartoFilterParams (file:///opt/quarto/bin/quarto.js:95914:25)
+    at async filterParamsJson (file:///opt/quarto/bin/quarto.js:95586:8)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120915:22)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122367:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132153:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132130:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131846:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:132417:23)
+    at async file:///opt/quarto/bin/quarto.js:137662:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137490:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16936:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16813:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:184092:5)
+    at async file:///opt/quarto/bin/quarto.js:184121:5
+    at async file:///opt/quarto/bin/quarto.js:183975:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183977:5)
+    at async file:///opt/quarto/bin/quarto.js:184114:3
+Render failed, retrying once...
+[ 1/13] tests/disabled-inline.qmd
+[ 2/13] tests/enabled-block.qmd
+[ 3/13] tests/nested/page.qmd
+[ 4/13] tests/call-order.qmd
+[ 5/13] tests/enabled-inline.qmd
+[ 6/13] tests/non-html.qmd
+[ 7/13] tests/disabled-block.qmd
+[ 8/13] example.qmd
+[ 9/13] docs/examples.qmd
+ERROR: The extension Clip is incompatible with this quarto version.
+
+Extension requires: >=1.12.1
+Quarto version: 1.11.10
+
+Stack trace:
+    at validateExtension (file:///opt/quarto/bin/quarto.js:86310:11)
+    at readExtension (file:///opt/quarto/bin/quarto.js:86476:3)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86085:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86091:33)
+    at async readExtension (file:///opt/quarto/bin/quarto.js:86339:30)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86085:27)
+    at async readExtensions (file:///opt/quarto/bin/quarto.js:86091:33)
+    at async loadExtensions (file:///opt/quarto/bin/quarto.js:85985:104)
+    at async Object.extensions2 [as extensions] (file:///opt/quarto/bin/quarto.js:85849:25)
+    at async extensionShortcodes (file:///opt/quarto/bin/quarto.js:95971:27)
+    at async quartoFilterParams (file:///opt/quarto/bin/quarto.js:95914:25)
+    at async filterParamsJson (file:///opt/quarto/bin/quarto.js:95586:8)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120915:22)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122367:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132153:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132130:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131846:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:132417:23)
+    at async file:///opt/quarto/bin/quarto.js:137662:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137490:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16936:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16813:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:184092:5)
+    at async file:///opt/quarto/bin/quarto.js:184121:5
+    at async file:///opt/quarto/bin/quarto.js:183975:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183977:5)
+    at async file:///opt/quarto/bin/quarto.js:184114:3

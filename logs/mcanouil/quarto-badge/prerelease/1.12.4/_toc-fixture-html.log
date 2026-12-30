@@ -1,0 +1,40 @@
+pandoc 
+
+  to: html
+  output-file: _toc-fixture.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Table of contents fixture
+  extensions:
+    badge:
+      badges:
+        - key: linked
+          colour: springgreen
+          icon: tag
+          href: https://example.com/?a=1&v={{value}}
+          target: _blank
+        - key: plain
+          class: bg-info
+          title: About {{value}}
+        - key: malformed
+          class: bg-info
+          href: not a url
+  
+
+(W) [badge] Ignoring malformed href "not a url" for badge key "malformed".
+
+Output created: _toc-fixture.html
+
+

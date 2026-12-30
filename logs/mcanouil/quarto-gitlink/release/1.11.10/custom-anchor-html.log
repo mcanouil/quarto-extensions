@@ -1,0 +1,32 @@
+
+
+pandoc 
+
+  to: html
+  output-file: custom-anchor.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  extensions:
+    gitlink:
+      platform: noteforge
+      repository-name: owner/repo
+      custom-platforms-file: note-platforms.yml
+  title: Custom pattern that looks like a comment anchor
+  
+
+
+
+Output created: custom-anchor.html
+
+

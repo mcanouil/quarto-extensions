@@ -1,0 +1,80 @@
+Cloning into 'repo'...
+pandoc 
+  to: revealjs
+  output-file: template.html
+  standalone: true
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1280
+  height: 720
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  title: My animated deck
+  revealjs-plugins:
+    - revealjs-anime
+  
+Output created: template.html
+
+ERROR: Specified Reveal plugin directory 'revealjs-anime' does not exist.
+
+Stack trace:
+    at pluginFromBundle (file:///opt/quarto/bin/quarto.js:180468:11)
+    at revealPluginExtras (file:///opt/quarto/bin/quarto.js:180262:52)
+    at async Object.formatExtras (file:///opt/quarto/bin/quarto.js:180838:34)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120599:56)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122367:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132153:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132130:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131846:9)
+    at async render (file:///opt/quarto/bin/quarto.js:137394:19)
+    at async file:///opt/quarto/bin/quarto.js:137662:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137490:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16936:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16813:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:184092:5)
+    at async file:///opt/quarto/bin/quarto.js:184121:5
+    at async file:///opt/quarto/bin/quarto.js:183975:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183977:5)
+    at async file:///opt/quarto/bin/quarto.js:184114:3
+Render failed, retrying once...
+ERROR: Specified Reveal plugin directory 'revealjs-anime' does not exist.
+
+Stack trace:
+    at pluginFromBundle (file:///opt/quarto/bin/quarto.js:180468:11)
+    at revealPluginExtras (file:///opt/quarto/bin/quarto.js:180262:52)
+    at async Object.formatExtras (file:///opt/quarto/bin/quarto.js:180838:34)
+    at async runPandoc (file:///opt/quarto/bin/quarto.js:120599:56)
+    at async renderPandoc (file:///opt/quarto/bin/quarto.js:122367:24)
+    at async Object.onRender (file:///opt/quarto/bin/quarto.js:132153:30)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:132130:9)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:131846:9)
+    at async render (file:///opt/quarto/bin/quarto.js:137394:19)
+    at async file:///opt/quarto/bin/quarto.js:137662:24
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:137490:7)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:16936:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:16813:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:184092:5)
+    at async file:///opt/quarto/bin/quarto.js:184121:5
+    at async file:///opt/quarto/bin/quarto.js:183975:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:183977:5)
+    at async file:///opt/quarto/bin/quarto.js:184114:3

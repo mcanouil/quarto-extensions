@@ -1,0 +1,28 @@
+pandoc 
+
+  to: latex
+  output-file: q2-pdflatex.tex
+  standalone: true
+  pdf-engine: pdflatex
+  variables:
+    graphics: true
+    tables: true
+  default-image-extension: pdf
+  
+
+metadata
+
+  documentclass: scrartcl
+  classoption:
+    - DIV=11
+    - numbers=noendperiod
+  papersize: letter
+  header-includes:
+    - \KOMAoption{captions}{tableheading}
+  block-headings: true
+  title: q2 pdfLaTeX
+  
+
+Output created: q2-pdflatex.tex
+
+

@@ -1,0 +1,51 @@
+pandoc 
+
+  to: typst
+  output-file: template.typ
+  standalone: true
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  toc: true
+  
+
+metadata
+
+  backend: polylux
+  date-format: long
+  title: A presentation in Typst via Quarto
+  subtitle: using `projector`
+  author:
+    - name: Author One
+      affiliations:
+        - name: Harvard University
+    - name: Author Two
+      affiliations:
+        - name: Yale University
+  date: today
+  bullet-incremental: true
+  handout: false
+  theme: greyer.typ
+  
+
+[typst]: Compiling template.typ to template.pdf...
+error: unexpected argument: kind
+    ┌─ template.typ:732:0
+    │  
+732 │ ╭ k
+ind: 
+733 │ │ "tip"
+    │ ╰─────^
+
+
+(ERROR) error: unexpected argument: kind
+    ┌─ template.typ:732:0
+    │  
+732 │ ╭ kind: 
+733 │ │ "tip"
+    │ ╰─────^
+
+
+
+(ERROR) Typst compilation failed
+

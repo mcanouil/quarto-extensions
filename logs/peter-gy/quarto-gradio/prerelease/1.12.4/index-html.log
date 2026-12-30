@@ -1,0 +1,34 @@
+pandoc 
+
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: quarto-gradio
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  css:
+    - ../../styles.css
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  code-copy: true
+  theme: darkly
+  grid:
+    sidebar-width: 300px
+    body-width: 800px
+    margin-width: 200px
+  title: Use Reveal.js
+  description: Place an embedded Gradio app on a Quarto Reveal.js slide and verify it during presentation navigation.
+  
+
+Output created: ../../_site/guide/use-with-revealjs/index.html
+
+

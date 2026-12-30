@@ -1,0 +1,35 @@
+
+
+pandoc 
+
+  to: html
+  output-file: bitbucket.html
+  standalone: true
+  title-prefix: Gitlink Navbar Test
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  extensions:
+    gitlink:
+      platform: bitbucket
+      repository-name: owner/repo
+  theme:
+    light: flatly
+    dark: darkly
+  title: 'Fixes issue #1'
+  
+
+
+
+Output created: _site/bitbucket.html
+
+

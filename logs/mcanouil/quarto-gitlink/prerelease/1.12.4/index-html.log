@@ -1,0 +1,40 @@
+
+
+pandoc 
+
+  to: html
+  output-file: index.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  csl: ../apa.csl
+  extensions:
+    gitlink:
+      platform: github
+      repository-name: mcanouil/quarto-gitlink
+      mentions:
+        - jdoe
+  title: Citations and mentions
+  bibliography:
+    - ../refs.bib
+  
+
+[WARNING] Citeproc: citation endhyphen- not found
+[WARNING] Citeproc: citation mixeduser not found
+[WARNING] Citeproc: citation smith_unknown_2021 not found
+
+
+
+Output created: index.html
+
+

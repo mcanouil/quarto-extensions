@@ -1,0 +1,42 @@
+
+
+pandoc 
+
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: false
+  toc-depth: 2
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  pagetitle: 'QRemote: remote control for Quarto presentations'
+  description: Next slide with a double tap on your Apple Watch, a buzz when time is up, your speaker notes on your iPhone. For Quarto reveal.js presentations.
+  page-layout: article
+  
+
+Output created: _site/index.html
+
+

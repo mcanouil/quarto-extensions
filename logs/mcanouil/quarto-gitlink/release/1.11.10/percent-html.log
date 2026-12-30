@@ -1,0 +1,36 @@
+
+
+pandoc 
+
+  to: html
+  output-file: percent.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  csl: apa.csl
+  extensions:
+    gitlink:
+      platform: github
+      repository-name: mcanouil/quarto-gitlink
+      mentions:
+        - team%dev
+  title: Percent sign in a reference
+  
+
+(WARN) Invalid URI 'https://github.com/team%dev' in attribute 'href' of element 'A'
+
+
+
+Output created: percent.html
+
+

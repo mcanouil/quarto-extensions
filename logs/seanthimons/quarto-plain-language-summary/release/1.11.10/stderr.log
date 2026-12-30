@@ -1,0 +1,51 @@
+Cloning into 'repo'...
+pandoc 
+  to: docx
+  output-file: example.docx
+  default-image-extension: png
+  
+metadata
+  title: Where should we test the water next?
+  abstract: |
+    This simulated pilot compared detection frequencies across four regions.
+  
+Output created: example.docx
+
+pandoc 
+  to: html
+  output-file: example.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  number-sections: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Where should we test the water next?
+  abstract: |
+    This simulated pilot compared detection frequencies across four regions.
+  
+Output created: example.html
+
+pandoc 
+  to: typst
+  output-file: example.typ
+  standalone: true
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  
+metadata
+  title: Where should we test the water next?
+  abstract: |
+    This simulated pilot compared detection frequencies across four regions.
+  
+[typst]: Compiling example.typ to example.pdf...DONE
+
+Output created: example.pdf
+
