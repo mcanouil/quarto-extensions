@@ -11,23 +11,20 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     libmagick++-dev ghostscript \
     && rm -rf /var/lib/apt/lists/*
 
-# R packages commonly needed by extensions.
-# pak pulls PPM binaries (no compilation). pak ships in the image's
-# user library, which root cannot see, so bootstrap it into the site
-# library first.
-# V8 is forced from source: the PPM binary links the system libnode, which
-# the base image does not provide, so build it with its own static libv8.
-# PKG_SYSREQS=false because system packages come from the apt step above: pak
-# would run apt-get without package lists, and asks for libnode-dev, which
-# conflicts with the Node.js of the base image.
-RUN PKG_SYSREQS=false Rscript -e 'Sys.setenv(DOWNLOAD_STATIC_LIBV8 = "1"); \
-    install.packages("pak", lib = .Library, repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch)); \
-    pak::pkg_install(c( \
-    "rmarkdown", "knitr", "reticulate", \
-    "ggplot2", "dplyr", "tidyverse", \
-    "kableExtra", "palmerpenguins", "gt", "tibble", "ragg", \
-    "magick", "V8?source" \
-    ), lib = .Library, ask = FALSE)'
+# R packages that many extensions use.
+# rig installs them into the site library of R, so that all users see them.
+# Do not use the system library: the base image holds packages there, and rig
+# cannot replace a package that is in a lower image layer.
+# --no-sysreqs: the apt step above installs the system packages.
+# --no-cache and rm: the image does not keep the cache or the log of rig.
+RUN lib="$(R RHOME)/site-library" \
+    && mkdir -p "${lib}" \
+    && rig --no-cache pkg install --no-sysreqs --library "${lib}" \
+    rmarkdown knitr reticulate \
+    ggplot2 dplyr tidyverse \
+    kableExtra palmerpenguins gt tibble ragg \
+    magick V8 \
+    && rm -rf /root/.cache/rig
 
 # Common LaTeX packages to avoid runtime CTAN mirror dependency
 RUN if command -v tlmgr >/dev/null 2>&1; then \
