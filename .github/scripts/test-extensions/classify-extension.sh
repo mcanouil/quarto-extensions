@@ -6,7 +6,6 @@
 # Paths left out of the classification, and paths inside a documentation
 # website. The project ranking, the documents-over-site check and the document
 # fallback all read these, so they cannot disagree on what a path is.
-# examples/ is a last resort: see classify_extension_tree.
 CLASSIFY_SKIP_RE='(^|/)(_extensions|tests|examples)(/|$)'
 CLASSIFY_LAST_RESORT_SKIP_RE='(^|/)(_extensions|tests)(/|$)'
 CLASSIFY_DOCS_RE='(^|/)docs(/|$)'
@@ -57,7 +56,7 @@ find_best_project_path() {
 # returns 1 when no renderable content is found.
 #
 # examples/ is read only when the rest of the repository holds nothing that
-# renders. A separate pass keeps it from changing any other entry.
+# renders.
 classify_extension_tree() {
 	local prefix="${1:-}"
 	local tree

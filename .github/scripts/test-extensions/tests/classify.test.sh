@@ -108,8 +108,6 @@ check 'a root project still wins over a docs project' \
 	'{"type":"project","project_path":"."}' \
 	"$(printf '_quarto.yml\nindex.qmd\ndocs/_quarto.yml\ndocs/index.qmd\n' | classify_extension_tree)"
 
-# Examples are a last resort: they count only when a repository holds nothing
-# else that renders. Tests never count, whatever sits beside them.
 check 'an examples project is used when nothing else renders' \
 	'{"type":"project","project_path":"examples/a"}' \
 	"$(printf 'README.md\nexamples/a/_quarto.yml\nexamples/a/index.qmd\n' | classify_extension_tree)"
