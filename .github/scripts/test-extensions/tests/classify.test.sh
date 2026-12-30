@@ -108,6 +108,28 @@ check 'a root project still wins over a docs project' \
 	'{"type":"project","project_path":"."}' \
 	"$(printf '_quarto.yml\nindex.qmd\ndocs/_quarto.yml\ndocs/index.qmd\n' | classify_extension_tree)"
 
+check 'an examples project is used when nothing else renders' \
+	'{"type":"project","project_path":"examples/a"}' \
+	"$(printf 'README.md\nexamples/a/_quarto.yml\nexamples/a/index.qmd\n' | classify_extension_tree)"
+check 'example documents are used when nothing else renders' \
+	'{"type":"document","qmd_files":["examples/a.qmd","examples/b/c.qmd"]}' \
+	"$(printf 'examples/a.qmd\nexamples/b/c.qmd\n' | classify_extension_tree)"
+check 'an example keeps the subdir prefix' \
+	'{"type":"project","project_path":"sub/examples/a"}' \
+	"$(printf 'other.qmd\nsub/examples/a/_quarto.yml\nsub/examples/a/index.qmd\n' | classify_extension_tree sub)"
+check 'a document wins over an examples project' \
+	'{"type":"document","qmd_files":["demo.qmd"]}' \
+	"$(printf 'examples/a/_quarto.yml\nexamples/a/index.qmd\ndemo.qmd\n' | classify_extension_tree)"
+check 'a docs site wins over examples' \
+	'{"type":"project","project_path":"docs"}' \
+	"$(printf 'docs/_quarto.yml\ndocs/index.qmd\nexamples/a.qmd\n' | classify_extension_tree)"
+check 'tests and installed extensions under examples are not examples' \
+	'{"type":"document","qmd_files":["examples/a.qmd"]}' \
+	"$(printf 'examples/a.qmd\nexamples/tests/_quarto.yml\nexamples/tests/b.qmd\nexamples/_extensions/x/template.qmd\n' | classify_extension_tree)"
+check 'a repository holding only tests is still skipped' \
+	'skipped' \
+	"$(printf '%s\nexamples/tests/b.qmd\n' "${SUITE_TREE}" | classify_extension_tree || echo skipped)"
+
 # A template or example entry is never classified, so it must default rather
 # than inherit whatever the last entry had. An entry that already carries a
 # test_mode (set by phase B, or by a future caller) must keep it.

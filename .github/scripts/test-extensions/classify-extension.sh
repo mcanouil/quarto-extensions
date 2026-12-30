@@ -3,24 +3,26 @@
 # Source this file; do not execute it directly.
 # Used by build-matrix.sh (monthly tests) and preflight-render.sh (PR checks).
 
-# Paths that never hold renderable content, and paths inside a documentation
+# Paths left out of the classification, and paths inside a documentation
 # website. The project ranking, the documents-over-site check and the document
 # fallback all read these, so they cannot disagree on what a path is.
 CLASSIFY_SKIP_RE='(^|/)(_extensions|tests|examples)(/|$)'
+CLASSIFY_LAST_RESORT_SKIP_RE='(^|/)(_extensions|tests)(/|$)'
 CLASSIFY_DOCS_RE='(^|/)docs(/|$)'
 
 # Pick the best _quarto.yml project path from a list of project file paths
-# on stdin: prefer repo root, then the shallowest path outside docs/, tests/
-# and examples/, then the shallowest path inside docs/. Prints nothing when no
-# suitable path exists. docs/ comes last because a documentation website
-# documents the extension rather than exercising it; see
-# classify_extension_tree.
+# on stdin: prefer repo root, then the shallowest path outside docs/, then the
+# shallowest path inside docs/. $1 is the pattern of paths to leave out. Prints
+# nothing when no suitable path exists. docs/ comes last because a
+# documentation website documents the extension rather than exercising it; see
+# classify_renderable_tree.
 find_best_project_path() {
+	local skip_re="$1"
 	local best_path="" best_depth=999 docs_path="" docs_depth=999
 	while IFS= read -r qpath; do
 		local dir
 		dir=$(dirname "${qpath}")
-		if [[ "${dir}" =~ ${CLASSIFY_SKIP_RE} ]]; then
+		if [[ "${dir}" =~ ${skip_re} ]]; then
 			continue
 		fi
 		if [[ "${dir}" == "." ]]; then
@@ -52,8 +54,23 @@ find_best_project_path() {
 # emitted project_path/qmd_files stay relative to the repository root.
 # Prints {type: "project", project_path} or {type: "document", qmd_files};
 # returns 1 when no renderable content is found.
+#
+# examples/ is read only when the rest of the repository holds nothing that
+# renders.
 classify_extension_tree() {
 	local prefix="${1:-}"
+	local tree
+	tree=$(cat)
+
+	printf '%s\n' "${tree}" | classify_renderable_tree "${prefix}" "${CLASSIFY_SKIP_RE}" ||
+		printf '%s\n' "${tree}" | classify_renderable_tree "${prefix}" "${CLASSIFY_LAST_RESORT_SKIP_RE}"
+}
+
+# One pass of classify_extension_tree, with the same input, output and return
+# code. $1 is the path prefix, which can be empty. $2 is the pattern of paths
+# to leave out.
+classify_renderable_tree() {
+	local prefix="$1" skip_re="$2"
 	local tree
 	tree=$(cat)
 
@@ -70,14 +87,14 @@ classify_extension_tree() {
 
 	if [[ -n "${project_files}" ]]; then
 		local best_path
-		best_path=$(printf '%s\n' "${project_files}" | find_best_project_path)
+		best_path=$(printf '%s\n' "${project_files}" | find_best_project_path "${skip_re}")
 		# A documentation website under docs/ often stages the extension with a
 		# script the harness does not run, so a clean clone cannot render it.
 		# Documents outside docs/ exercise the extension directly: leave the site
 		# to the document fallback below, which picks them instead. A repository
 		# that holds nothing else keeps its site, so it stays under test.
 		if [[ "${best_path}" =~ ${CLASSIFY_DOCS_RE} ]] &&
-			[[ -n "$(printf '%s\n' "${qmd_files}" | grep -vE "${CLASSIFY_SKIP_RE}" | grep -vE "${CLASSIFY_DOCS_RE}" || true)" ]]; then
+			[[ -n "$(printf '%s\n' "${qmd_files}" | grep -vE "${skip_re}" | grep -vE "${CLASSIFY_DOCS_RE}" || true)" ]]; then
 			best_path=""
 		fi
 		if [[ -n "${best_path}" ]]; then
@@ -98,7 +115,7 @@ classify_extension_tree() {
 	if [[ -n "${qmd_files}" ]]; then
 		local doc_files
 		doc_files=$(printf '%s\n' "${qmd_files}" | jq -Rsc --arg pfx "${prefix}" \
-			--arg skip "${CLASSIFY_SKIP_RE}" --arg docs "${CLASSIFY_DOCS_RE}" '
+			--arg skip "${skip_re}" --arg docs "${CLASSIFY_DOCS_RE}" '
 			(split("\n")[:-1] | map(select(test($skip) | not))) as $all
 			| ($all | map(select(test($docs) | not))) as $outside_docs
 			| (if ($outside_docs | length) > 0 then $outside_docs else $all end)
