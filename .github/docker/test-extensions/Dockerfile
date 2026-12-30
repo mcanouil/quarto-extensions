@@ -12,13 +12,15 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # R packages commonly needed by extensions.
-# pak pulls PPM binaries (no compilation) and auto-installs system
-# requirements via apt (it runs here as root). pak ships in the image's
+# pak pulls PPM binaries (no compilation). pak ships in the image's
 # user library, which root cannot see, so bootstrap it into the site
 # library first.
 # V8 is forced from source: the PPM binary links the system libnode, which
 # the base image does not provide, so build it with its own static libv8.
-RUN Rscript -e 'Sys.setenv(DOWNLOAD_STATIC_LIBV8 = "1"); \
+# PKG_SYSREQS=false because system packages come from the apt step above: pak
+# would run apt-get without package lists, and asks for libnode-dev, which
+# conflicts with the Node.js of the base image.
+RUN PKG_SYSREQS=false Rscript -e 'Sys.setenv(DOWNLOAD_STATIC_LIBV8 = "1"); \
     install.packages("pak", lib = .Library, repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch)); \
     pak::pkg_install(c( \
     "rmarkdown", "knitr", "reticulate", \
