@@ -253,8 +253,8 @@ skip_missing_entry() {
 }
 
 # Main function to process extensions from CSV
-# Uses global variables: CSV_ENTRIES, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
-# Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, valid_dirs
+# Uses global variables: CSV_ENTRIES, CSV_FILE, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
+# Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, renamed_extensions, valid_dirs
 # Modifies global variables: readable_count
 process_extensions() {
   local CSV_ENTRIES="$1"
@@ -285,7 +285,7 @@ process_extensions() {
     fi
     readable_count=$((readable_count + 1))
 
-    local nameWithOwner
+    local nameWithOwner rename=""
     nameWithOwner=$(echo "${repo_info}" | jq -r ".nameWithOwner")
 
     if [[ "${repo,,}" != "${nameWithOwner}" ]]; then
@@ -299,18 +299,28 @@ process_extensions() {
 
       echo "::warning title=Renamed Repository::\"${entry}\" -> \"${new_entry}\""
 
-      # Update the local CSV file in data/ (will be pushed to main at the end)
-      sed -i "s|^${entry}$|${new_entry}|" "data/${CSV_FILE}"
+      rename="${entry} -> ${new_entry}"
 
-      renamed_extensions+=("${entry} -> ${new_entry}")
+      # The line with the new name is processed as its own entry.
+      if grep -qixF -- "${new_entry}" "data/${CSV_FILE}"; then
+        renamed_extensions+=("${rename}")
+        echo "Skipping ${entry}: ${new_entry} is already listed"
+        echo "::endgroup::"
+        continue
+      fi
       entry="${new_entry}"
     fi
 
-    mkdir -p "${EXTENSIONS_DIR}/${nameWithOwner}"
-    valid_dirs+=("${EXTENSIONS_DIR}/${nameWithOwner}")
+    # A rename counts only when its new record is stored. Until then, the
+    # record under the old name is the one to keep.
+    local extension_dir="${EXTENSIONS_DIR}/${nameWithOwner}"
+    local extension_json_file="${extension_dir}/extension.json"
+    local extension_card_file="${extension_dir}/extension.webp"
 
-    local extension_json_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.json"
-    local extension_card_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.webp"
+    # An earlier run can store the new record and then fail to update the CSV.
+    if [[ -f "${extension_json_file}" ]]; then
+      stored_dir="${extension_dir}"
+    fi
 
     # The URL holds a hash that changes with the card. The image host limits the
     # request rate, so one needless download can cost minutes of waiting. The hash
@@ -327,6 +337,10 @@ process_extensions() {
         if [[ "${card_current}" == true ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
           echo "Skipping ${entry}: author, updatedAt, pushedAt and latest release match the existing record"
           skipped_extensions+=("${entry}")
+          valid_dirs+=("${extension_dir}")
+          if [[ -n "${rename}" ]]; then
+            renamed_extensions+=("${rename}")
+          fi
           echo "::endgroup::"
           continue
         elif [[ "${card_current}" == false ]]; then
@@ -399,6 +413,8 @@ process_extensions() {
       repo_info=$(echo "${repo_info}" | jq '. + {quartoRequired: null}')
     fi
 
+    mkdir -p "${extension_dir}"
+
     # Download and store the social card. The website derives every display
     # field from extension.json, so this is the only per-extension artefact
     # beyond the record itself.
@@ -412,6 +428,10 @@ process_extensions() {
 
     git_stage_and_commit "${extension_json_file}" "${extension_card_file}"
     updated_extensions+=("${entry}")
+    valid_dirs+=("${extension_dir}")
+    if [[ -n "${rename}" ]]; then
+      renamed_extensions+=("${rename}")
+    fi
     echo "::endgroup::"
   done < <(echo "$CSV_ENTRIES" | sort -f)
 }

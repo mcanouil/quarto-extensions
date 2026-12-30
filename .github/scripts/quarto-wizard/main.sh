@@ -75,10 +75,11 @@ fi
 # Publish every commit made above in a single push
 git_push_branch
 
-# Push renamed entries to main branch CSV
+# Push renamed entries to main branch CSV. A failure does not fail the run,
+# because the records are already published.
 if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
-  renamed_list=$(printf '%s,' "${renamed_extensions[@]}" | sed 's/,$//')
-  push_csv_renames_to_main "${CSV_FILE}" "${renamed_list}" || true
+  push_csv_renames_to_main "${CSV_FILE}" "${renamed_extensions[@]}" ||
+    echo "The renames are not in ${CSV_FILE} on main yet. The next run finds them and tries again."
 fi
 
 # Output results to GitHub Actions
@@ -94,9 +95,6 @@ fi
 } >> "${GITHUB_OUTPUT}"
 
 echo "::notice title=Updated Extensions::Count: ${#updated_extensions[@]}"
-if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
-  echo "::notice title=Renamed Extensions (Auto-Fixed)::Count: ${#renamed_extensions[@]}"
-fi
 if [[ ${#failed_extensions[@]} -gt 0 ]]; then
   echo "::warning title=Extensions Not Refreshed::Count: ${#failed_extensions[@]}"
 fi

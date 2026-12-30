@@ -8,6 +8,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=SCRIPTDIR/helpers.sh
 source "${HERE}/helpers.sh"
+# shellcheck source=SCRIPTDIR/../lib/git.sh
+source "${HERE}/../lib/git.sh"
 
 work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
@@ -18,6 +20,10 @@ mkdir -p "${STUB_DIR}/bin"
 
 # When the arguments contain the text in $STUB_DIR/gh-fails, gh prints an error
 # body on stdout and fails, as the real command does.
+#
+# $STUB_DIR/main.csv is the CSV on main. A write must give its current sha, and
+# is logged in $STUB_DIR/writes.log. When $STUB_DIR/main-changes exists, its
+# lines are added to the CSV after the next read, as a merge during a run does.
 cat >"${STUB_DIR}/bin/gh" <<'STUB'
 #!/usr/bin/env bash
 if [[ -s "${STUB_DIR}/gh-fails" && "$*" == *"$(cat "${STUB_DIR}/gh-fails")"* ]]; then
@@ -26,6 +32,29 @@ if [[ -s "${STUB_DIR}/gh-fails" && "$*" == *"$(cat "${STUB_DIR}/gh-fails")"* ]];
 	exit 1
 fi
 case "$*" in
+	*"-X PUT "*/contents/*)
+		echo write >>"${STUB_DIR}/writes.log"
+		for argument in "$@"; do
+			case "${argument}" in
+				content=*) content="${argument#content=}" ;;
+				sha=*) sha="${argument#sha=}" ;;
+				branch=*) branch="${argument#branch=}" ;;
+			esac
+		done
+		if [[ "${branch}" != main || "${sha}" != "$(git hash-object "${STUB_DIR}/main.csv")" ]]; then
+			echo 'gh: is at another sha (HTTP 409)' >&2
+			exit 1
+		fi
+		base64 --decode <<<"${content}" >"${STUB_DIR}/main.csv"
+		;;
+	*/contents/*)
+		jq -n --arg sha "$(git hash-object "${STUB_DIR}/main.csv")" \
+			--arg content "$(base64 <"${STUB_DIR}/main.csv" | tr -d '\n' | fold -w 60)" '{sha: $sha, content: $content}'
+		if [[ -e "${STUB_DIR}/main-changes" ]]; then
+			cat "${STUB_DIR}/main-changes" >>"${STUB_DIR}/main.csv"
+			rm "${STUB_DIR}/main-changes"
+		fi
+		;;
 	*graphql*) cat "${STUB_DIR}/response.json" ;;
 	*/git/trees/*)
 		name="${4#repos/owner/}"
@@ -108,7 +137,7 @@ run_main() {
 	(
 		cd "${work}/run/repo"
 		PATH="${STUB_DIR}/bin:${PATH}" FORCE_UPDATE="$1" DEBUG_MODE=false \
-			ENTRIES_FILTER="${ENTRIES_FILTER:-}" GITHUB_OUTPUT="${work}/output" "${HERE}/../main.sh"
+			GITHUB_REPOSITORY=owner/catalogue ENTRIES_FILTER="${ENTRIES_FILTER:-}" GITHUB_OUTPUT="${work}/output" "${HERE}/../main.sh"
 	) >"${work}/log" 2>&1 || {
 		echo "main.sh failed:" >&2
 		tail -n 20 "${work}/log" >&2
@@ -147,7 +176,9 @@ output() {
 
 # Start each case from the same published state: two entries, 3 stars, card v1.
 reset() {
-	rm -rf "${work:?}/run" "${STUB_DIR}/gh-fails" "${STUB_DIR}/curl-fails"
+	rm -rf "${work:?}/run" "${STUB_DIR}/gh-fails" "${STUB_DIR}/curl-fails" \
+		"${STUB_DIR}/main.csv" "${STUB_DIR}/main-changes"
+	: >"${STUB_DIR}/writes.log"
 	cp -R "${work}/seed" "${work}/run"
 	printf 'contributes:\n  filters:\n    - demo.lua\n' >"${STUB_DIR}/manifest.yml"
 }
@@ -350,5 +381,121 @@ printf 'owner/alpha\n\n \nowner/beta\n' >"${work}/run/repo/data/extensions/quart
 run_main true
 check 'a blank line in the CSV is ignored' \
 	'0 2' "$(output failed-count) $(output updated-count)"
+
+# Make GitHub answer with a new name for one repository.
+# Arguments:
+#   $1 - Old repository name
+#   $2 - New repository name
+github_renamed() {
+	jq --arg old "$1" --arg new "$2" '
+		.data |= map_values(if .name == $old then .name = $new | .nameWithOwner = "owner/" + $new else . end)
+	' "${STUB_DIR}/response.json" >"${work}/response.tmp"
+	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+}
+
+# Set the lines of the CSV on main.
+# Arguments:
+#   $@ - Entries
+main_has() {
+	printf '%s\n' "$@" >"${STUB_DIR}/main.csv"
+}
+
+# Print the lines of the CSV on main, on one line.
+main_lines() {
+	paste -sd ' ' - <"${STUB_DIR}/main.csv"
+}
+
+# Print the number of times that the last case tried to write the CSV on main.
+main_writes() {
+	grep -c write "${STUB_DIR}/writes.log" || true
+}
+
+# Start a case where alpha is now alpha-new, on GitHub only.
+# Arguments:
+#   $1 - Star count
+reset_renamed() {
+	reset
+	github_has "$1" v1 alpha beta
+	github_renamed alpha alpha-new
+	main_has owner/zeta owner/alpha owner/beta
+}
+
+reset_renamed 4
+run_main false
+check 'a rename updates its line on main' \
+	'owner/zeta owner/alpha-new owner/beta' "$(main_lines)"
+check 'a rename moves the record to the new name' \
+	'none 4 1' "$(published alpha stargazerCount) $(published alpha-new stargazerCount) $(output renamed-count)"
+check 'a rename is announced after the push' '1' "$(logged 'Auto-Fix Success')"
+
+reset_renamed 4
+main_has owner/alpha owner/beta owner/merged
+run_main false
+check 'an entry merged during the run is kept' \
+	'owner/alpha-new owner/beta owner/merged' "$(main_lines)"
+
+reset_renamed 4
+echo owner/merged >"${STUB_DIR}/main-changes"
+run_main false
+check 'a push that meets a newer commit is tried again' \
+	'owner/zeta owner/alpha-new owner/beta owner/merged 2' "$(main_lines) $(main_writes)"
+
+reset_renamed 4
+echo "repos/owner/alpha/git/trees" >"${STUB_DIR}/gh-fails"
+run_main false
+check 'a rename keeps the stored record when a request fails' \
+	'3 none' "$(published alpha stargazerCount) $(published alpha-new stargazerCount)"
+check 'a rename that is not stored is not pushed' \
+	'0 0' "$(output renamed-count) $(main_writes)"
+
+reset_renamed 4
+echo "-X PUT" >"${STUB_DIR}/gh-fails"
+run_main false
+check 'a failed push does not fail the run' \
+	'1 0' "$(logged '::error title=Auto-Fix Failed::') $(logged 'Auto-Fix Success')"
+rm "${STUB_DIR}/gh-fails"
+run_main false
+check 'a stored rename is pushed again by the next run' \
+	'owner/zeta owner/alpha-new owner/beta 4' "$(main_lines) $(published alpha-new stargazerCount)"
+
+reset_renamed 4
+echo "-X PUT" >"${STUB_DIR}/gh-fails"
+run_main false
+echo "repos/owner/alpha/git/trees" >"${STUB_DIR}/gh-fails"
+run_main true
+check 'a stored rename that is not on main yet keeps its record when a request fails' \
+	'4 owner/alpha-new' "$(published alpha-new stargazerCount) $(output failed-extensions)"
+
+reset
+github_has 4 v1 alpha alpha-new beta
+github_renamed alpha alpha-new
+printf '%s\n' owner/alpha Owner/Alpha-New owner/beta >"${work}/run/repo/data/extensions/quarto-extensions.csv"
+main_has owner/alpha Owner/Alpha-New owner/beta
+run_main true
+check 'a rename to a listed entry removes the old line' \
+	'Owner/Alpha-New owner/beta' "$(main_lines)"
+check 'a rename to a listed entry is processed once' \
+	'Owner/Alpha-New,owner/beta' "$(output updated-extensions)"
+
+reset_renamed 4
+main_has owner/alpha-new owner/beta
+run_main false
+check 'a rename that is already on main is not pushed' \
+	'0 0' "$(main_writes) $(logged 'Auto-Fix')"
+
+reset_renamed 4
+: >"${STUB_DIR}/main.csv"
+run_main false
+check 'an empty CSV on main is an error, not a base for a push' \
+	'0 1' "$(main_writes) $(logged '::error title=Auto-Fix Failed::')"
+
+check 'an old name is not a pattern' \
+	'axb/c' "$(printf 'axb/c\n' | apply_csv_renames 'a.b/c -> d/e')"
+check 'an old name matches a whole line only' \
+	'owner/alpha/sub' "$(printf 'owner/alpha/sub\n' | apply_csv_renames 'owner/alpha -> owner/new')"
+check 'two old names with one new name leave one line' \
+	'o/new x/y' "$(printf 'o/a\nx/y\no/b\n' | apply_csv_renames 'o/a -> o/new' 'o/b -> o/new' | paste -sd ' ' -)"
+check 'the renamed CSV ends with one newline' \
+	'o/new|' "$(printf 'o/a' | apply_csv_renames 'o/a -> o/new' | tr '\n' '|')"
 
 finish

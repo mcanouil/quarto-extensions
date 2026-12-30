@@ -100,42 +100,108 @@ github_cleanup_extensions_dir() {
   echo "::endgroup::"
 }
 
-# Push auto-fixed renamed entries in CSV to main branch via Contents API
+# Replace the old names in a list of entries.
+#
+# An old name matches a whole line, exactly. When the new name is already
+# listed, ignoring case, the old line is removed. The other lines do not change.
+# Arguments:
+#   $@ - Renames, each as "old -> new"
+# Input:
+#   Entries on stdin, one per line
+# Output:
+#   The entries with their new names via stdout
+apply_csv_renames() {
+  # The names go through the environment, because awk -v interprets backslashes.
+  RENAMES="$(printf '%s\n' "$@")" awk '
+    BEGIN {
+      count = split(ENVIRON["RENAMES"], renames, "\n")
+      for (i = 1; i <= count; i++) {
+        at = index(renames[i], " -> ")
+        if (at > 0) new_names[substr(renames[i], 1, at - 1)] = substr(renames[i], at + 4)
+      }
+    }
+    {
+      lines[NR] = $0
+      if (!($0 in new_names)) listed[tolower($0)] = 1
+    }
+    END {
+      for (i = 1; i <= NR; i++) {
+        line = lines[i]
+        if (line in new_names) {
+          line = new_names[line]
+          if (tolower(line) in listed) continue
+          listed[tolower(line)] = 1
+        }
+        print line
+      }
+    }
+  '
+}
+
+# Change the renamed entries in the CSV on main, through the Contents API.
+#
+# The CSV on main can change during a run, so each attempt starts from its
+# current content, and the sha makes GitHub refuse a write over a newer commit.
+# Commands are checked one by one, because the caller tests the result and
+# set -e has no effect there.
 # Uses global variables: DEBUG_MODE, GITHUB_REPOSITORY
 # Arguments:
 #   $1 - csv_file: Path relative to repo root (e.g., "extensions/quarto-extensions.csv")
-#   $2 - renamed_list: Comma-separated list of "old -> new" rename descriptions
+#   $@ - Renames, each as "old -> new"
+# Returns:
+#   Fails when the CSV on main still holds an old name
 push_csv_renames_to_main() {
   local csv_file="$1"
-  local renamed_list="$2"
+  shift
+  local endpoint="repos/${GITHUB_REPOSITORY}/contents/${csv_file}"
 
   if [[ "${DEBUG_MODE}" == "true" ]]; then
-    echo "Debug mode: skipping CSV push to main for renames: ${renamed_list}"
+    echo "Debug mode: skipping CSV push to main for renames: $*"
     return 0
   fi
 
-  # Get current SHA from main branch
-  local current_sha
-  current_sha=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${csv_file}?ref=main" --jq '.sha')
-  if [[ -z "${current_sha}" ]]; then
-    echo "::error title=Auto-Fix Failed::Could not fetch SHA for ${csv_file} on main"
-    return 1
-  fi
+  local attempt response sha content new_content encoded_content
+  for attempt in 1 2 3; do
+    if [[ "${attempt}" -gt 1 ]]; then
+      sleep "${attempt}"
+    fi
 
-  # Read the locally updated CSV and base64-encode it
-  local encoded_content
-  encoded_content=$(base64 -w 0 < "data/${csv_file}")
+    # The content and the sha come from one response, so they always match.
+    if ! response=$(gh api "${endpoint}?ref=main"); then
+      echo "Attempt ${attempt}: could not read ${csv_file} on main" >&2
+      continue
+    fi
+    if ! sha=$(jq -er '.sha' <<<"${response}") ||
+      ! content=$(jq -er '.content' <<<"${response}" | base64 --decode) ||
+      [[ -z "${content}" ]]; then
+      echo "::error title=Auto-Fix Failed::GitHub returned no content for ${csv_file} on main" >&2
+      return 1
+    fi
 
-  # Push via Contents API
-  if gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/${csv_file}" \
-    -f message="chore: auto-fix renamed repositories in CSV" \
-    -f content="${encoded_content}" \
-    -f sha="${current_sha}" \
-    -f branch="main" > /dev/null 2>&1; then
-    echo "::notice title=Auto-Fix Success::CSV updated on main with renames: ${renamed_list}"
-    return 0
-  else
-    echo "::error title=Auto-Fix Failed::Could not push CSV updates to main"
-    return 1
-  fi
+    if ! new_content=$(apply_csv_renames "$@" <<<"${content}") || [[ -z "${new_content}" ]]; then
+      echo "::error title=Auto-Fix Failed::Could not apply the renames to ${csv_file}" >&2
+      return 1
+    fi
+    if [[ "${new_content}" == "${content}" ]]; then
+      echo "${csv_file} on main already holds the new names"
+      return 0
+    fi
+
+    if ! encoded_content=$(printf '%s\n' "${new_content}" | base64 | tr -d '\n') || [[ -z "${encoded_content}" ]]; then
+      echo "::error title=Auto-Fix Failed::Could not encode ${csv_file}" >&2
+      return 1
+    fi
+    if gh api -X PUT "${endpoint}" \
+      -f message="chore: auto-fix renamed repositories in CSV" \
+      -f content="${encoded_content}" \
+      -f sha="${sha}" \
+      -f branch="main" >/dev/null; then
+      echo "::notice title=Auto-Fix Success::CSV updated on main with renames: $*"
+      return 0
+    fi
+    echo "Attempt ${attempt}: could not write ${csv_file} on main" >&2
+  done
+
+  echo "::error title=Auto-Fix Failed::Could not update ${csv_file} on main" >&2
+  return 1
 }
