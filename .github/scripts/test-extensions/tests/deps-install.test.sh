@@ -47,12 +47,10 @@ esac
 STUB
 cat >"${WORK}/bin/Rscript" <<'STUB'
 #!/usr/bin/env bash
-printf '%s|%s\n' "${PWD}" "$*" >>"${STUB_DIR}/rscript-calls"
 printf '%s\n' ${STUB_INSTALLED}
 STUB
 cat >"${WORK}/bin/quarto" <<'STUB'
 #!/usr/bin/env bash
-printf '%s|%s\n' "${PWD}" "$*" >>"${STUB_DIR}/quarto-calls"
 echo '{"engines":["knitr"]}'
 STUB
 chmod +x "${WORK}/bin/rig" "${WORK}/bin/Rscript" "${WORK}/bin/quarto"

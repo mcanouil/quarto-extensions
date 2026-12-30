@@ -108,13 +108,16 @@ ensure_image_baseline() {
 # their current versions. rig has no "--" to end its options, so the check of
 # each name is what keeps a name from being read as an option or a git source.
 # Arguments:
-#   $@ - Package names
+#   $1 - Package names, one on each line
 install_packages() {
 	local installed name info
 	local missing=()
 	# --vanilla: the .Rprofile of a repository can hide the installed packages.
 	installed=$(Rscript --vanilla -e 'writeLines(rownames(installed.packages()))' 2>>"${LOG_DIR}/stderr.log") || return 1
-	for name in "$@"; do
+	while IFS= read -r name <&3; do
+		if [[ -z "${name}" ]]; then
+			continue
+		fi
 		if [[ ! "${name}" =~ ^[A-Za-z][A-Za-z0-9.]*$ ]]; then
 			printf 'Ignoring an invalid R package name: %q.\n' "${name}" >>"${LOG_DIR}/stdout.log"
 			continue
@@ -130,7 +133,7 @@ install_packages() {
 			echo "Could not look up R package ${name}." >>"${LOG_DIR}/stderr.log"
 			return 1
 		fi
-	done
+	done 3<<<"$1"
 	if [[ ${#missing[@]} -eq 0 ]]; then
 		echo "No additional R packages to install." >>"${LOG_DIR}/stdout.log"
 		return 0
@@ -194,8 +197,7 @@ for target in lock["targets"]:
 # Install the packages of renv.lock. rig runs in a scratch directory, so that
 # no file of the repository can change the project that it installs.
 install_from_lock() {
-	local clone="${PWD}" scratch names name
-	local packages=()
+	local clone="${PWD}" scratch names
 	scratch=$(mktemp -d) || return 1
 	clean_lock "${clone}/renv.lock" "${scratch}/renv.lock" || return 1
 	cd "${scratch}" || return 1
@@ -211,12 +213,7 @@ install_from_lock() {
 	echo "R package versions differ from renv.lock for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
 	names=$(jq -r '.Packages | to_entries[]
 		| select(.value.Source == "Repository" or .value.Source == "Bioconductor") | .key' "${scratch}/renv.lock") || return 1
-	while IFS= read -r name; do
-		if [[ -n "${name}" ]]; then
-			packages+=("${name}")
-		fi
-	done <<<"${names}"
-	install_packages ${packages[@]+"${packages[@]}"}
+	install_packages "${names}"
 }
 
 # A documentation website under docs/ is a separate project that documents the
@@ -243,24 +240,16 @@ if [[ -f renv.lock ]]; then
 		echo "R dependency install from renv.lock failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
 		exit 1
 	}
-else
-	if grep -qx "knitr" <<<"${engines}"; then
-		echo "Auto-detecting R dependencies for ${EXT_ID} (knitr engine, no renv.lock)." >>"${LOG_DIR}/stdout.log"
-		scan=$(rig proj scan --json . 2>>"${LOG_DIR}/stderr.log" | jq -r '.packages[].package') || {
-			echo "R dependency detection failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
-			exit 1
-		}
-		names=()
-		while IFS= read -r name; do
-			if [[ -n "${name}" ]]; then
-				names+=("${name}")
-			fi
-		done <<<"${scan}"
-		install_packages ${names[@]+"${names[@]}"} || {
-			echo "Auto-detect R dependency install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
-			exit 1
-		}
-	fi
+elif grep -qx "knitr" <<<"${engines}"; then
+	echo "Auto-detecting R dependencies for ${EXT_ID} (knitr engine, no renv.lock)." >>"${LOG_DIR}/stdout.log"
+	scan=$(rig proj scan --json . 2>>"${LOG_DIR}/stderr.log" | jq -r '.packages[].package') || {
+		echo "R dependency detection failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+		exit 1
+	}
+	install_packages "${scan}" || {
+		echo "Auto-detect R dependency install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+		exit 1
+	}
 fi
 
 # The renv activation of the repository replaces the library paths, which
