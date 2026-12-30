@@ -40,6 +40,7 @@ skipped_extensions=()
 failed_extensions=()
 renamed_extensions=()
 valid_dirs=()
+readable_count=0
 
 # Load CSV entries, filter them, then keep a small sample in debug mode
 CSV_ENTRIES=$(select_entries "$(cat "data/${CSV_FILE}")" "${ENTRIES_FILTER}")
@@ -49,6 +50,13 @@ fi
 
 # Process all extensions
 process_extensions "${CSV_ENTRIES}"
+
+# When no repository answers, the cause is the token or the API, not the
+# entries. Stop before the first commit, so that the published data stays as it is.
+if [[ "${readable_count}" -eq 0 ]]; then
+  echo "::error title=No Repository Readable::Could not read any of the selected repositories, nothing is published." >&2
+  exit 1
+fi
 
 # Merge all extension.json files into single quarto-extensions.json
 find "${EXTENSIONS_DIR}" -type f -path "${EXTENSIONS_DIR}/*/*/extension.json" -print0 | xargs -0 cat | jq -s 'add' > "${JSON_FILE}"

@@ -287,4 +287,68 @@ ENTRIES_FILTER=alpha run_main false
 check 'a filtered run keeps other files' \
 	'1' "$(published_files | grep -c 'extensions/owner/author.json')"
 
+# Answer null for one repository, with a GraphQL error when a type is given.
+# Arguments:
+#   $1 - Repository name
+#   $2 - Type of the error, for example NOT_FOUND; empty for no error
+github_cannot_read() {
+	jq --arg name "$1" --arg type "${2:-}" '
+		(.data | to_entries[] | select(.value.name == $name) | .key) as $alias
+		| .data[$alias] = null
+		| if $type == "" then . else .errors = [{type: $type, path: [$alias]}] end
+	' "${STUB_DIR}/response.json" >"${work}/response.tmp"
+	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+}
+
+# Print the number of log lines that contain a text.
+# Arguments:
+#   $1 - Text
+logged() {
+	grep -cF -- "$1" "${work}/log" || true
+}
+
+reset
+github_has 4 v1 alpha beta
+github_cannot_read alpha NOT_FOUND
+run_main true
+check 'a missing repository keeps its stored record' \
+	'3 4 owner/alpha' \
+	"$(published alpha stargazerCount) $(published beta stargazerCount) $(output failed-extensions)"
+check 'a missing repository is named in the log' \
+	'1' "$(logged '::warning title=Repository Not Found::owner/alpha')"
+
+reset
+github_has 4 v1 alpha beta
+github_cannot_read alpha
+run_main true
+check 'another failure is not called missing' \
+	'1 0' "$(logged '::warning title=Extension Not Refreshed::owner/alpha') $(logged 'Repository Not Found')"
+check 'another failure keeps the stored record' \
+	'3 4' "$(published alpha stargazerCount) $(published beta stargazerCount)"
+
+reset
+github_has 4 v1 alpha beta gamma
+github_cannot_read gamma NOT_FOUND
+run_main false
+check 'a missing new entry gets no record' \
+	'none owner/gamma' "$(published gamma name) $(output failed-extensions)"
+
+reset
+github_has 4 v1 alpha beta
+: >"${STUB_DIR}/response.json"
+before="$(git --git-dir="${work}/run/origin.git" rev-parse quarto-wizard)"
+status=0
+run_main true 2>/dev/null || status=$?
+check 'a run that can read no repository fails' \
+	'1 1' "${status} $(logged '::error title=No Repository Readable::')"
+check 'a run that can read no repository publishes nothing' \
+	"${before}" "$(git --git-dir="${work}/run/origin.git" rev-parse quarto-wizard)"
+
+reset
+github_has 4 v1 alpha beta
+printf 'owner/alpha\n\n \nowner/beta\n' >"${work}/run/repo/data/extensions/quarto-extensions.csv"
+run_main true
+check 'a blank line in the CSV is ignored' \
+	'0 2' "$(output failed-count) $(output updated-count)"
+
 finish

@@ -83,4 +83,20 @@ check 'asks GitHub for the releases' \
 check 'asks GitHub for the tags' \
 	'1' "$(grep -c 'refs(refPrefix: "refs/tags/", first: 100' "${work}/query")"
 
+cat >"${work}/response.json" <<'JSON'
+{
+  "data": {"r0": null, "r1": null},
+  "errors": [
+    {"type": "NOT_FOUND", "path": ["r0"], "message": "Could not resolve to a Repository."},
+    {"type": "FORBIDDEN", "path": ["r1"], "message": "Resource not accessible."}
+  ]
+}
+JSON
+
+printf 'owner/gone\nowner/private\n' |
+	PATH="${work}/bin:${PATH}" STUB_DIR="${work}" bash "${LIB}/prefetch-repo-info.sh" "${work}/missing" >/dev/null
+
+check 'marks only the repository that GitHub cannot find' \
+	'owner__gone.missing' "$(ls "${work}/missing")"
+
 finish

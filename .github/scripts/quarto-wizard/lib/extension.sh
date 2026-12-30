@@ -150,21 +150,28 @@ prefetch_repo_info() {
 # something unparseable. The cache is an optimisation, so a bad entry costs one
 # extra request rather than aborting the run at the first jq that reads it. The
 # retry goes through the same query, because `gh repo view` cannot list the
-# tags that the latest tag is picked from.
+# tags that the latest tag is picked from. A repository that GitHub cannot find
+# is not fetched again.
 # Arguments:
 #   $1 - repo: Repository in owner/repo format
 #   $2 - Cache directory
+# Returns:
+#   The record as compact JSON via stdout; fails when there is no record
 read_repo_info() {
   local repo="$1"
   local cache_dir="$2"
-  local cached="${cache_dir}/${repo//\//__}.json"
+  local base="${cache_dir}/${repo//\//__}"
+  local cached="${base}.json"
 
   if [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null; then
     return
   fi
+  if [[ -e "${base}.missing" ]]; then
+    return 1
+  fi
 
   printf '%s\n' "${repo}" | bash "${LIB_DIR}/prefetch-repo-info.sh" "${cache_dir}" >/dev/null
-  jq -c . "${cached}" 2>/dev/null
+  [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null
 }
 
 # Report whether a stored record still matches the repository, so that the
@@ -198,26 +205,57 @@ stored_card_url() {
   jq -r --arg key "$2" '.[$key].openGraphImageUrl // empty' "$1" 2>/dev/null || true
 }
 
+# Leave an entry as it is stored, and count it as failed.
+#
+# The stored directory is marked as valid, so that the cleanup keeps it.
+# Modifies global arrays: failed_extensions, valid_dirs
+# Arguments:
+#   $1 - Entry
+#   $2 - Directory that holds the stored record
+keep_stored_entry() {
+  failed_extensions+=("$1")
+  valid_dirs+=("$2")
+  echo "::endgroup::"
+}
+
 # Leave an entry as it is stored after a failed request, and report it.
 #
 # A record built from an error response would replace good data. If the
 # repository changed, the stored dates still differ, so the next run tries again.
-# Modifies global arrays: failed_extensions
+# Modifies global arrays: failed_extensions, valid_dirs
 # Arguments:
 #   $1 - Entry
 #   $2 - What could not be fetched
+#   $3 - Directory that holds the stored record
 skip_failed_entry() {
   local entry="$1"
   local what="$2"
+  local stored_dir="$3"
 
   echo "::warning title=Extension Not Refreshed::${entry}: could not fetch the ${what}, keeping the stored record" >&2
-  failed_extensions+=("${entry}")
-  echo "::endgroup::"
+  keep_stored_entry "${entry}" "${stored_dir}"
+}
+
+# Leave an entry as it is stored when GitHub cannot find its repository.
+#
+# The entry is not removed: a private repository gives the same answer as a
+# deleted one, so a person must decide.
+# Modifies global arrays: failed_extensions, valid_dirs
+# Arguments:
+#   $1 - Entry
+#   $2 - Directory that holds the stored record
+skip_missing_entry() {
+  local entry="$1"
+  local stored_dir="$2"
+
+  echo "::warning title=Repository Not Found::${entry}: GitHub cannot find this repository, check its line in ${CSV_FILE}" >&2
+  keep_stored_entry "${entry}" "${stored_dir}"
 }
 
 # Main function to process extensions from CSV
 # Uses global variables: CSV_ENTRIES, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
 # Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, valid_dirs
+# Modifies global variables: readable_count
 process_extensions() {
   local CSV_ENTRIES="$1"
   local cache_dir
@@ -227,12 +265,25 @@ process_extensions() {
   prefetch_repo_info "${CSV_ENTRIES}" "${cache_dir}"
 
   while IFS=, read -r entry; do
+    if [[ -z "${entry//[[:space:]]/}" ]]; then
+      continue
+    fi
+
     echo "::group::Processing entry: ${entry}"
-    local repo
+    local repo stored_dir
     repo=$(echo "${entry}" | cut -d'/' -f1,2)
+    stored_dir="${EXTENSIONS_DIR}/${repo,,}"
 
     local repo_info
-    repo_info=$(read_repo_info "${repo}" "${cache_dir}")
+    if ! repo_info=$(read_repo_info "${repo}" "${cache_dir}"); then
+      if [[ -e "${cache_dir}/${repo//\//__}.missing" ]]; then
+        skip_missing_entry "${entry}" "${stored_dir}"
+      else
+        skip_failed_entry "${entry}" "repository metadata" "${stored_dir}"
+      fi
+      continue
+    fi
+    readable_count=$((readable_count + 1))
 
     local nameWithOwner
     nameWithOwner=$(echo "${repo_info}" | jq -r ".nameWithOwner")
@@ -305,7 +356,7 @@ process_extensions() {
 
     local repo_tree
     if ! repo_tree=$(fetch_repo_tree "${repo}" "${repo_branch}"); then
-      skip_failed_entry "${entry}" "file tree"
+      skip_failed_entry "${entry}" "file tree" "${stored_dir}"
       continue
     fi
 
@@ -326,7 +377,7 @@ process_extensions() {
     # Fetch latest commit
     local latest_commit
     if ! latest_commit=$(gh api "repos/${repo}/commits/${default_branch}" --jq '.sha'); then
-      skip_failed_entry "${entry}" "latest commit"
+      skip_failed_entry "${entry}" "latest commit" "${stored_dir}"
       continue
     fi
     repo_info=$(echo "${repo_info}" | jq --arg latestCommit "${latest_commit}" '. + {latestCommit: $latestCommit}')
@@ -334,7 +385,7 @@ process_extensions() {
     # Extract contributes, formats, and quarto-required in single pass
     local manifest_data repo_quarto_required
     if ! manifest_data=$(extract_extension_manifest "${repo_tree}" "${repo}" "${repo_branch}" "${repo_subdirectory}"); then
-      skip_failed_entry "${entry}" "extension manifest"
+      skip_failed_entry "${entry}" "extension manifest" "${stored_dir}"
       continue
     fi
     repo_quarto_required=$(echo "${manifest_data}" | jq -r '.quartoRequired')
