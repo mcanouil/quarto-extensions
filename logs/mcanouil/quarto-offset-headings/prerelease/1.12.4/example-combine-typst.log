@@ -31,10 +31,10 @@ metadata
   
 
 [typst]: Compiling example-combine.typ to example-combine.pdf...
-warning
-: the numeral system `latin` cannot represent zero
+warning: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:469:0
-    │
+  
+  │
 469 │ ==== Capped Combined Level
     │ ^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
@@ -52,14 +52,16 @@ warning: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:477:0
     │
 477 │ ===== Beyond the Cascade Depth
-    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^
     │
     = hint: this will become a hard error in the future
 
 warning: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:485:0
     │
-485 │ ===== Written Below the Cap
+485 │ ===== Wr
+itten Below the Cap
     │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
     = hint: this will become a hard error in the future
@@ -67,8 +69,10 @@ warning: the numeral system `latin` cannot represent zero
 warning: the numeral system `latin` cannot represent zero
     ┌─ example-combine.typ:489:0
     │
-489 │ ===== Heading Cap Deeper Than the Document Cap
-    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+489 │ ===== Hea
+ding Cap Deeper Than the Document Cap
+    
+│ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
     = hint: this will become a hard error in the future
 

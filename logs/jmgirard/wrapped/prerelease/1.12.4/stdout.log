@@ -1,38 +1,71 @@
 Dependency install phase for jmgirard/wrapped: auto-detect
 Auto-detecting R dependencies for jmgirard/wrapped (knitr engine, no renv.lock).
-** libs
-using C compiler: 'gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0'
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c renv.c -o renv.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o renv.so renv.o -L/opt/R/4.6.2/lib/R/lib -lR
-Installing R packages: flextable 
-No man pages found in package  'fontBitstreamVera' 
-No man pages found in package  'fontLiberation' 
-gcc -std=gnu2x -g -O2  -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' miniz.c zip.c crypto.c unixutils.c mbedtls/library/aes.c mbedtls/library/sha1.c mbedtls/library/md.c mbedtls/library/pkcs5.c mbedtls/library/platform.c mbedtls/library/platform_util.c tools/cmdzip.c -o tools/cmdzip
-gcc -std=gnu2x -g -O2  -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' miniz.c zip.c crypto.c unixutils.c mbedtls/library/aes.c mbedtls/library/sha1.c mbedtls/library/md.c mbedtls/library/pkcs5.c mbedtls/library/platform.c mbedtls/library/platform_util.c tools/cmdunzip.c -o tools/cmdunzip
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c init.c -o init.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c miniz.c -o miniz.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c rzip.c -o rzip.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c zip.c -o zip.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c crypto.c -o crypto.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c unixutils.c -o unixutils.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c errors.c -o errors.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c cleancall.c -o cleancall.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c cmdunzip_lib.c -o cmdunzip_lib.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/aes.c -o mbedtls/library/aes.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/sha1.c -o mbedtls/library/sha1.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/md.c -o mbedtls/library/md.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/pkcs5.c -o mbedtls/library/pkcs5.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/platform.c -o mbedtls/library/platform.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -Imbedtls/include -Imbedtls/library -DMBEDTLS_CONFIG_FILE='"zip_mbedtls_config.h"' -I'/opt/R/4.6.2/lib/R/library/cli/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2  -c mbedtls/library/platform_util.c -o mbedtls/library/platform_util.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o zip.so init.o miniz.o rzip.o zip.o crypto.o unixutils.o errors.o cleancall.o cmdunzip_lib.o mbedtls/library/aes.o mbedtls/library/sha1.o mbedtls/library/md.o mbedtls/library/pkcs5.o mbedtls/library/platform.o mbedtls/library/platform_util.o -lpthread -L/opt/R/4.6.2/lib/R/lib -lR
-Found pkg-config cflags and libs!
-Using PKG_CFLAGS=-I/usr/include/freetype2 -I/usr/include/libpng16 
-Using PKG_LIBS=-lfreetype 
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c glyph_metrics.cpp -o glyph_metrics.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c kerning.cpp -o kerning.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c line_metrics.cpp -o line_metrics.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c versions.cpp -o versions.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o gdtools.so RcppExports.o glyph_metrics.o kerning.o line_metrics.o versions.o -lfreetype -L/opt/R/4.6.2/lib/R/lib -lR
+Installing R packages: flextable
+Package            Version   Type    Action   Reason
+askpass            1.2.1     binary  install  not installed
+base64enc          0.1-6     binary  install  not installed
+bslib              0.12.0    binary  install  not installed
+cachem             1.1.0     binary  install  not installed
+carrier            0.4.0     binary  install  not installed
+cli                3.6.6     binary  install  not installed
+cpp11              0.5.5     binary  install  not installed
+crayon             1.5.3     binary  install  not installed
+data.table         1.18.6.1  binary  install  not installed
+digest             0.6.39    binary  install  not installed
+dplyr              1.2.1     binary  install  not installed
+evaluate           1.0.5     binary  install  not installed
+fastmap            1.2.0     binary  install  not installed
+flextable          0.10.5    binary  install  not installed
+fontawesome        0.5.3     binary  install  not installed
+fontBitstreamVera  0.1.1     binary  install  not installed
+fontLiberation     0.1.0     binary  install  not installed
+fontquiver         0.2.1     binary  install  not installed
+fs                 2.1.0     binary  install  not installed
+gdtools            0.6.1     binary  install  not installed
+generics           0.1.4     binary  install  not installed
+glue               1.8.1     binary  install  not installed
+highr              0.12      binary  install  not installed
+htmltools          0.5.9     binary  install  not installed
+jquerylib          0.1.4     binary  install  not installed
+jsonlite           2.1.0     binary  install  not installed
+knitr              1.53      binary  install  not installed
+lifecycle          1.0.5     binary  install  not installed
+lobstr             1.2.2     binary  install  not installed
+magrittr           2.0.5     binary  install  not installed
+memoise            2.0.1     binary  install  not installed
+mime               0.13      binary  install  not installed
+mirai              2.7.4     binary  install  not installed
+nanonext           1.10.4    binary  install  not installed
+officer            0.7.9     binary  install  not installed
+openssl            3.0.0     binary  install  not installed
+pillar             1.11.1    binary  install  not installed
+pkgconfig          2.0.3     binary  install  not installed
+prettyunits        1.2.0     binary  install  not installed
+purrr              1.3.0     binary  install  not installed
+R6                 2.6.1     binary  install  not installed
+ragg               1.6.0     binary  install  not installed
+rappdirs           0.3.4     binary  install  not installed
+Rcpp               1.1.2     binary  install  not installed
+rlang              1.3.0     binary  install  not installed
+rmarkdown          2.33      binary  install  not installed
+sass               0.5.0     binary  install  not installed
+stringi            1.8.9     binary  install  not installed
+stringr            1.6.0     binary  install  not installed
+sys                3.4.3     binary  install  not installed
+systemfonts        1.3.6     binary  install  not installed
+textshaping        1.1.0     binary  install  not installed
+tibble             3.3.1     binary  install  not installed
+tidyr              1.3.2     binary  install  not installed
+tidyselect         1.2.1     binary  install  not installed
+tinytex            0.62      binary  install  not installed
+utf8               1.2.6     binary  install  not installed
+uuid               1.2-2     binary  install  not installed
+vctrs              0.7.4     binary  install  not installed
+withr              3.0.3     binary  install  not installed
+xfun               0.64      binary  install  not installed
+xml2               1.6.0     binary  install  not installed
+yaml               2.3.12    binary  install  not installed
+zip                3.0.2     binary  install  not installed
+
 Auto-detecting Python dependencies for jmgirard/wrapped (jupyter engine, no lock file).
 Installing Python packages: ipython

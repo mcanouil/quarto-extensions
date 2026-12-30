@@ -2,30 +2,24 @@
 
 processing file: template.qmd
 
-1/19                  
+1/17                  
 
-2/19 [unnamed-chunk-1]
+2/17 [unnamed-chunk-1]
 
-3/19                  
-
-4/19 [unnamed-chunk-2]
-
-5/19                  
-
-6/19 [unnamed-chunk-3]
-
-7/19                  
-
-8/19 [unnamed-chunk-4]
-
-Error in `library()`:
-! there is no package called 'leaflet'
+Error:
+! package or namespace load failed for 'sf' in dyn.load(file, DLLpath = DLLpath, ...):
+ unable to load shared object '/home/runner/work/quarto-extensions/quarto-extensions/test-19/cache/r-lib/units/libs/units.so':
+  libudunits2.so.0: cannot open shared object file: No such file or directory
 Backtrace:
     x
- 1. \-base::library(leaflet)
+ 1. \-base::library(sf)
+ 2.   \-base::tryCatch(...)
+ 3.     \-base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 4.       \-base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 5.         \-value[[3L]](cond)
 
 
-Quitting from template.qmd:109-120 [unnamed-chunk-4]
+Quitting from template.qmd:43-50 [unnamed-chunk-1]
 
 Execution halted
 

@@ -8,8 +8,8 @@ downloading @preview/fontawesome:0.6.0
 warning: unknown font family: source sans 3
     ┌─ CV.typ:562:18
     │
-562 │   #set text(font: bo
-dy-font-str, size: body-size, weight: 400, fill: main_color)
+562 │   #set text(font: body-font-str, size: body-size, weight: 4
+00, fill: main_color)
     │                   ^^^^^^^^^^^^^
 
 warning: unknown font family: roboto
@@ -34,8 +34,7 @@ warning: unknown font family: roboto
     ┌─ CV.typ:698:25
     │
 698 │              #text(font: heading-font-str, size: contact-size, weight: 400, fill: light-color)[
-    │         
-                 ^^^^^^^^^^^^^^^^
+    │                          ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: roboto
     ┌─ CV.typ:710:25
@@ -46,59 +45,52 @@ warning: unknown font family: roboto
 warning: unknown font family: roboto
     ┌─ CV.typ:575:16
     │
-575 │     #text(font: heading-font-str, siz
-e: heading-1-size, weight: 600, fill: accent)[#it.body]
+575 │     #text(font: heading-font-str, size: heading-1-size, weight: 600, fill: accent)[#it.body]
     │                 ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: font awesome 7 free
    ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
    │
-80 │       font: default_fonts, // If you see warning here,
- please check whether the FA font is installed
+80 │  
+     font: default_fonts, // If you see warning here, please check whether the FA font is installed
    │             ^^^^^^^^^^^^^
-
 
 warning: unknown font family: font awesome 7 brands
    ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
    │
-80 │       font: default_fonts, // If you see warning here, please check whether the FA font is 
-installed
+80 │       font: default_fonts, // If you see warning here, please check whether the FA font is installed
    │             ^^^^^^^^^^^^^
+
 
 warning: unknown font family: source sans 3
     ┌─ CV.typ:572:31
     │
-572 │   #show emph: it => text(fon
-t: body-font-str, style: "italic")[#it.body]
-    │                          
-      ^^^^^^^^^^^^^
+572 │   #show emph: it => text(font: body-font-str, style: "italic")[#it.body]
+    │                                ^^^^^^^^^^^^^
+
 
 warning: unknown font family: roboto
-    ┌─ CV.typ:584:
-36
+    ┌─ CV.typ:584:36
     │
-584 │       let text-content = text(font: he
-ading-font-str, size: heading-2-size, weight: 500, fill: accent
-)[#heading-text]
-    │                                     ^^^^^^^^^^^^^^^^
-
+584 │       let text-content = text(font: heading-fon
+t-str, size: heading-2-size, weight: 500, fill: accent)[#heading-text]
+    │                                     ^^^^^^^^^^^
+^^^^^
 
 warning: unknown font family: roboto
     ┌─ CV.typ:589:29
     │
-589 │         let dot = text(font: heading-font-str, size: hea
-ding-2-size, weight: 200, fill: accent)[·]
-    │                   
-           ^^^^^^^^^^^^^^^^
+589 │         let dot = text(font: heading-font-str, size: heading-2-size, weight
+: 200, fill: accent)[·]
+    │                              ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: source sans 3
 
     ┌─ CV.typ:475:14
     │
-475 │   #text(font: body-font-st
-r, size: footer-size, fill: light-color)[
-    │
-               ^^^^^^^^^^^^^
+475 │   #text(font: body-font-str, size: footer-size, fill
+: light-color)[
+    │               ^^^^^^^^^^^^^
 
 
 DONE
@@ -108,8 +100,8 @@ DONE
 warning: unknown font family: source sans 3
     ┌─ Letter.typ:582:18
     │
-582 │   #set text(font: body-font-str, si
-ze: body-size, weight: 400, fill: main_color)
+582 │   #set text(font: body-font-str, size
+: body-size, weight: 400, fill: main_color)
     │                   ^^^^^^^^^^^^^
 
 warning: unknown font family: roboto
@@ -127,37 +119,38 @@ warning: unknown font family: roboto
 warning: unknown font family: roboto
     ┌─ Letter.typ:712:27
     │
-712 │                #text(font: heading-font-str, size: contact-size, weight: 700, fill: main_color)[#location]
+712 │                #text(font: heading-font-str, size: contact-size, weight: 700, fil
+l: main_color)[#location]
     │                            ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: roboto
-
     ┌─ Letter.typ:716:25
     │
 716 │              #text(font: heading-font-str, size: contact-size, weight: 400, fill: light-color)[
-    │                          ^^^^^^^^^^^^^^^^
+ 
+   │                          ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: roboto
     ┌─ Letter.typ:728:25
-
     │
 728 │              #text(font: heading-font-str, size: contact-size, weight: 400, fill: light-color)[
-    │                          ^^^^^^^^^^^^^^^^
+    │   
+                       ^^^^^^^^^^^^^^^^
 
 warning: unknown font family: font awesome 7 free
-  
- ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
+   ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
    │
-80 │       font: default_fonts, // If you see warning here, please check whether the FA font is installed
+80 │       font: default_fonts, // If yo
+u see warning here, please check whether the FA font is installed
    │             ^^^^^^^^^^^^^
 
 warning: unknown font family: font awesome 7 brands
-   ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
+ 
+  ┌─ @preview/fontawesome:0.6.0/lib-impl.typ:80:12
    │
-80 │     
-  font: default_fonts, // If you see warning here, please check whether the FA font is installed
-   │            
- ^^^^^^^^^^^^^
+80 │       font: default_fonts, // If you see warning here, please check whether the FA fo
+nt is installed
+   │             ^^^^^^^^^^^^^
 
 
 DONE

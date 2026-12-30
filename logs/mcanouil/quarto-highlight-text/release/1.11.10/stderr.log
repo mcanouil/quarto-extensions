@@ -63,6 +63,38 @@ Output created: q2-inline-brand.html
 
 pandoc 
   to: html
+  output-file: brand-colours.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: brand colours
+  brand:
+    light:
+      color:
+        palette:
+          lagoon: '#008080'
+        primary: '#123456'
+    dark:
+      color:
+        palette:
+          lagoon: '#00ffff'
+        primary: '#abcdef'
+  theme:
+    light: flatly
+    dark: darkly
+  
+Output created: brand-colours.html
+
+pandoc 
+  to: html
   output-file: _disabled-fixture.html
   standalone: true
   section-divs: true

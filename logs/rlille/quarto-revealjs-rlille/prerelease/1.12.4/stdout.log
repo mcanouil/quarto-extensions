@@ -1,16 +1,35 @@
 Dependency install phase for rlille/quarto-revealjs-rlille: auto-detect
 Auto-detecting R dependencies for rlille/quarto-revealjs-rlille (knitr engine, no renv.lock).
-** libs
-using C compiler: 'gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0'
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c renv.c -o renv.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o renv.so renv.o -L/opt/R/4.6.2/lib/R/lib -lR
-Installing R packages: ggtext 
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c read.c -o read.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c reg.c -o reg.o
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c write.c -o write.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o jpeg.so read.o reg.o write.o -ljpeg -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c bl-r-bindings.cpp -o bl-r-bindings.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c grid-renderer.cpp -o grid-renderer.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include    -fpic  -g -O2   -c grid.cpp -o grid.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o gridtext.so RcppExports.o bl-r-bindings.o grid-renderer.o grid.o -L/opt/R/4.6.2/lib/R/lib -lR
+Installing R packages: ggtext
+Package       Version  Type    Action   Reason
+cli           3.6.6    binary  install  not installed
+cpp11         0.5.5    binary  install  not installed
+curl          8.3.0    binary  install  not installed
+farver        2.1.2    binary  install  not installed
+ggplot2       4.0.5    binary  install  not installed
+ggtext        0.2.0    binary  install  not installed
+glue          1.8.1    binary  install  not installed
+gridtext      0.1.6    binary  install  not installed
+gtable        0.3.6    binary  install  not installed
+isoband       0.3.0    binary  install  not installed
+jpeg          0.1-12   binary  install  not installed
+labeling      0.4.3    binary  install  not installed
+lifecycle     1.0.5    binary  install  not installed
+litedown      1.1      binary  install  not installed
+magrittr      2.0.5    binary  install  not installed
+markdown      2.1      binary  install  not installed
+png           0.1-9    binary  install  not installed
+R6            2.6.1    binary  install  not installed
+RColorBrewer  1.1-3    binary  install  not installed
+Rcpp          1.1.2    binary  install  not installed
+rlang         1.3.0    binary  install  not installed
+S7            1.0.1    binary  install  not installed
+scales        1.4.0    binary  install  not installed
+stringi       1.8.9    binary  install  not installed
+stringr       1.6.0    binary  install  not installed
+vctrs         0.7.4    binary  install  not installed
+viridisLite   0.4.3    binary  install  not installed
+withr         3.0.3    binary  install  not installed
+xfun          0.64     binary  install  not installed
+xml2          1.6.0    binary  install  not installed
+

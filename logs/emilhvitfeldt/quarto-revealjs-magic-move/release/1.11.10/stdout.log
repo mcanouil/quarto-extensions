@@ -1,41 +1,63 @@
 Dependency install phase for emilhvitfeldt/quarto-revealjs-magic-move: auto-detect
 Auto-detecting R dependencies for emilhvitfeldt/quarto-revealjs-magic-move (knitr engine, no renv.lock).
-** libs
-using C compiler: 'gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0'
-gcc -std=gnu2x -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2  -c renv.c -o renv.o
-gcc -std=gnu2x -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o renv.so renv.o -L/opt/R/4.6.2/lib/R/lib -lR
-Installing R packages: ggiraph 
-No man pages found in package  'fontBitstreamVera' 
-No man pages found in package  'fontLiberation' 
-Found pkg-config cflags and libs!
-Using PKG_CFLAGS=-I/usr/include/freetype2 -I/usr/include/libpng16 
-Using PKG_LIBS=-lfreetype 
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c glyph_metrics.cpp -o glyph_metrics.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c kerning.cpp -o kerning.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c line_metrics.cpp -o line_metrics.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -I/usr/include/freetype2 -I/usr/include/libpng16  -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I/usr/local/include   -fvisibility=hidden -fpic  -g -O2   -c versions.cpp -o versions.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o gdtools.so RcppExports.o glyph_metrics.o kerning.o line_metrics.o versions.o -lfreetype -L/opt/R/4.6.2/lib/R/lib -lR
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c RcppExports.cpp -o RcppExports.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c a_color.cpp -o a_color.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c clip.cpp -o clip.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c dsvg.cpp -o dsvg.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c dsvg_dev.cpp -o dsvg_dev.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c geom.cpp -o geom.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c glyph.cpp -o glyph.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c group.cpp -o group.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c indexed.cpp -o indexed.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c interactive.cpp -o interactive.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c mask.cpp -o mask.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c paths.cpp -o paths.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c pattern.cpp -o pattern.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c raster.cpp -o raster.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c shapes.cpp -o shapes.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c svg.cpp -o svg.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c text.cpp -o text.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c tinyxml2.cpp -o tinyxml2.o
-g++ -std=gnu++20 -I"/opt/R/4.6.2/lib/R/include" -DNDEBUG -DRCPP_NO_MASK_RF_ERROR -I'/opt/R/4.6.2/lib/R/library/Rcpp/include' -I'/opt/R/4.6.2/lib/R/library/systemfonts/include' -I/usr/local/include    -fpic  -g -O2   -c utils.cpp -o utils.o
-g++ -std=gnu++20 -shared -L/opt/R/4.6.2/lib/R/lib -L/usr/local/lib -o ggiraph.so RcppExports.o a_color.o clip.o dsvg.o dsvg_dev.o geom.o glyph.o group.o indexed.o interactive.o mask.o paths.o pattern.o raster.o shapes.o svg.o text.o tinyxml2.o utils.o -lpng -lz -L/opt/R/4.6.2/lib/R/lib -lR
+Installing R packages: ggiraph
+Package            Version  Type    Action   Reason
+base64enc          0.1-6    binary  install  not installed
+bslib              0.12.0   binary  install  not installed
+cachem             1.1.0    binary  install  not installed
+carrier            0.4.0    binary  install  not installed
+cli                3.6.6    binary  install  not installed
+cpp11              0.5.5    binary  install  not installed
+crayon             1.5.3    binary  install  not installed
+digest             0.6.39   binary  install  not installed
+evaluate           1.0.5    binary  install  not installed
+farver             2.1.2    binary  install  not installed
+fastmap            1.2.0    binary  install  not installed
+fontawesome        0.5.3    binary  install  not installed
+fontBitstreamVera  0.1.1    binary  install  not installed
+fontLiberation     0.1.0    binary  install  not installed
+fontquiver         0.2.1    binary  install  not installed
+fs                 2.1.0    binary  install  not installed
+gdtools            0.6.1    binary  install  not installed
+ggiraph            0.9.9    binary  install  not installed
+ggplot2            4.0.5    binary  install  not installed
+glue               1.8.1    binary  install  not installed
+gtable             0.3.6    binary  install  not installed
+highr              0.12     binary  install  not installed
+htmltools          0.5.9    binary  install  not installed
+htmlwidgets        1.6.4    binary  install  not installed
+isoband            0.3.0    binary  install  not installed
+jquerylib          0.1.4    binary  install  not installed
+jsonlite           2.1.0    binary  install  not installed
+knitr              1.53     binary  install  not installed
+labeling           0.4.3    binary  install  not installed
+lifecycle          1.0.5    binary  install  not installed
+lobstr             1.2.2    binary  install  not installed
+magrittr           2.0.5    binary  install  not installed
+MASS               7.3-66   binary  install  not installed
+memoise            2.0.1    binary  install  not installed
+mime               0.13     binary  install  not installed
+mirai              2.7.4    binary  install  not installed
+nanonext           1.10.4   binary  install  not installed
+prettyunits        1.2.0    binary  install  not installed
+purrr              1.3.0    binary  install  not installed
+R6                 2.6.1    binary  install  not installed
+rappdirs           0.3.4    binary  install  not installed
+RColorBrewer       1.1-3    binary  install  not installed
+Rcpp               1.1.2    binary  install  not installed
+rlang              1.3.0    binary  install  not installed
+rmarkdown          2.33     binary  install  not installed
+S7                 1.0.1    binary  install  not installed
+sass               0.5.0    binary  install  not installed
+scales             1.4.0    binary  install  not installed
+systemfonts        1.3.6    binary  install  not installed
+tinytex            0.62     binary  install  not installed
+vctrs              0.7.4    binary  install  not installed
+viridisLite        0.4.3    binary  install  not installed
+withr              3.0.3    binary  install  not installed
+xfun               0.64     binary  install  not installed
+yaml               2.3.12   binary  install  not installed
+
 Auto-detecting Python dependencies for emilhvitfeldt/quarto-revealjs-magic-move (jupyter engine, no lock file).
 Installing Python packages: altair, matplotlib, pandas, plotnine, seaborn
 Auto-detecting Julia dependencies for emilhvitfeldt/quarto-revealjs-magic-move (jupyter engine, no Project.toml).

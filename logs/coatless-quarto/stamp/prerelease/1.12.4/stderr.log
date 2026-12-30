@@ -1,7 +1,7 @@
 Cloning into 'repo'...
 pandoc 
   to: html
-  output-file: replace.html
+  output-file: template.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -13,10 +13,31 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: 'stamp: mode replace'
+  title: Stamp Example
   stamp:
-    sections: document
-    mode: replace
+    level: minimal
+    placement: custom
+    placement-id: a-stamp-id
+  
+Output created: template.html
+
+pandoc 
+  to: html
+  output-file: top.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: 'stamp: placement top'
+  stamp:
+    placement: TOP
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
 Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/tests/fixtures/stamp as a JSON filter.
@@ -62,7 +83,7 @@ ERROR: Pandoc conversion failed (exit code 83)
 Render failed, retrying once...
 pandoc 
   to: html
-  output-file: replace.html
+  output-file: top.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -74,10 +95,9 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: 'stamp: mode replace'
+  title: 'stamp: placement top'
   stamp:
-    sections: document
-    mode: replace
+    placement: TOP
   
 [31mFATAL (/opt/quarto/share/filters/main.lua:3759) An error occurred:
 Could not run /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/tests/fixtures/stamp as a JSON filter.

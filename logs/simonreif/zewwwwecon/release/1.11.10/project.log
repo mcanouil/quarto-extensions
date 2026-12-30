@@ -1,0 +1,27 @@
+
+
+processing file: template_paper.qmd
+
+1/3        
+
+2/3 [Setup]
+
+Error:
+! package or namespace load failed for 'sf' in dyn.load(file, DLLpath = DLLpath, ...):
+ unable to load shared object '/home/runner/work/quarto-extensions/quarto-extensions/test-2/cache/r-lib/units/libs/units.so':
+  libudunits2.so.0: cannot open shared object file: No such file or directory
+Backtrace:
+    x
+ 1. \-base::library(sf)
+ 2.   \-base::tryCatch(...)
+ 3.     \-base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 4.       \-base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 5.         \-value[[3L]](cond)
+
+
+Quitting from template_paper.qmd:46-53 [Setup]
+
+Execution halted
+
+(WARN) Error encountered when rendering files
+
