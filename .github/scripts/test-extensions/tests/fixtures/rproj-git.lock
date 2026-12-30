@@ -1,0 +1,100 @@
+version = 8
+
+[[tool.rig.repository]]
+name = "cran"
+metadata = "https://ppm.r-pkg.org/v1"
+
+[[targets]]
+r_version = "4.6.2"
+platform = "aarch64-apple-darwin"
+
+[[targets.direct_dependencies]]
+name = "praise"
+constraint = "*"
+
+[[targets.packages]]
+package = "praise"
+version = "1.0.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["git+https://github.com/gaborcsardi/praise.git#commit=094469afaf033af00aeb46527970f1db22f4d49d"]
+target = "git/github/gaborcsardi/praise/094469afaf033af00aeb46527970f1db22f4d49d"
+groups = ["main"]
+metadata = { RemoteHost = "github.com", RemoteRepo = "gaborcsardi/praise", RemoteSha = "094469afaf033af00aeb46527970f1db22f4d49d", RemoteType = "github", RemoteUrl = "https://github.com/gaborcsardi/praise.git", RemoteUsername = "gaborcsardi" }
+
+[[targets]]
+r_version = "4.6.2"
+platform = "source"
+
+[[targets.direct_dependencies]]
+name = "praise"
+constraint = "*"
+
+[[targets.packages]]
+package = "praise"
+version = "1.0.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["git+https://github.com/gaborcsardi/praise.git#commit=094469afaf033af00aeb46527970f1db22f4d49d"]
+target = "git/github/gaborcsardi/praise/094469afaf033af00aeb46527970f1db22f4d49d"
+groups = ["main"]
+metadata = { RemoteHost = "github.com", RemoteRepo = "gaborcsardi/praise", RemoteSha = "094469afaf033af00aeb46527970f1db22f4d49d", RemoteType = "github", RemoteUrl = "https://github.com/gaborcsardi/praise.git", RemoteUsername = "gaborcsardi" }
+
+[[targets]]
+r_version = "4.6.2"
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+
+[[targets.direct_dependencies]]
+name = "praise"
+constraint = "*"
+
+[[targets.packages]]
+package = "praise"
+version = "1.0.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["git+https://github.com/gaborcsardi/praise.git#commit=094469afaf033af00aeb46527970f1db22f4d49d"]
+target = "git/github/gaborcsardi/praise/094469afaf033af00aeb46527970f1db22f4d49d"
+groups = ["main"]
+metadata = { RemoteHost = "github.com", RemoteRepo = "gaborcsardi/praise", RemoteSha = "094469afaf033af00aeb46527970f1db22f4d49d", RemoteType = "github", RemoteUrl = "https://github.com/gaborcsardi/praise.git", RemoteUsername = "gaborcsardi" }
+
+[[targets]]
+r_version = "4.6.2"
+platform = "x86_64-unknown-linux-gnu-ubuntu-24.04"
+
+[[targets.direct_dependencies]]
+name = "praise"
+constraint = "*"
+
+[[targets.packages]]
+package = "praise"
+version = "1.0.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["git+https://github.com/gaborcsardi/praise.git#commit=094469afaf033af00aeb46527970f1db22f4d49d"]
+target = "git/github/gaborcsardi/praise/094469afaf033af00aeb46527970f1db22f4d49d"
+groups = ["main"]
+metadata = { RemoteHost = "github.com", RemoteRepo = "gaborcsardi/praise", RemoteSha = "094469afaf033af00aeb46527970f1db22f4d49d", RemoteType = "github", RemoteUrl = "https://github.com/gaborcsardi/praise.git", RemoteUsername = "gaborcsardi" }
+
+[[targets]]
+r_version = "4.6.2"
+platform = "x86_64-w64-mingw32"
+
+[[targets.direct_dependencies]]
+name = "praise"
+constraint = "*"
+
+[[targets.packages]]
+package = "praise"
+version = "1.0.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["git+https://github.com/gaborcsardi/praise.git#commit=094469afaf033af00aeb46527970f1db22f4d49d"]
+target = "git/github/gaborcsardi/praise/094469afaf033af00aeb46527970f1db22f4d49d"
+groups = ["main"]
+metadata = { RemoteHost = "github.com", RemoteRepo = "gaborcsardi/praise", RemoteSha = "094469afaf033af00aeb46527970f1db22f4d49d", RemoteType = "github", RemoteUrl = "https://github.com/gaborcsardi/praise.git", RemoteUsername = "gaborcsardi" }
