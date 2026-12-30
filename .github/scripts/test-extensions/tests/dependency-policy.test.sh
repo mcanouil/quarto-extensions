@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Tests for the renv.lock source check of dependency-policy.sh.
+# Tests for dependency-policy.sh. Run directly: tests/dependency-policy.test.sh
 set -euo pipefail
 
-tests_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=../../quarto-wizard/tests/helpers.sh
-source "${tests_dir}/../../quarto-wizard/tests/helpers.sh"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=SCRIPTDIR/../../quarto-wizard/tests/helpers.sh
+source "${HERE}/../../quarto-wizard/tests/helpers.sh"
 
-work=$(mktemp -d)
-trap 'rm -rf "${work}"' EXIT
+WORK="$(mktemp -d)"
+trap 'rm -rf "${WORK}"' EXIT
 
 # Print the exit status of the policy for a renv.lock with the content $1.
 verdict() {
 	local status=0
-	printf '%s' "$1" >"${work}/renv.lock"
-	(cd "${work}" && EXT_ID=o/x DEP_POLICY_ALLOWLIST_FILE=/dev/null \
-		bash "${tests_dir}/../dependency-policy.sh" >/dev/null 2>&1) || status=$?
+	printf '%s' "$1" >"${WORK}/renv.lock"
+	(cd "${WORK}" && EXT_ID=o/x DEP_POLICY_ALLOWLIST_FILE=/dev/null \
+		bash "${HERE}/../dependency-policy.sh" >/dev/null 2>&1) || status=$?
 	echo "${status}"
 }
 
