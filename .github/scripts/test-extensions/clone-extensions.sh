@@ -43,15 +43,14 @@ is_repo_inaccessible() {
 }
 
 docker_run_clone() {
-  local workdir="$1" log_dir="$2"
-  shift 2
+  local workdir="$1"
+  shift
   run_container "render-$(basename "${workdir}")" 300 \
     --user "${DOCKER_USER}" \
     "${DOCKER_SECURITY_OPTS[@]}" \
     -e HOME="${workdir}" \
     -e XDG_CACHE_HOME="${workdir}/.cache" \
     -v "${workdir}:${workdir}" \
-    -v "${log_dir}:${log_dir}" \
     -w "${workdir}" \
     render-image \
     "$@"
@@ -97,7 +96,7 @@ clone_extension() {
 
     case "${ext_type}" in
     template | example | project | document)
-      docker_run_clone "${workdir}" "${log_dir}" \
+      docker_run_clone "${workdir}" \
         git clone --depth 1 "https://github.com/${owner}/${repo}.git" repo \
         >>"${log_dir}/stdout.log" 2>>"${log_dir}/stderr.log" ||
         status="fail"
