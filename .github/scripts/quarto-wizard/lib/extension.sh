@@ -150,21 +150,34 @@ prefetch_repo_info() {
 # something unparseable. The cache is an optimisation, so a bad entry costs one
 # extra request rather than aborting the run at the first jq that reads it. The
 # retry goes through the same query, because `gh repo view` cannot list the
-# tags that the latest tag is picked from.
+# tags that the latest tag is picked from. A repository that GitHub cannot find
+# is not fetched again.
 # Arguments:
 #   $1 - repo: Repository in owner/repo format
 #   $2 - Cache directory
+# Returns:
+#   The record as compact JSON via stdout. Without a record, 2 when GitHub
+#   cannot find the repository, and 1 for every other failure.
 read_repo_info() {
   local repo="$1"
   local cache_dir="$2"
-  local cached="${cache_dir}/${repo//\//__}.json"
+  local base="${cache_dir}/${repo//\//__}"
+  local cached="${base}.json"
 
   if [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null; then
     return
   fi
+  if [[ ! -e "${base}.missing" ]]; then
+    printf '%s\n' "${repo}" | bash "${LIB_DIR}/prefetch-repo-info.sh" "${cache_dir}" >/dev/null
+    if [[ -s "${cached}" ]] && jq -c . "${cached}" 2>/dev/null; then
+      return
+    fi
+  fi
 
-  printf '%s\n' "${repo}" | bash "${LIB_DIR}/prefetch-repo-info.sh" "${cache_dir}" >/dev/null
-  jq -c . "${cached}" 2>/dev/null
+  if [[ -e "${base}.missing" ]]; then
+    return 2
+  fi
+  return 1
 }
 
 # Report whether a stored record still matches the repository, so that the
@@ -182,7 +195,7 @@ record_is_current() {
   local record_file="$1"
   local key="$2"
   local repo_info="$3"
-  local fields='[.updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
+  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
 
   local stored current
   stored=$(jq -c --arg key "${key}" ".[\$key] // {} | ${fields}" "${record_file}" 2>/dev/null) || return 1
@@ -198,31 +211,74 @@ stored_card_url() {
   jq -r --arg key "$2" '.[$key].openGraphImageUrl // empty' "$1" 2>/dev/null || true
 }
 
+# Leave an entry as it is stored, and count it as failed.
+#
+# The stored directory is marked as valid, so that the cleanup keeps it.
+# Modifies global arrays: failed_extensions, valid_dirs
+# Arguments:
+#   $1 - Entry
+#   $2 - Directory that holds the stored record
+keep_stored_entry() {
+  failed_extensions+=("$1")
+  valid_dirs+=("$2")
+  echo "::endgroup::"
+}
+
 # Leave an entry as it is stored after a failed request, and report it.
 #
 # A record built from an error response would replace good data. If the
 # repository changed, the stored dates still differ, so the next run tries again.
-# Modifies global arrays: failed_extensions
+# Modifies global arrays: failed_extensions, valid_dirs
 # Arguments:
 #   $1 - Entry
 #   $2 - What could not be fetched
+#   $3 - Directory that holds the stored record
 skip_failed_entry() {
   local entry="$1"
   local what="$2"
+  local stored_dir="$3"
 
   echo "::warning title=Extension Not Refreshed::${entry}: could not fetch the ${what}, keeping the stored record" >&2
-  failed_extensions+=("${entry}")
+  keep_stored_entry "${entry}" "${stored_dir}"
+}
+
+# Leave an entry as it is stored when GitHub cannot find its repository.
+#
+# The entry is not removed: a private repository gives the same answer as a
+# deleted one, so a person must decide.
+# Modifies global arrays: failed_extensions, valid_dirs
+# Arguments:
+#   $1 - Entry
+#   $2 - Directory that holds the stored record
+skip_missing_entry() {
+  local entry="$1"
+  local stored_dir="$2"
+
+  echo "::warning title=Repository Not Found::${entry}: GitHub cannot find this repository, check its line in ${CSV_FILE}" >&2
+  keep_stored_entry "${entry}" "${stored_dir}"
+}
+
+# Count the record of an entry as published.
+#
+# A rename counts only here, when the record under the new name is stored.
+# Modifies global arrays: valid_dirs, renamed_extensions
+# Arguments:
+#   $1 - Directory that holds the record
+#   $2 - Rename as "old -> new", or empty
+accept_entry() {
+  valid_dirs+=("$1")
+  if [[ -n "$2" ]]; then
+    renamed_extensions+=("$2")
+  fi
   echo "::endgroup::"
 }
 
 # Main function to process extensions from CSV
-# Uses global variables: CSV_ENTRIES, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
-# Modifies global arrays: updated_extensions, skipped_extensions, outdated_extensions, failed_extensions, valid_dirs
+# Uses global variables: CSV_ENTRIES, CSV_FILE, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
+# Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, renamed_extensions, valid_dirs
+# Modifies global variables: readable_count
 process_extensions() {
   local CSV_ENTRIES="$1"
-  local previous_owner=""
-  local previous_author=""
-
   local cache_dir
   cache_dir="$(mktemp -d)"
   # shellcheck disable=SC2064 # expand cache_dir now, while it is still in scope
@@ -230,16 +286,29 @@ process_extensions() {
   prefetch_repo_info "${CSV_ENTRIES}" "${cache_dir}"
 
   while IFS=, read -r entry; do
+    if [[ -z "${entry//[[:space:]]/}" ]]; then
+      continue
+    fi
+
     echo "::group::Processing entry: ${entry}"
-    local repo
+    local repo stored_dir
     repo=$(echo "${entry}" | cut -d'/' -f1,2)
+    stored_dir="${EXTENSIONS_DIR}/${repo,,}"
 
-    local repo_info
-    repo_info=$(read_repo_info "${repo}" "${cache_dir}")
+    local repo_info read_status=0
+    repo_info=$(read_repo_info "${repo}" "${cache_dir}") || read_status=$?
+    if [[ "${read_status}" -ne 0 ]]; then
+      if [[ "${read_status}" -eq 2 ]]; then
+        skip_missing_entry "${entry}" "${stored_dir}"
+      else
+        skip_failed_entry "${entry}" "repository metadata" "${stored_dir}"
+      fi
+      continue
+    fi
+    readable_count=$((readable_count + 1))
 
-    local nameWithOwner owner
+    local nameWithOwner rename=""
     nameWithOwner=$(echo "${repo_info}" | jq -r ".nameWithOwner")
-    owner=$(echo "${repo_info}" | jq -r ".owner")
 
     if [[ "${repo,,}" != "${nameWithOwner}" ]]; then
       # Build the new entry, preserving subdirectory if present
@@ -252,53 +321,28 @@ process_extensions() {
 
       echo "::warning title=Renamed Repository::\"${entry}\" -> \"${new_entry}\""
 
-      # Update the local CSV file in data/ (will be pushed to main at the end)
-      sed -i "s|^${entry}$|${new_entry}|" "data/${CSV_FILE}"
+      rename="${entry} -> ${new_entry}"
 
-      renamed_extensions+=("${entry} -> ${new_entry}")
+      # The line with the new name is processed as its own entry.
+      if grep -qixF -- "${new_entry}" "data/${CSV_FILE}"; then
+        renamed_extensions+=("${rename}")
+        echo "Skipping ${entry}: ${new_entry} is already listed"
+        echo "::endgroup::"
+        continue
+      fi
       entry="${new_entry}"
     fi
 
-    mkdir -p "${EXTENSIONS_DIR}/${nameWithOwner}"
-    valid_dirs+=("${EXTENSIONS_DIR}/${nameWithOwner}")
+    # Until the new record of a rename is stored, the record under the old name
+    # is the one to keep.
+    local extension_dir="${EXTENSIONS_DIR}/${nameWithOwner}"
+    local extension_json_file="${extension_dir}/extension.json"
+    local extension_card_file="${extension_dir}/extension.webp"
 
-    local author_json_file="${EXTENSIONS_DIR}/${owner}/author.json"
-    local author_png_file="${EXTENSIONS_DIR}/${owner}/author"
-    local extension_json_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.json"
-    local extension_card_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.webp"
-
-    local author update_author_json
-    if [[ "${owner}" == "${previous_owner}" ]]; then
-      author="${previous_author}"
-    else
-      local author_payload
-      author_payload=$(gh api "users/${owner}")
-      author=$(echo "${author_payload}" | jq -r ".name")
-      if [[ -z "${author}" ]]; then
-        author="${owner}"
-      fi
-      local author_updated_at
-      author_updated_at=$(echo "${author_payload}" | jq -r ".updated_at")
-      update_author_json=true
-      if [[ -f "${author_json_file}" ]]; then
-        local existing_author_updated_at
-        existing_author_updated_at=$(jq -r ".updated_at // empty" "${author_json_file}")
-        if [[ -n "${existing_author_updated_at}" && "${existing_author_updated_at}" == "${author_updated_at}" ]]; then
-          echo "Skipping author.json for ${owner}: updated_at matches existing record (${existing_author_updated_at})"
-          update_author_json=false
-        fi
-      fi
-      if [[ "${update_author_json}" == "true" ]]; then
-        echo "${author_payload}" > "${author_json_file}"
-        git add "${author_json_file}" || echo "No changes detected, skipping commit"
-        author_png_file=$(author_image_file "${author_png_file}" "${owner}")
-        git add "${author_png_file}" || echo "No changes detected, skipping commit"
-      fi
-      previous_owner="${owner}"
-      previous_author="${author}"
+    # An earlier run can store the new record and then fail to update the CSV.
+    if [[ -f "${extension_json_file}" ]]; then
+      stored_dir="${extension_dir}"
     fi
-
-    repo_info=$(echo "${repo_info}" | jq --arg author "${author}" '. + {author: $author}')
 
     # The URL holds a hash that changes with the card. The image host limits the
     # request rate, so one needless download can cost minutes of waiting. The hash
@@ -313,9 +357,9 @@ process_extensions() {
     if [[ -f "${extension_json_file}" ]]; then
       if [[ "${FORCE_UPDATE}" != "true" ]]; then
         if [[ "${card_current}" == true ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
-          echo "Skipping ${entry}: updatedAt, pushedAt and latest release match the existing record"
+          echo "Skipping ${entry}: author, updatedAt, pushedAt and latest release match the existing record"
           skipped_extensions+=("${entry}")
-          echo "::endgroup::"
+          accept_entry "${extension_dir}" "${rename}"
           continue
         elif [[ "${card_current}" == false ]]; then
           echo "Processing ${entry}: social card missing or changed"
@@ -344,7 +388,7 @@ process_extensions() {
 
     local repo_tree
     if ! repo_tree=$(fetch_repo_tree "${repo}" "${repo_branch}"); then
-      skip_failed_entry "${entry}" "file tree"
+      skip_failed_entry "${entry}" "file tree" "${stored_dir}"
       continue
     fi
 
@@ -365,7 +409,7 @@ process_extensions() {
     # Fetch latest commit
     local latest_commit
     if ! latest_commit=$(gh api "repos/${repo}/commits/${default_branch}" --jq '.sha'); then
-      skip_failed_entry "${entry}" "latest commit"
+      skip_failed_entry "${entry}" "latest commit" "${stored_dir}"
       continue
     fi
     repo_info=$(echo "${repo_info}" | jq --arg latestCommit "${latest_commit}" '. + {latestCommit: $latestCommit}')
@@ -373,7 +417,7 @@ process_extensions() {
     # Extract contributes, formats, and quarto-required in single pass
     local manifest_data repo_quarto_required
     if ! manifest_data=$(extract_extension_manifest "${repo_tree}" "${repo}" "${repo_branch}" "${repo_subdirectory}"); then
-      skip_failed_entry "${entry}" "extension manifest"
+      skip_failed_entry "${entry}" "extension manifest" "${stored_dir}"
       continue
     fi
     repo_quarto_required=$(echo "${manifest_data}" | jq -r '.quartoRequired')
@@ -387,6 +431,8 @@ process_extensions() {
       repo_info=$(echo "${repo_info}" | jq '. + {quartoRequired: null}')
     fi
 
+    mkdir -p "${extension_dir}"
+
     # Download and store the social card. The website derives every display
     # field from extension.json, so this is the only per-extension artefact
     # beyond the record itself.
@@ -398,13 +444,8 @@ process_extensions() {
 
     echo "${repo_info}" | jq --arg entry "${entry,,}" '{($entry): .}' >"${extension_json_file}"
 
-    # Gather all files to stage and commit
-    local files_to_commit=("${extension_json_file}" "${extension_card_file}")
-    if [[ "${owner}" != "${previous_owner}" && "${update_author_json}" == "true" ]]; then
-      files_to_commit+=("${author_json_file}" "${author_png_file}")
-    fi
-    git_stage_and_commit "${files_to_commit[@]}"
+    git_stage_and_commit "${extension_json_file}" "${extension_card_file}"
     updated_extensions+=("${entry}")
-    echo "::endgroup::"
+    accept_entry "${extension_dir}" "${rename}"
   done < <(echo "$CSV_ENTRIES" | sort -f)
 }

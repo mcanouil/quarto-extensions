@@ -11,6 +11,10 @@ set -uo pipefail
 # A failure here is never fatal: extension.sh runs this script again on its own
 # for any repository missing from the cache.
 #
+# A repository that GitHub cannot find gets an empty <owner>__<name>.missing
+# file in place of a record, so that a deleted repository can be told apart from
+# a failed request.
+#
 # Arguments:
 #   $1 - Cache directory
 # Input:
@@ -52,7 +56,7 @@ normalise='{
 fragment='fragment RepoFields on Repository {
   name
   nameWithOwner
-  owner { login }
+  owner { login ... on User { name } ... on Organization { name } }
   description
   openGraphImageUrl
   stargazerCount
@@ -102,6 +106,16 @@ fetch_batch() {
 
   local names_json
   names_json=$(printf '%s\n' "${bases[@]}" | jq -R . | jq -s -c .)
+
+  local missing
+  while IFS= read -r missing; do
+    : >"${cache_dir}/${missing}.missing"
+  done < <(
+    printf '%s' "${response}" | jq -r --argjson names "${names_json}" '
+      .errors[]? | select(.type == "NOT_FOUND" and (.path | length) == 1) |
+      $names[.path[0] | ltrimstr("r") | tonumber]
+    ' 2>/dev/null
+  )
 
   # Emitted as destination path and record on one tab-separated line, so a single
   # jq pass covers the whole batch. Concatenated rather than passed through @tsv,

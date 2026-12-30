@@ -37,10 +37,10 @@ mkdir -p "${EXTENSIONS_DIR}"
 # Initialise tracking arrays (used by process_extensions)
 updated_extensions=()
 skipped_extensions=()
-outdated_extensions=()
 failed_extensions=()
 renamed_extensions=()
 valid_dirs=()
+readable_count=0
 
 # Load CSV entries, filter them, then keep a small sample in debug mode
 CSV_ENTRIES=$(select_entries "$(cat "data/${CSV_FILE}")" "${ENTRIES_FILTER}")
@@ -51,11 +51,18 @@ fi
 # Process all extensions
 process_extensions "${CSV_ENTRIES}"
 
+# When no repository answers, the cause is the token or the API, not the
+# entries. Stop before the first commit, so that the published data stays as it is.
+if [[ "${readable_count}" -eq 0 ]]; then
+  echo "::error title=No Repository Readable::Could not read any of the selected repositories, nothing is published." >&2
+  exit 1
+fi
+
 # Merge all extension.json files into single quarto-extensions.json
 find "${EXTENSIONS_DIR}" -type f -path "${EXTENSIONS_DIR}/*/*/extension.json" -print0 | xargs -0 cat | jq -s 'add' > "${JSON_FILE}"
 git_stage_and_commit "${JSON_FILE}"
 
-# Clean up outdated directories. The cleanup removes every directory that was
+# Clean up stale directories and files. The cleanup removes every directory that was
 # not processed, and a filtered or debug run cannot tell a stale record from
 # one it skipped, so only a full run does it. Until then, records of removed or
 # renamed entries stay in the merged file; the nightly full run drops them.
@@ -68,34 +75,26 @@ fi
 # Publish every commit made above in a single push
 git_push_branch
 
-# Push renamed entries to main branch CSV
+# Push renamed entries to main branch CSV. A failure does not fail the run,
+# because the records are already published.
 if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
-  renamed_list=$(printf '%s,' "${renamed_extensions[@]}" | sed 's/,$//')
-  push_csv_renames_to_main "${CSV_FILE}" "${renamed_list}" || true
+  push_csv_renames_to_main "${CSV_FILE}" "${renamed_extensions[@]}" ||
+    echo "The renames are not in ${CSV_FILE} on main yet. The next run finds them and tries again."
 fi
 
 # Output results to GitHub Actions
 {
   echo "updated-count=${#updated_extensions[@]}"
   echo "skipped-count=${#skipped_extensions[@]}"
-  echo "outdated-count=${#outdated_extensions[@]}"
   echo "failed-count=${#failed_extensions[@]}"
   echo "renamed-count=${#renamed_extensions[@]}"
   echo "updated-extensions=$(printf '%s,' "${updated_extensions[@]}" | sed 's/,$//')"
   echo "skipped-extensions=$(printf '%s,' "${skipped_extensions[@]}" | sed 's/,$//')"
-  echo "outdated-extensions=$(printf '%s,' "${outdated_extensions[@]}" | sed 's/,$//')"
   echo "failed-extensions=$(printf '%s,' "${failed_extensions[@]}" | sed 's/,$//')"
   echo "renamed-extensions=$(printf '%s,' "${renamed_extensions[@]}" | sed 's/,$//')"
 } >> "${GITHUB_OUTPUT}"
 
 echo "::notice title=Updated Extensions::Count: ${#updated_extensions[@]}"
-if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
-  echo "::notice title=Renamed Extensions (Auto-Fixed)::Count: ${#renamed_extensions[@]}"
-fi
 if [[ ${#failed_extensions[@]} -gt 0 ]]; then
   echo "::warning title=Extensions Not Refreshed::Count: ${#failed_extensions[@]}"
-fi
-if [[ ${#outdated_extensions[@]} -gt 0 ]]; then
-  echo "::error title=Outdated Extensions::Count: ${#outdated_extensions[@]}"
-  exit 1
 fi
