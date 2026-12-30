@@ -38,6 +38,7 @@ mkdir -p "${EXTENSIONS_DIR}"
 updated_extensions=()
 skipped_extensions=()
 outdated_extensions=()
+failed_extensions=()
 renamed_extensions=()
 valid_dirs=()
 
@@ -78,16 +79,21 @@ fi
   echo "updated-count=${#updated_extensions[@]}"
   echo "skipped-count=${#skipped_extensions[@]}"
   echo "outdated-count=${#outdated_extensions[@]}"
+  echo "failed-count=${#failed_extensions[@]}"
   echo "renamed-count=${#renamed_extensions[@]}"
   echo "updated-extensions=$(printf '%s,' "${updated_extensions[@]}" | sed 's/,$//')"
   echo "skipped-extensions=$(printf '%s,' "${skipped_extensions[@]}" | sed 's/,$//')"
   echo "outdated-extensions=$(printf '%s,' "${outdated_extensions[@]}" | sed 's/,$//')"
+  echo "failed-extensions=$(printf '%s,' "${failed_extensions[@]}" | sed 's/,$//')"
   echo "renamed-extensions=$(printf '%s,' "${renamed_extensions[@]}" | sed 's/,$//')"
 } >> "${GITHUB_OUTPUT}"
 
 echo "::notice title=Updated Extensions::Count: ${#updated_extensions[@]}"
 if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
   echo "::notice title=Renamed Extensions (Auto-Fixed)::Count: ${#renamed_extensions[@]}"
+fi
+if [[ ${#failed_extensions[@]} -gt 0 ]]; then
+  echo "::warning title=Extensions Not Refreshed::Count: ${#failed_extensions[@]}"
 fi
 if [[ ${#outdated_extensions[@]} -gt 0 ]]; then
   echo "::error title=Outdated Extensions::Count: ${#outdated_extensions[@]}"
