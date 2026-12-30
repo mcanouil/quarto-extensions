@@ -126,6 +126,19 @@ published() {
 		jq -r --arg key "owner/$1" --arg field "$2" '.[$key][$field]' | grep . || echo none
 }
 
+# Print the URL that a published card was downloaded from.
+# Arguments:
+#   $1 - Repository name
+published_card() {
+	git --git-dir="${work}/run/origin.git" show "quarto-wizard:extensions/owner/$1/extension.webp" |
+		grep -a -o 'https://.*'
+}
+
+# Print the number of card downloads that the last run tried.
+card_downloads() {
+	grep -c card "${STUB_DIR}/curl.log" || true
+}
+
 # Print one output of the last run.
 # Arguments:
 #   $1 - Output name
@@ -177,5 +190,49 @@ printf 'contributes: [unclosed\n' >"${STUB_DIR}/manifest.yml"
 run_main true
 check 'a malformed manifest does not count as a failed request' \
 	'4 0' "$(published alpha stargazerCount) $(output failed-count)"
+
+reset
+github_has 4 v1 alpha beta
+run_main true
+check 'a forced run writes the records again' '4' "$(published alpha stargazerCount)"
+check 'a forced run downloads no card with the same URL' '0' "$(card_downloads)"
+
+reset
+github_has 4 v2 alpha beta
+run_main true
+check 'a card with a new URL is downloaded' \
+	'https://example.com/card-v2/alpha' "$(published_card alpha)"
+check 'the record stores the new URL' \
+	'https://example.com/card-v2/alpha' "$(published alpha openGraphImageUrl)"
+
+reset
+github_has 3 v1 alpha beta
+git -C "${work}/run/repo" rm --quiet extensions/owner/alpha/extension.webp
+git -C "${work}/run/repo" commit --quiet -m "remove a card"
+run_main false
+check 'a missing card is downloaded' '1' "$(card_downloads)"
+
+reset
+github_has 3 v1 alpha beta
+run_main false
+check 'a current record with a current card is skipped' \
+	'owner/alpha,owner/beta 0' "$(output skipped-extensions) $(card_downloads)"
+
+reset
+github_has 4 v2 alpha beta
+touch "${STUB_DIR}/curl-fails"
+run_main true
+check 'a failed download keeps the stored card' \
+	'https://example.com/card-v1/alpha' "$(published_card alpha)"
+check 'a failed download still updates the rest of the record' '4' "$(published alpha stargazerCount)"
+check 'a failed download keeps the stored URL' \
+	'https://example.com/card-v1/alpha' "$(published alpha openGraphImageUrl)"
+check 'a failed download is shown in the log' \
+	'1' "$(grep -c '::warning title=Image Unavailable::.*card-v2/alpha' "${work}/log")"
+
+rm "${STUB_DIR}/curl-fails"
+run_main false
+check 'the next run tries a failed download again' \
+	'https://example.com/card-v2/alpha' "$(published_card alpha)"
 
 finish

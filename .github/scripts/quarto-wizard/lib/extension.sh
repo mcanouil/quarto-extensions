@@ -190,6 +190,33 @@ record_is_current() {
   [[ "${stored}" == "${current}" ]]
 }
 
+# Report whether the stored social card still matches the repository.
+#
+# The URL holds a hash that changes with the card. The image host limits the
+# request rate, so one needless download can cost minutes of waiting. The hash
+# also depends on who asks: compare only URLs that the workflow token fetched.
+# Arguments:
+#   $1 - record_file: Stored extension.json
+#   $2 - key: Lower-cased entry the record is stored under
+#   $3 - card_url: Current card URL
+#   $4 - card_file: Stored card
+card_is_current() {
+  local record_file="$1"
+  local key="$2"
+  local card_url="$3"
+  local card_file="$4"
+
+  [[ -f "${card_file}" && "$(stored_card_url "${record_file}" "${key}")" == "${card_url}" ]]
+}
+
+# Print the card URL of a stored record, or nothing without one.
+# Arguments:
+#   $1 - record_file: Stored extension.json
+#   $2 - key: Lower-cased entry the record is stored under
+stored_card_url() {
+  jq -r --arg key "$2" '.[$key].openGraphImageUrl // empty' "$1" 2>/dev/null || true
+}
+
 # Leave an entry as it is stored after a failed request, and report it.
 #
 # A record built from an error response would replace good data. If the
@@ -292,24 +319,24 @@ process_extensions() {
 
     repo_info=$(echo "${repo_info}" | jq --arg author "${author}" '. + {author: $author}')
 
+    local card_url card_current=false
+    card_url=$(echo "${repo_info}" | jq -r '.openGraphImageUrl')
+    if card_is_current "${extension_json_file}" "${entry,,}" "${card_url}" "${extension_card_file}"; then
+      card_current=true
+    fi
+
     if [[ -f "${extension_json_file}" ]]; then
-      # A card is only ever stored when the download differed from GitHub's
-      # generic placeholder, so a missing file is the sole retry signal.
-      local missing_card=false
-      if [[ ! -f "${extension_card_file}" ]]; then
-        missing_card=true
-      fi
       if [[ "${FORCE_UPDATE}" != "true" ]]; then
-        if [[ "${missing_card}" == false ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
+        if [[ "${card_current}" == true ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
           echo "Skipping ${entry}: updatedAt, pushedAt and latest release match the existing record"
           skipped_extensions+=("${entry}")
           echo "::endgroup::"
           continue
-        elif [[ "${missing_card}" == true ]]; then
-          echo "Processing ${entry}: social card image missing"
+        elif [[ "${card_current}" == false ]]; then
+          echo "Processing ${entry}: social card missing or changed"
         fi
       else
-        echo "Force update enabled: processing ${entry} regardless of timestamps or card state."
+        echo "Force update enabled: processing ${entry} regardless of timestamps."
       fi
     else
       echo "Processing ${entry}: JSON file does not exist, will create new record"
@@ -378,17 +405,20 @@ process_extensions() {
     # Download and store the social card. The website derives every display
     # field from extension.json, so this is the only per-extension artefact
     # beyond the record itself.
-    local entry_image stored_card
-    entry_image=$(echo "${repo_info}" | jq -r '.openGraphImageUrl')
-    stored_card=$(extension_image_file "${entry_image}" "${extension_card_file}" | tail -n 1)
+    if [[ "${card_current}" == false ]] && ! extension_image_file "${card_url}" "${extension_card_file}"; then
+      # Keep the URL of the stored card, so that the card stays out of date and
+      # the next run tries the download again.
+      local previous_card_url
+      previous_card_url=$(stored_card_url "${extension_json_file}" "${entry,,}")
+      if [[ -n "${previous_card_url}" ]]; then
+        repo_info=$(echo "${repo_info}" | jq --arg url "${previous_card_url}" '. + {openGraphImageUrl: $url}')
+      fi
+    fi
 
     echo "${repo_info}" | jq --arg entry "${entry,,}" '{($entry): .}' >"${extension_json_file}"
 
     # Gather all files to stage and commit
-    local files_to_commit=("${extension_json_file}")
-    if [[ -n "${stored_card}" ]]; then
-      files_to_commit+=("${stored_card}")
-    fi
+    local files_to_commit=("${extension_json_file}" "${extension_card_file}")
     if [[ "${owner}" != "${previous_owner}" && "${update_author_json}" == "true" ]]; then
       files_to_commit+=("${author_json_file}" "${author_png_file}")
     fi

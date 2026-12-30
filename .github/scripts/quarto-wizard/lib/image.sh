@@ -65,7 +65,7 @@ downscale_to_webp() {
     return 0
   fi
 
-  echo "::warning title=Image Conversion Failed::Could not convert ${source} to WebP"
+  echo "::warning title=Image Conversion Failed::Could not convert ${source} to WebP" >&2
   return 1
 }
 
@@ -74,7 +74,8 @@ downscale_to_webp() {
 #   $1 - Image URL to download
 #   $2 - Output file path (WebP)
 # Returns:
-#   Final image path via stdout (either downloaded image or placeholder)
+#   0 when the image was fetched and stored, or is the generic placeholder;
+#   1 when the download or the conversion failed. An existing card is kept.
 extension_image_file() {
   local image_url="$1"
   local output_file="$2"
@@ -83,6 +84,7 @@ extension_image_file() {
   local http_code=""
   local mime_type=""
   local downloaded=false
+  local result=1
   # GitHub serves PNG, so the placeholder is compared against the raw download
   # before conversion, never against the stored WebP.
   local placeholder_source="${PLACEHOLDER_IMAGE:-assets/media/github-placeholder.png}"
@@ -93,7 +95,7 @@ extension_image_file() {
   # Step 1: Drop the pre-WebP card, whether it is a real image now superseded by
   # the conversion below or a copy of the placeholder that should be retried.
   if [[ -f "${legacy_file}" ]]; then
-    echo "Removing superseded PNG card ${legacy_file}"
+    echo "Removing superseded PNG card ${legacy_file}" >&2
     git rm --cached --quiet "${legacy_file}" 2>/dev/null || true
     rm -f "${legacy_file}"
   fi
@@ -123,12 +125,12 @@ extension_image_file() {
       if [[ "${retry_after}" -gt 30 ]]; then
         retry_after=30
       fi
-      echo "::warning title=Image Rate Limited::${image_url} returned HTTP ${http_code}, retrying in ${retry_after}s (attempt ${attempt}/${max_attempts})"
+      echo "::warning title=Image Rate Limited::${image_url} returned HTTP ${http_code}, retrying in ${retry_after}s (attempt ${attempt}/${max_attempts})" >&2
       sleep "${retry_after}"
       continue
     fi
 
-    echo "Note: image fetch returned HTTP ${http_code}, mime ${mime_type:-unknown} (attempt ${attempt}/${max_attempts})."
+    echo "Note: image fetch returned HTTP ${http_code}, mime ${mime_type:-unknown} (attempt ${attempt}/${max_attempts})." >&2
     sleep $((attempt * 2))
   done
 
@@ -138,19 +140,17 @@ extension_image_file() {
   # a 700 KB PNG.
   if [[ "${downloaded}" == true ]]; then
     if cmp -s "${temp_file}" "${placeholder_source}"; then
-      echo "Downloaded image is identical to placeholder, removing"
-      rm -f "${temp_file}"
-    else
-      downscale_to_webp "${temp_file}" "${output_file}" || true
+      echo "Downloaded image is identical to placeholder, removing" >&2
+      result=0
+    elif downscale_to_webp "${temp_file}" "${output_file}"; then
+      result=0
     fi
   fi
 
   # Step 4: Clean up temporary files and return result
   rm -f "${temp_file}" "${header_file}"
-  if [[ -f "${output_file}" ]]; then
-    echo "${output_file}"
-  else
-    echo "::warning title=Image Unavailable::No card stored for ${image_url}"
-    echo ""
+  if [[ "${result}" -ne 0 ]]; then
+    echo "::warning title=Image Unavailable::No card stored for ${image_url}" >&2
   fi
+  return "${result}"
 }
