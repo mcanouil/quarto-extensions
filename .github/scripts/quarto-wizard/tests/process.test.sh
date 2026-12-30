@@ -68,6 +68,7 @@ STUB
 
 # Log each URL. Serve a PNG that contains its own URL, so that a stored card
 # shows where it came from. $STUB_DIR/curl-fails makes card downloads fail.
+# When $STUB_DIR/jpeg holds "<width> <height>", serve a JPEG of that size.
 cat >"${STUB_DIR}/bin/curl" <<'STUB'
 #!/usr/bin/env bash
 url="${*: -1}"
@@ -83,6 +84,17 @@ done
 if [[ -e "${STUB_DIR}/curl-fails" && "${url}" == *card* ]]; then
 	printf 'Not Found' >"${output}"
 	status=404
+elif [[ -s "${STUB_DIR}/jpeg" ]]; then
+	read -r width height <"${STUB_DIR}/jpeg"
+	# A JFIF header with a density of 72x72, a frame header, and the URL.
+	{
+		printf '\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x01\x00\x48\x00\x48\x00\x00\xff\xc0\x00\x11\x08'
+		for size in "${height}" "${width}"; do
+			printf '%b' "$(printf '\\x%02x\\x%02x' $((size / 256)) $((size % 256)))"
+		done
+		printf '\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01%s\n\xff\xd9' "${url}"
+	} >"${output}"
+	status=200
 else
 	printf '\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00%s' "${url}" >"${output}"
 	status=200
@@ -92,6 +104,7 @@ STUB
 
 cat >"${STUB_DIR}/bin/cwebp" <<'STUB'
 #!/usr/bin/env bash
+echo "$*" >>"${STUB_DIR}/cwebp.log"
 cp "${*: -3:1}" "${*: -1}"
 STUB
 
@@ -177,7 +190,7 @@ output() {
 # Start each case from the same published state: two entries, 3 stars, card v1.
 reset() {
 	rm -rf "${work:?}/run" "${STUB_DIR}/gh-fails" "${STUB_DIR}/curl-fails" \
-		"${STUB_DIR}/main.csv" "${STUB_DIR}/main-changes"
+		"${STUB_DIR}/main.csv" "${STUB_DIR}/main-changes" "${STUB_DIR}/jpeg"
 	: >"${STUB_DIR}/writes.log"
 	cp -R "${work}/seed" "${work}/run"
 	printf 'contributes:\n  filters:\n    - demo.lua\n' >"${STUB_DIR}/manifest.yml"
@@ -264,6 +277,27 @@ rm "${STUB_DIR}/curl-fails"
 run_main false
 check 'the next run tries a failed download again' \
 	'https://example.com/card-v2/alpha' "$(published_card alpha)"
+
+# Download a new card for alpha as a JPEG, and log the cwebp arguments.
+# Arguments:
+#   $1 - Width
+#   $2 - Height
+run_jpeg() {
+	reset
+	github_has 4 v2 alpha
+	echo "$1 $2" >"${STUB_DIR}/jpeg"
+	: >"${STUB_DIR}/cwebp.log"
+	run_main true
+}
+
+run_jpeg 2560 1280
+check 'a JPEG card is stored' \
+	'https://example.com/card-v2/alpha 1' "$(published_card alpha) $(card_downloads)"
+check 'a wide JPEG is reduced' '1' "$(grep -c -- '-resize 640 0' "${STUB_DIR}/cwebp.log")"
+
+run_jpeg 320 160
+check 'a narrow JPEG is not enlarged' \
+	'1 0' "$(grep -c . "${STUB_DIR}/cwebp.log") $(grep -c -- '-resize' "${STUB_DIR}/cwebp.log" || true)"
 
 reset
 check 'the record stores the name of the owner' 'Owner' "$(published alpha author)"
