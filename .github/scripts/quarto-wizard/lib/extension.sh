@@ -18,13 +18,14 @@ LIB_DIR="${LIB_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 #   $1 - repo: Repository in owner/repo format
 #   $2 - repo_branch: Branch or tag to query
 # Returns:
-#   Compact JSON array of {path, url} entries via stdout
+#   Compact JSON array of {path, url} entries via stdout; fails when the
+#   request fails, and stdout then holds no usable value
 fetch_repo_tree() {
   local repo="$1"
   local repo_branch="$2"
 
   gh api -X GET "repos/${repo}/git/trees/${repo_branch}?recursive=1" \
-    --jq '[.tree[] | {path: .path, url: .url}]' 2>/dev/null || echo '[]'
+    --jq '[.tree[] | {path: .path, url: .url}]'
 }
 
 # Report whether a path exists at the extension's root.
@@ -45,7 +46,8 @@ tree_has_path() {
 #   $3 - repo_branch: Branch or tag queried, for diagnostics
 #   $4 - repo_subdirectory: Optional subdirectory path (with trailing /)
 # Returns:
-#   JSON object with contributes and formats arrays and quartoRequired string via stdout
+#   JSON object with contributes and formats arrays and quartoRequired string via
+#   stdout; fails when a manifest cannot be fetched
 extract_extension_manifest() {
   local tree="$1"
   local repo="$2"
@@ -64,9 +66,11 @@ extract_extension_manifest() {
 
   # Extract the fields with yq per file; skip unparseable manifests with a warning
   # so one malformed _extension.yml does not abort the whole run.
+  local url content yaml_content parsed
+  local manifests=""
   while IFS= read -r url; do
-    local yaml_content parsed
-    yaml_content=$(gh api "${url}" --jq '.content' | base64 --decode)
+    content=$(gh api "${url}" --jq '.content') || return 1
+    yaml_content=$(base64 --decode <<< "${content}")
     if ! parsed=$(printf '%s' "${yaml_content}" | yq -o json '{
       "contributes": (.contributes | keys // []),
       "formats": ((.contributes.formats // .contributes.format | select(tag == "!!map") | keys) // []),
@@ -75,12 +79,14 @@ extract_extension_manifest() {
       echo "::warning title=Invalid Extension Manifest::${repo}@${repo_branch} ${url}" >&2
       continue
     fi
-    printf '%s\n' "${parsed}"
-  done <<< "${extension_files}" | jq -s '{
+    manifests+="${parsed}"$'\n'
+  done <<< "${extension_files}"
+
+  jq -s '{
     contributes: ([.[].contributes // empty] | add // [] | map(select(. != null)) | map(if type=="string" then sub("s$"; "") else . end) | unique),
     formats: ([.[].formats // empty] | add // [] | map(select(type == "string")) | map(sub("\\+.*$"; "")) | map(select(. != "common")) | unique),
     quartoRequired: (map(.quartoRequired) | map(select(. != null)) | if length > 0 then first else null end)
-  }'
+  }' <<< "${manifests}"
 }
 
 # Keep the entries that match an optional filter.
@@ -184,9 +190,26 @@ record_is_current() {
   [[ "${stored}" == "${current}" ]]
 }
 
+# Leave an entry as it is stored after a failed request, and report it.
+#
+# A record built from an error response would replace good data. If the
+# repository changed, the stored dates still differ, so the next run tries again.
+# Modifies global arrays: failed_extensions
+# Arguments:
+#   $1 - Entry
+#   $2 - What could not be fetched
+skip_failed_entry() {
+  local entry="$1"
+  local what="$2"
+
+  echo "::warning title=Extension Not Refreshed::${entry}: could not fetch the ${what}, keeping the stored record" >&2
+  failed_extensions+=("${entry}")
+  echo "::endgroup::"
+}
+
 # Main function to process extensions from CSV
 # Uses global variables: CSV_ENTRIES, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
-# Modifies global arrays: updated_extensions, skipped_extensions, outdated_extensions, valid_dirs
+# Modifies global arrays: updated_extensions, skipped_extensions, outdated_extensions, failed_extensions, valid_dirs
 process_extensions() {
   local CSV_ENTRIES="$1"
   local previous_owner=""
@@ -308,7 +331,10 @@ process_extensions() {
     fi
 
     local repo_tree
-    repo_tree=$(fetch_repo_tree "${repo}" "${repo_branch}")
+    if ! repo_tree=$(fetch_repo_tree "${repo}" "${repo_branch}"); then
+      skip_failed_entry "${entry}" "file tree"
+      continue
+    fi
 
     # Presence of template.qmd and example.qmd at the extension root. The tree
     # already answers this, so no blob needs to be downloaded to find out.
@@ -326,12 +352,18 @@ process_extensions() {
 
     # Fetch latest commit
     local latest_commit
-    latest_commit=$(gh api "repos/${repo}/commits/${default_branch}" --jq '.sha' 2>/dev/null || echo "")
+    if ! latest_commit=$(gh api "repos/${repo}/commits/${default_branch}" --jq '.sha'); then
+      skip_failed_entry "${entry}" "latest commit"
+      continue
+    fi
     repo_info=$(echo "${repo_info}" | jq --arg latestCommit "${latest_commit}" '. + {latestCommit: $latestCommit}')
 
     # Extract contributes, formats, and quarto-required in single pass
     local manifest_data repo_quarto_required
-    manifest_data=$(extract_extension_manifest "${repo_tree}" "${repo}" "${repo_branch}" "${repo_subdirectory}")
+    if ! manifest_data=$(extract_extension_manifest "${repo_tree}" "${repo}" "${repo_branch}" "${repo_subdirectory}"); then
+      skip_failed_entry "${entry}" "extension manifest"
+      continue
+    fi
     repo_quarto_required=$(echo "${manifest_data}" | jq -r '.quartoRequired')
 
     repo_info=$(echo "${repo_info}" | jq --argjson manifest "${manifest_data}" \
