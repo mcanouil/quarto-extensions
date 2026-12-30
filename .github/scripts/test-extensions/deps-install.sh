@@ -86,7 +86,7 @@ ensure_image_baseline() {
 	if [[ -d "${IMAGE_VENV}/lib/${venv_tag}/site-packages" ]]; then
 		return 0
 	fi
-	if ! echo "${engines}" | grep -qx "jupyter"; then
+	if ! grep -qx "jupyter" <<<"${engines}"; then
 		return 0
 	fi
 	for package in "${image_baseline[@]}"; do
@@ -104,6 +104,42 @@ ensure_image_baseline() {
 	}
 }
 
+# Install the R packages that the image and the library of the entry lack, at
+# their current versions. rig has no "--" to end its options, so the check of
+# each name is what keeps a name from being read as an option or a git source.
+# Arguments:
+#   $@ - Package names
+install_packages() {
+	local installed name info
+	local missing=()
+	# --vanilla: the .Rprofile of a repository can hide the installed packages.
+	installed=$(Rscript --vanilla -e 'writeLines(rownames(installed.packages()))' 2>>"${LOG_DIR}/stderr.log") || return 1
+	for name in "$@"; do
+		if [[ ! "${name}" =~ ^[A-Za-z][A-Za-z0-9.]*$ ]]; then
+			printf 'Ignoring an invalid R package name: %q.\n' "${name}" >>"${LOG_DIR}/stdout.log"
+			continue
+		fi
+		if grep -qxF -e "${name}" <<<"${installed}"; then
+			continue
+		fi
+		if info=$(rig pkg info --json --with-repos Bioconductor "${name}" 2>>"${LOG_DIR}/stderr.log"); then
+			missing+=("${name}")
+		elif jq -e '.error | startswith("Could not find package")' <<<"${info}" >/dev/null 2>&1; then
+			echo "No repository has R package ${name}." >>"${LOG_DIR}/stdout.log"
+		else
+			echo "Could not look up R package ${name}." >>"${LOG_DIR}/stderr.log"
+			return 1
+		fi
+	done
+	if [[ ${#missing[@]} -eq 0 ]]; then
+		echo "No additional R packages to install." >>"${LOG_DIR}/stdout.log"
+		return 0
+	fi
+	echo "Installing R packages: ${missing[*]}" >>"${LOG_DIR}/stdout.log"
+	rig pkg install --no-sysreqs --with-repos Bioconductor --library "${R_LIBS_USER}" "${missing[@]}" \
+		>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"
+}
+
 # A documentation website under docs/ is a separate project that documents the
 # extension rather than exercising it, and render-inner.sh keeps it out of the
 # render surface. Its dependencies are therefore not needed, unless the
@@ -117,20 +153,19 @@ fi
 
 # Auto-detect R dependencies when no renv.lock is present
 if [[ ! -f renv.lock ]]; then
-	if echo "${engines}" | grep -qx "knitr"; then
+	if grep -qx "knitr" <<<"${engines}"; then
 		echo "Auto-detecting R dependencies for ${EXT_ID} (knitr engine, no renv.lock)." >>"${LOG_DIR}/stdout.log"
-		Rscript -e '
-      ppm <- Sys.getenv("RENV_CONFIG_REPOS_OVERRIDE", "https://cloud.r-project.org")
-      if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = ppm)
-      deps <- unique(renv::dependencies(quiet = TRUE)[["Package"]])
-      deps <- setdiff(deps, rownames(installed.packages()))
-      if (length(deps) > 0L) {
-        cat("Installing R packages:", paste(deps, collapse = ", "), "\n")
-        install.packages(deps, repos = ppm)
-      } else {
-        cat("No additional R packages to install.\n")
-      }
-    ' >>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log" || {
+		scan=$(rig proj scan --json . 2>>"${LOG_DIR}/stderr.log" | jq -r '.packages[].package') || {
+			echo "R dependency detection failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+			exit 1
+		}
+		names=()
+		while IFS= read -r name; do
+			if [[ -n "${name}" ]]; then
+				names+=("${name}")
+			fi
+		done <<<"${scan}"
+		install_packages ${names[@]+"${names[@]}"} || {
 			echo "Auto-detect R dependency install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
 			exit 1
 		}
@@ -139,7 +174,7 @@ fi
 
 # Auto-detect Python dependencies when no uv.lock/requirements.txt is present
 if [[ ! -f uv.lock ]] && [[ ! -f requirements.txt ]]; then
-	if echo "${engines}" | grep -qx "jupyter"; then
+	if grep -qx "jupyter" <<<"${engines}"; then
 		has_python=false
 		while IFS= read -r -d '' qmd; do
 			if grep -qP '^\s*```\{python' "${qmd}" 2>/dev/null; then
@@ -252,7 +287,7 @@ fi
 
 # Auto-detect Julia dependencies when no Project.toml is present
 if [[ ! -f Project.toml ]] && [[ ! -f JuliaProject.toml ]]; then
-	if echo "${engines}" | grep -qx "jupyter"; then
+	if grep -qx "jupyter" <<<"${engines}"; then
 		has_julia=false
 		while IFS= read -r -d '' qmd; do
 			if grep -qP '^\s*```\{julia' "${qmd}" 2>/dev/null; then

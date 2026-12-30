@@ -249,7 +249,8 @@ check 'the package caches are private' '5 0' \
 			| . as $call
 			| "\($run)/\($call[index("--name") + 1] | ltrimstr("render-"))/cache" as $cache
 			| ["RENV_PATHS_CACHE=\($cache)/renv", "UV_CACHE_DIR=\($cache)/uv",
-				"JULIA_DEPOT_PATH=\($cache)/julia:", "R_LIBS_USER=\($cache)/r-lib"] - $call
+				"JULIA_DEPOT_PATH=\($cache)/julia:", "R_LIBS_USER=\($cache)/r-lib",
+				"RIG_CACHE_DIR=\($cache)/rig"] - $call
 			| length]
 		| "\(length) \(add)"' "${RUN}/calls")"
 check 'the size of each package cache is reported' '2' \
@@ -258,7 +259,7 @@ check 'the size of each package cache is reported' '2' \
 # shellcheck disable=SC2016 # The container expands the payload.
 run_batch cache-dirs "${PAIR_BATCH}" '
 	if [[ "${PHASE}" == "deps" ]]; then
-		for dir in "${RENV_PATHS_CACHE}" "${UV_CACHE_DIR}" "${JULIA_DEPOT_PATH%:}" "${R_LIBS_USER}"; do
+		for dir in "${RENV_PATHS_CACHE}" "${UV_CACHE_DIR}" "${JULIA_DEPOT_PATH%:}" "${R_LIBS_USER}" "${RIG_CACHE_DIR:-}"; do
 			[[ -d "${dir}" ]] || exit 1
 		done
 	fi'

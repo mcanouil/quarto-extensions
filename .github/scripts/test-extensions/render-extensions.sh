@@ -82,6 +82,8 @@ docker_run_render() {
 		-e UV_CACHE_DIR="${workdir}/cache/uv" \
 		-e JULIA_DEPOT_PATH="${workdir}/cache/julia:" \
 		-e R_LIBS_USER="${workdir}/cache/r-lib" \
+		-e RIG_CACHE_DIR="${workdir}/cache/rig" \
+		-e RIG_CONCURRENT_INSTALLS=2 \
 		-v "${workdir}:${workdir}" \
 		-w "${render_dir}" \
 		render-image \
