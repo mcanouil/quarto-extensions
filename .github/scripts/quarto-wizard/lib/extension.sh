@@ -182,7 +182,7 @@ record_is_current() {
   local record_file="$1"
   local key="$2"
   local repo_info="$3"
-  local fields='[.updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
+  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
 
   local stored current
   stored=$(jq -c --arg key "${key}" ".[\$key] // {} | ${fields}" "${record_file}" 2>/dev/null) || return 1
@@ -217,12 +217,9 @@ skip_failed_entry() {
 
 # Main function to process extensions from CSV
 # Uses global variables: CSV_ENTRIES, EXTENSIONS_DIR, COMMIT, DEBUG_MODE, BRANCH, FORCE_UPDATE
-# Modifies global arrays: updated_extensions, skipped_extensions, outdated_extensions, failed_extensions, valid_dirs
+# Modifies global arrays: updated_extensions, skipped_extensions, failed_extensions, valid_dirs
 process_extensions() {
   local CSV_ENTRIES="$1"
-  local previous_owner=""
-  local previous_author=""
-
   local cache_dir
   cache_dir="$(mktemp -d)"
   # shellcheck disable=SC2064 # expand cache_dir now, while it is still in scope
@@ -237,9 +234,8 @@ process_extensions() {
     local repo_info
     repo_info=$(read_repo_info "${repo}" "${cache_dir}")
 
-    local nameWithOwner owner
+    local nameWithOwner
     nameWithOwner=$(echo "${repo_info}" | jq -r ".nameWithOwner")
-    owner=$(echo "${repo_info}" | jq -r ".owner")
 
     if [[ "${repo,,}" != "${nameWithOwner}" ]]; then
       # Build the new entry, preserving subdirectory if present
@@ -262,43 +258,8 @@ process_extensions() {
     mkdir -p "${EXTENSIONS_DIR}/${nameWithOwner}"
     valid_dirs+=("${EXTENSIONS_DIR}/${nameWithOwner}")
 
-    local author_json_file="${EXTENSIONS_DIR}/${owner}/author.json"
-    local author_png_file="${EXTENSIONS_DIR}/${owner}/author"
     local extension_json_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.json"
     local extension_card_file="${EXTENSIONS_DIR}/${nameWithOwner}/extension.webp"
-
-    local author update_author_json
-    if [[ "${owner}" == "${previous_owner}" ]]; then
-      author="${previous_author}"
-    else
-      local author_payload
-      author_payload=$(gh api "users/${owner}")
-      author=$(echo "${author_payload}" | jq -r ".name")
-      if [[ -z "${author}" ]]; then
-        author="${owner}"
-      fi
-      local author_updated_at
-      author_updated_at=$(echo "${author_payload}" | jq -r ".updated_at")
-      update_author_json=true
-      if [[ -f "${author_json_file}" ]]; then
-        local existing_author_updated_at
-        existing_author_updated_at=$(jq -r ".updated_at // empty" "${author_json_file}")
-        if [[ -n "${existing_author_updated_at}" && "${existing_author_updated_at}" == "${author_updated_at}" ]]; then
-          echo "Skipping author.json for ${owner}: updated_at matches existing record (${existing_author_updated_at})"
-          update_author_json=false
-        fi
-      fi
-      if [[ "${update_author_json}" == "true" ]]; then
-        echo "${author_payload}" > "${author_json_file}"
-        git add "${author_json_file}" || echo "No changes detected, skipping commit"
-        author_png_file=$(author_image_file "${author_png_file}" "${owner}")
-        git add "${author_png_file}" || echo "No changes detected, skipping commit"
-      fi
-      previous_owner="${owner}"
-      previous_author="${author}"
-    fi
-
-    repo_info=$(echo "${repo_info}" | jq --arg author "${author}" '. + {author: $author}')
 
     # The URL holds a hash that changes with the card. The image host limits the
     # request rate, so one needless download can cost minutes of waiting. The hash
@@ -313,7 +274,7 @@ process_extensions() {
     if [[ -f "${extension_json_file}" ]]; then
       if [[ "${FORCE_UPDATE}" != "true" ]]; then
         if [[ "${card_current}" == true ]] && record_is_current "${extension_json_file}" "${entry,,}" "${repo_info}"; then
-          echo "Skipping ${entry}: updatedAt, pushedAt and latest release match the existing record"
+          echo "Skipping ${entry}: author, updatedAt, pushedAt and latest release match the existing record"
           skipped_extensions+=("${entry}")
           echo "::endgroup::"
           continue
@@ -398,12 +359,7 @@ process_extensions() {
 
     echo "${repo_info}" | jq --arg entry "${entry,,}" '{($entry): .}' >"${extension_json_file}"
 
-    # Gather all files to stage and commit
-    local files_to_commit=("${extension_json_file}" "${extension_card_file}")
-    if [[ "${owner}" != "${previous_owner}" && "${update_author_json}" == "true" ]]; then
-      files_to_commit+=("${author_json_file}" "${author_png_file}")
-    fi
-    git_stage_and_commit "${files_to_commit[@]}"
+    git_stage_and_commit "${extension_json_file}" "${extension_card_file}"
     updated_extensions+=("${entry}")
     echo "::endgroup::"
   done < <(echo "$CSV_ENTRIES" | sort -f)

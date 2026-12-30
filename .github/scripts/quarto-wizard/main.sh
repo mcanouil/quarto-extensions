@@ -37,7 +37,6 @@ mkdir -p "${EXTENSIONS_DIR}"
 # Initialise tracking arrays (used by process_extensions)
 updated_extensions=()
 skipped_extensions=()
-outdated_extensions=()
 failed_extensions=()
 renamed_extensions=()
 valid_dirs=()
@@ -55,7 +54,7 @@ process_extensions "${CSV_ENTRIES}"
 find "${EXTENSIONS_DIR}" -type f -path "${EXTENSIONS_DIR}/*/*/extension.json" -print0 | xargs -0 cat | jq -s 'add' > "${JSON_FILE}"
 git_stage_and_commit "${JSON_FILE}"
 
-# Clean up outdated directories. The cleanup removes every directory that was
+# Clean up stale directories and files. The cleanup removes every directory that was
 # not processed, and a filtered or debug run cannot tell a stale record from
 # one it skipped, so only a full run does it. Until then, records of removed or
 # renamed entries stay in the merged file; the nightly full run drops them.
@@ -78,12 +77,10 @@ fi
 {
   echo "updated-count=${#updated_extensions[@]}"
   echo "skipped-count=${#skipped_extensions[@]}"
-  echo "outdated-count=${#outdated_extensions[@]}"
   echo "failed-count=${#failed_extensions[@]}"
   echo "renamed-count=${#renamed_extensions[@]}"
   echo "updated-extensions=$(printf '%s,' "${updated_extensions[@]}" | sed 's/,$//')"
   echo "skipped-extensions=$(printf '%s,' "${skipped_extensions[@]}" | sed 's/,$//')"
-  echo "outdated-extensions=$(printf '%s,' "${outdated_extensions[@]}" | sed 's/,$//')"
   echo "failed-extensions=$(printf '%s,' "${failed_extensions[@]}" | sed 's/,$//')"
   echo "renamed-extensions=$(printf '%s,' "${renamed_extensions[@]}" | sed 's/,$//')"
 } >> "${GITHUB_OUTPUT}"
@@ -94,8 +91,4 @@ if [[ ${#renamed_extensions[@]} -gt 0 ]]; then
 fi
 if [[ ${#failed_extensions[@]} -gt 0 ]]; then
   echo "::warning title=Extensions Not Refreshed::Count: ${#failed_extensions[@]}"
-fi
-if [[ ${#outdated_extensions[@]} -gt 0 ]]; then
-  echo "::error title=Outdated Extensions::Count: ${#outdated_extensions[@]}"
-  exit 1
 fi

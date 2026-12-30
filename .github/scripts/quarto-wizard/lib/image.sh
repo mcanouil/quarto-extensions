@@ -2,40 +2,6 @@
 # shellcheck shell=bash
 # Image handling functions for quarto-wizard
 
-# Download and determine author image file format
-# Arguments:
-#   $1 - Base file path (without extension)
-#   $2 - Owner (GitHub username)
-# Returns:
-#   Full path to image file via stdout
-author_image_file() {
-  local base_file="$1"
-  local owner="$2"
-
-  if [[ -f "${base_file}.png" ]]; then
-    echo "${base_file}.png"
-    return
-  elif [[ -f "${base_file}.jpg" ]]; then
-    echo "${base_file}.jpg"
-    return
-  fi
-
-  curl -L -s -o "${base_file}" "https://github.com/${owner}.png"
-
-  local mime_type
-  mime_type=$(file --mime-type -b "${base_file}")
-
-  local extension
-  case "${mime_type}" in
-    image/jpeg) extension="jpg" ;;
-    image/png) extension="png" ;;
-    *) extension="png" ;;
-  esac
-
-  mv "${base_file}" "${base_file}.${extension}"
-  echo "${base_file}.${extension}"
-}
-
 # Downscale an image in place to the width the cards actually render.
 #
 # GitHub serves OpenGraph cards at 2400x1260 and around 700 KB, which the

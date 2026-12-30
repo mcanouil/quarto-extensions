@@ -27,7 +27,6 @@ if [[ -s "${STUB_DIR}/gh-fails" && "$*" == *"$(cat "${STUB_DIR}/gh-fails")"* ]];
 fi
 case "$*" in
 	*graphql*) cat "${STUB_DIR}/response.json" ;;
-	*users/*) echo '{"name": "Owner", "updated_at": "2024-01-01T00:00:00Z"}' ;;
 	*/git/trees/*)
 		name="${4#repos/owner/}"
 		jq -nc --arg url "blob/${name%%/*}" '[{path: "_extensions/demo/_extension.yml", url: $url}]'
@@ -83,7 +82,7 @@ github_has() {
 		{data: (to_entries | map({key: "r\(.key)", value: {
 			name: .value,
 			nameWithOwner: "owner/\(.value)",
-			owner: {login: "owner"},
+			owner: {login: "owner", name: "Owner"},
 			description: "Demo.",
 			openGraphImageUrl: "https://example.com/card-\($card)/\(.value)",
 			stargazerCount: $stars,
@@ -109,7 +108,7 @@ run_main() {
 	(
 		cd "${work}/run/repo"
 		PATH="${STUB_DIR}/bin:${PATH}" FORCE_UPDATE="$1" DEBUG_MODE=false \
-			GITHUB_OUTPUT="${work}/output" "${HERE}/../main.sh"
+			ENTRIES_FILTER="${ENTRIES_FILTER:-}" GITHUB_OUTPUT="${work}/output" "${HERE}/../main.sh"
 	) >"${work}/log" 2>&1 || {
 		echo "main.sh failed:" >&2
 		tail -n 20 "${work}/log" >&2
@@ -234,5 +233,58 @@ rm "${STUB_DIR}/curl-fails"
 run_main false
 check 'the next run tries a failed download again' \
 	'https://example.com/card-v2/alpha' "$(published_card alpha)"
+
+reset
+check 'the record stores the name of the owner' 'Owner' "$(published alpha author)"
+
+for name in 'null' '""'; do
+	reset
+	github_has 4 v1 alpha beta
+	jq ".data[].owner.name = ${name}" "${STUB_DIR}/response.json" >"${work}/response.tmp"
+	mv "${work}/response.tmp" "${STUB_DIR}/response.json"
+	run_main true
+	check "an owner with the name ${name} is stored by login" 'owner' "$(published alpha author)"
+done
+
+reset
+github_has 3 v1 alpha beta
+record="${work}/run/repo/extensions/owner/alpha/extension.json"
+jq '."owner/alpha".author = "null"' "${record}" >"${work}/record.tmp"
+mv "${work}/record.tmp" "${record}"
+git -C "${work}/run/repo" commit --quiet -am "store a wrong author"
+run_main false
+check 'a stored author that differs is corrected' \
+	'Owner owner/beta' "$(published alpha author) $(output skipped-extensions)"
+
+# Commit files that no reader of the data branch uses.
+add_unused_files() {
+	local file
+	for file in author.json author.png alpha/extension.yml; do
+		echo unused >"${work}/run/repo/extensions/owner/${file}"
+	done
+	git -C "${work}/run/repo" add extensions
+	git -C "${work}/run/repo" commit --quiet -m "add unused files"
+}
+
+# Print the files that are published below extensions/, on one line.
+published_files() {
+	git --git-dir="${work}/run/origin.git" ls-tree -r --name-only quarto-wizard extensions/ |
+		paste -sd ' ' -
+}
+
+reset
+github_has 3 v1 alpha beta
+add_unused_files
+run_main false
+check 'a full run removes files that are not used' \
+	'extensions/owner/alpha/extension.json extensions/owner/alpha/extension.webp extensions/owner/beta/extension.json extensions/owner/beta/extension.webp' \
+	"$(published_files)"
+
+reset
+github_has 4 v1 alpha beta
+add_unused_files
+ENTRIES_FILTER=alpha run_main false
+check 'a filtered run keeps other files' \
+	'1' "$(published_files | grep -c 'extensions/owner/author.json')"
 
 finish

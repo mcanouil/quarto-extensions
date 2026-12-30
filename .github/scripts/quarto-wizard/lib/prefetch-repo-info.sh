@@ -52,7 +52,7 @@ normalise='{
 fragment='fragment RepoFields on Repository {
   name
   nameWithOwner
-  owner { login }
+  owner { login ... on User { name } ... on Organization { name } }
   description
   openGraphImageUrl
   stargazerCount

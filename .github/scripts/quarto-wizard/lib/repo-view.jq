@@ -8,6 +8,8 @@
   title: (.name | split("-|_"; "") | map(select(. != "quarto" and . != "template")) | join(" ") | ascii_upcase),
   nameWithOwner: (.nameWithOwner | ascii_downcase),
   owner: (.owner.login | ascii_downcase),
+  # An account can have no name. The record then shows the login.
+  author: (if (.owner.name // "") == "" then (.owner.login | ascii_downcase) else .owner.name end),
   description: (if .description == "" then "No description available." else .description end),
   openGraphImageUrl: .openGraphImageUrl,
   stargazerCount: (.stargazerCount // 0),

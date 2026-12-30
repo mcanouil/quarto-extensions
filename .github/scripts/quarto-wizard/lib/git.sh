@@ -45,7 +45,8 @@ git_push_branch() {
   git push origin "${BRANCH}"
 }
 
-# Clean up outdated extension directories
+# Remove the directories of stale entries, and each tracked file that is not a
+# record or a card.
 # Arguments:
 #   $1 - Extensions directory path
 #   $@ - Valid directory paths to keep
@@ -66,16 +67,29 @@ github_cleanup_extensions_dir() {
     done
     if [[ "${keep}" == false ]]; then
       echo "::notice title=Cleanup::Removing ${dir}"
-      git rm -rf "${dir}"
+      git rm -rf --ignore-unmatch "${dir}"
       rm -rf "${dir}"
     fi
   done
+
+  # Only the record and the card are read from the data branch.
+  local unused=() file
+  while IFS= read -r -d '' file; do
+    case "${file##*/}" in
+      extension.json | extension.webp) ;;
+      *) unused+=("${file}") ;;
+    esac
+  done < <(git ls-files -z -- "${extensions_dir}")
+  if [[ ${#unused[@]} -gt 0 ]]; then
+    echo "::notice title=Cleanup::Removing unused files: ${#unused[@]}"
+    git rm -qf -- "${unused[@]}"
+  fi
 
   # Remove empty owner directories
   find "${extensions_dir}" -mindepth 1 -maxdepth 1 -type d | while read -r owner_dir; do
     if [[ -z $(find "${owner_dir}" -mindepth 1 -type d) ]]; then
       echo "::notice title=Cleanup::Removing empty owner directory ${owner_dir}"
-      git rm -rf "${owner_dir}"
+      git rm -rf --ignore-unmatch "${owner_dir}"
       rm -rf "${owner_dir}"
     fi
   done
