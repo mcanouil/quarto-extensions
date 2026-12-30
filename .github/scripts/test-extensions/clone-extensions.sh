@@ -84,7 +84,8 @@ clone_extension() {
     log_path="logs/${id}/${QUARTO_CHANNEL}/${quarto_version}"
   fi
 
-  install -d -m 700 "${workdir}" "${log_dir}" "${workdir}/.cache"
+  install -d -m 700 "${workdir}" "${log_dir}" "${workdir}/.cache" \
+    "${workdir}/cache/renv" "${workdir}/cache/uv" "${workdir}/cache/julia" "${workdir}/cache/r-lib"
   touch "${log_dir}/stdout.log" "${log_dir}/stderr.log"
   chmod 600 "${log_dir}/stdout.log" "${log_dir}/stderr.log"
   render_dir="${workdir}"

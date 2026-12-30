@@ -229,6 +229,53 @@ check 'the framework verdict still arrives' '3 3 0 0' \
 	"$(jq -r '.[0].cases | "\(.total) \(.pass) \(.fail) \(.skip)"' "${RUN}/results.json")"
 check 'the framework report is published' 'pass' "$(published extension-test.json | jq -r .status)"
 
+PAIR_BATCH='[{"id":"o/first","type":"document","test_mode":"suite"},{"id":"o/second","type":"document"}]'
+
+run_batch mounts "${PAIR_BATCH}" 'exit 0'
+check 'an entry mounts only its own work directory' '' \
+	"$(jq -rs --arg run "${RUN}" '
+		[.[] | . as $call | select(index("--name"))
+			| $call[index("--name") + 1] as $name
+			| "\($run)/\($name | ltrimstr("render-"))" as $own
+			| range(length) | select($call[.] == "-v") | $call[. + 1]
+			| select(. != "\($own):\($own)" and . != "\($run)/extension-test:\($run)/extension-test:ro")
+			| "\($name)=\(.)"]
+		| join(" ")' "${RUN}/calls")"
+
+# The five calls are deps, render and framework of o/first, then deps and render of o/second.
+check 'the package caches are private' '5 0' \
+	"$(jq -rs --arg run "${RUN}" '
+		[.[] | select(index("-i"))
+			| . as $call
+			| "\($run)/\($call[index("--name") + 1] | ltrimstr("render-"))/cache" as $cache
+			| ["RENV_PATHS_CACHE=\($cache)/renv", "UV_CACHE_DIR=\($cache)/uv",
+				"JULIA_DEPOT_PATH=\($cache)/julia:", "R_LIBS_USER=\($cache)/r-lib"] - $call
+			| length]
+		| "\(length) \(add)"' "${RUN}/calls")"
+check 'the size of each package cache is reported' '2' \
+	"$(grep -cE '^Package cache for o/(first|second): [0-9]' "${RUN}/log" || true)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch cache-dirs "${PAIR_BATCH}" '
+	if [[ "${PHASE}" == "deps" ]]; then
+		for dir in "${RENV_PATHS_CACHE}" "${UV_CACHE_DIR}" "${JULIA_DEPOT_PATH%:}" "${R_LIBS_USER}"; do
+			[[ -d "${dir}" ]] || exit 1
+		done
+	fi'
+check 'the package caches exist before the install' 'o/first|pass|| o/second|pass||' "$(results)"
+
+# The exit status of the framework is ignored, so it records what it saw.
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch cache-marker "${PAIR_BATCH}" '
+	if [[ "${PHASE}" == "deps" ]]; then
+		[[ ! -e "${R_LIBS_USER}/marker" ]] || exit 1
+		touch "${R_LIBS_USER}/marker" || exit 1
+	elif [[ "${PHASE}" == "framework" ]]; then
+		if [[ -e "${R_LIBS_USER}/marker" ]]; then echo "seen"; else echo "missing"; fi >>"${GITHUB_WORKSPACE}/framework-saw"
+	fi'
+check 'an entry does not see the packages of another' 'o/first|pass|| o/second|pass||' "$(results)"
+check 'the framework sees the packages of its entry' 'seen' "$(cat "${RUN}/framework-saw" 2>/dev/null)"
+
 mkdir "${WORK}/target"
 touch "${WORK}/target/file"
 chmod 500 "${WORK}/target"

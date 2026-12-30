@@ -164,8 +164,8 @@ check 'a prior pass is overridden by the same framework result' 'yes' \
 eval_function run_framework
 
 # run_framework's only externally observable action is the docker_run_render
-# call it makes, so that call is stubbed here to capture the mount_cache it
-# was given rather than run for real: this proves the decision without a
+# call it makes, so that call is stubbed here to capture the root it was
+# given rather than run for real: this proves the decision without a
 # container. The constants below stand in for the readonly ones
 # render-extensions.sh sets at top level, which this eval does not pick up.
 # Read by the eval'd run_framework body, which shellcheck cannot see through
@@ -179,15 +179,12 @@ FRAMEWORK_MAX_GENERATED=40
 # shellcheck disable=SC2034
 FRAMEWORK_TIMEOUT=600
 
-captured_mount_cache=""
 captured_root=""
 docker_run_render() {
 	captured_root="$4"
-	captured_mount_cache="$6"
 }
 
-run_framework suite "${FIXTURES}/workdir" "${FIXTURES}/logdir" 0 pass
-check 'a clean pre-framework status keeps the shared cache in suite mode' 'yes' "${captured_mount_cache}"
+run_framework suite "${FIXTURES}/workdir" "${FIXTURES}/logdir"
 
 # The framework roots at the clone root, which is where detect_test_mode
 # looked. Today's render roots at the project path instead, which for a
@@ -197,10 +194,6 @@ check 'a clean pre-framework status keeps the shared cache in suite mode' 'yes' 
 # a mode the entry could never exercise.
 check 'the framework roots at the clone root, not the render directory' \
 	"${FIXTURES}/workdir/repo" "${captured_root}"
-
-captured_mount_cache=""
-run_framework suite "${FIXTURES}/workdir" "${FIXTURES}/logdir" 0 fail
-check 'a policy or dependency failure loses the shared cache in suite mode' 'no' "${captured_mount_cache}"
 
 eval_function framework_runs
 
