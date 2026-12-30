@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Install extension dependencies inside the render container.
 # Executed via stdin by render-extensions.sh (docker run ... bash < deps-install.sh).
-# Inputs (env): EXT_ID, LOG_DIR
+# Inputs (env): EXT_ID, LOG_DIR, R_LIBS_USER, RIG_CACHE_DIR, ALLOWLISTED (default false)
 # Inputs (cwd): render_dir contents (lock files, qmd files)
 
 detect_engines() {
@@ -86,7 +86,7 @@ ensure_image_baseline() {
 	if [[ -d "${IMAGE_VENV}/lib/${venv_tag}/site-packages" ]]; then
 		return 0
 	fi
-	if ! echo "${engines}" | grep -qx "jupyter"; then
+	if ! grep -qx "jupyter" <<<"${engines}"; then
 		return 0
 	fi
 	for package in "${image_baseline[@]}"; do
@@ -104,6 +104,118 @@ ensure_image_baseline() {
 	}
 }
 
+# Install the R packages that the image and the library of the entry lack, at
+# their current versions. rig has no "--" to end its options, so the check of
+# each name is what keeps a name from being read as an option or a git source.
+# Arguments:
+#   $1 - Package names, one on each line
+install_packages() {
+	local installed name info
+	local missing=()
+	# --vanilla: the .Rprofile of a repository can hide the installed packages.
+	installed=$(Rscript --vanilla -e 'writeLines(rownames(installed.packages()))' 2>>"${LOG_DIR}/stderr.log") || return 1
+	while IFS= read -r name <&3; do
+		if [[ -z "${name}" ]]; then
+			continue
+		fi
+		if [[ ! "${name}" =~ ^[A-Za-z][A-Za-z0-9.]*$ ]]; then
+			printf 'Ignoring an invalid R package name: %q.\n' "${name}" >>"${LOG_DIR}/stdout.log"
+			continue
+		fi
+		if grep -qxF -e "${name}" <<<"${installed}"; then
+			continue
+		fi
+		if info=$(rig pkg info --json --with-repos Bioconductor "${name}" 2>>"${LOG_DIR}/stderr.log"); then
+			missing+=("${name}")
+		elif jq -e '.error | startswith("Could not find package")' <<<"${info}" >/dev/null 2>&1; then
+			echo "No repository has R package ${name}." >>"${LOG_DIR}/stdout.log"
+		else
+			echo "Could not look up R package ${name}." >>"${LOG_DIR}/stderr.log"
+			return 1
+		fi
+	done 3<<<"$1"
+	if [[ ${#missing[@]} -eq 0 ]]; then
+		echo "No additional R packages to install." >>"${LOG_DIR}/stdout.log"
+		return 0
+	fi
+	echo "Installing R packages: ${missing[*]}" >>"${LOG_DIR}/stdout.log"
+	rig pkg install --no-sysreqs --with-repos Bioconductor --library "${R_LIBS_USER}" "${missing[@]}" \
+		>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"
+}
+
+# Copy a renv.lock with the public repository in place of its own, and only
+# with packages that come from a repository or from Bioconductor. rig installs
+# a package of any other source by its name, which can be another package.
+# An allowlisted entry also keeps its git and URL packages.
+# Arguments:
+#   $1 - Path of the renv.lock
+#   $2 - Path of the copy
+clean_lock() {
+	local kept='{"repository": "Repository", "bioconductor": "Bioconductor"}'
+	if [[ "${ALLOWLISTED:-false}" == "true" ]]; then
+		kept='{"repository": "Repository", "bioconductor": "Bioconductor", "git": "git",
+			"github": "GitHub", "gitlab": "GitLab", "bitbucket": "Bitbucket", "url": "URL"}'
+	fi
+	jq --argjson kept "${kept}" '
+		def source: $kept[(.Source // "") | gsub("\\s"; "") | ascii_downcase];
+		.R.Repositories = [{Name: "CRAN", URL: "https://p3m.dev/cran/latest"}]
+		| .Packages = ((.Packages // {})
+			| with_entries(select(.value | source)
+				| .value.Source = (.value | source)
+				| if .value.Source == "Repository" then .value.Repository = "CRAN" else . end))
+	' "$1" >"$2" 2>>"${LOG_DIR}/stderr.log" || return 1
+	jq -r --slurpfile copy "$2" '
+		(.Packages // {}) | to_entries[] | select(.key | in($copy[0].Packages) | not)
+		| "Leaving out R package \(.key | @json) of source \(.value.Source | @json)."
+	' "$1" >>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"
+}
+
+# Check that every package of a rproj.lock comes from an allowed host. rig can
+# add packages that renv.lock does not name, so the check reads its result.
+# Arguments:
+#   $1 - Path of the rproj.lock
+check_lock() {
+	if [[ "${ALLOWLISTED:-false}" == "true" ]]; then
+		return 0
+	fi
+	python3 -I -c '
+import sys, tomllib
+
+HOSTS = ("https://p3m.dev/", "https://cloud.r-project.org/")
+
+with open(sys.argv[1], "rb") as file:
+    lock = tomllib.load(file)
+for target in lock["targets"]:
+    for package in target["packages"]:
+        sources = package.get("sources")
+        if not sources or not all(source.startswith(HOSTS) for source in sources):
+            name = package.get("package")
+            sys.exit(f"R package {name!r} has a source that is not allowed: {sources!r}.")
+' "$1" 2>>"${LOG_DIR}/stderr.log"
+}
+
+# Install the packages of renv.lock. rig runs in a scratch directory, so that
+# no file of the repository can change the project that it installs.
+install_from_lock() {
+	local clone="${PWD}" scratch names
+	scratch=$(mktemp -d) || return 1
+	clean_lock "${clone}/renv.lock" "${scratch}/renv.lock" || return 1
+	cd "${scratch}" || return 1
+	if rig proj renv import -r "$(rig default)" >>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"; then
+		check_lock rproj.lock || return 1
+		if rig pkg sync rproj.lock --no-install-r --no-sysreqs --library "${R_LIBS_USER}" \
+			>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log"; then
+			cd "${clone}" || return 1
+			return 0
+		fi
+	fi
+	cd "${clone}" || return 1
+	echo "R package versions differ from renv.lock for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
+	names=$(jq -r '.Packages | to_entries[]
+		| select(.value.Source == "Repository" or .value.Source == "Bioconductor") | .key' "${scratch}/renv.lock") || return 1
+	install_packages "${names}"
+}
+
 # A documentation website under docs/ is a separate project that documents the
 # extension rather than exercising it, and render-inner.sh keeps it out of the
 # render surface. Its dependencies are therefore not needed, unless the
@@ -115,31 +227,41 @@ if [[ ! -s "${qmd_list}" ]]; then
 	find . -type f -name '*.qmd' -not -path './_extensions/*' -print0 >"${qmd_list}"
 fi
 
-# Auto-detect R dependencies when no renv.lock is present
-if [[ ! -f renv.lock ]]; then
-	if echo "${engines}" | grep -qx "knitr"; then
-		echo "Auto-detecting R dependencies for ${EXT_ID} (knitr engine, no renv.lock)." >>"${LOG_DIR}/stdout.log"
-		Rscript -e '
-      ppm <- Sys.getenv("RENV_CONFIG_REPOS_OVERRIDE", "https://cloud.r-project.org")
-      if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = ppm)
-      deps <- unique(renv::dependencies(quiet = TRUE)[["Package"]])
-      deps <- setdiff(deps, rownames(installed.packages()))
-      if (length(deps) > 0L) {
-        cat("Installing R packages:", paste(deps, collapse = ", "), "\n")
-        install.packages(deps, repos = ppm)
-      } else {
-        cat("No additional R packages to install.\n")
-      }
-    ' >>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log" || {
-			echo "Auto-detect R dependency install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
-			exit 1
-		}
-	fi
+# This step runs again after a failure, and rig cannot repair metadata that a
+# failed run left incomplete.
+rm -rf "${RIG_CACHE_DIR:?}/metadata" "${RIG_CACHE_DIR}/p3m"
+
+# Install the R packages of renv.lock, or detect them when there is none. This
+# runs before a project venv is active, because check_lock needs the Python of
+# the image.
+if [[ -f renv.lock ]]; then
+	echo "Installing R dependencies from renv.lock for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
+	install_from_lock || {
+		echo "R dependency install from renv.lock failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+		exit 1
+	}
+elif grep -qx "knitr" <<<"${engines}"; then
+	echo "Auto-detecting R dependencies for ${EXT_ID} (knitr engine, no renv.lock)." >>"${LOG_DIR}/stdout.log"
+	scan=$(rig proj scan --json . 2>>"${LOG_DIR}/stderr.log" | jq -r '.packages[].package') || {
+		echo "R dependency detection failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+		exit 1
+	}
+	install_packages "${scan}" || {
+		echo "Auto-detect R dependency install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
+		exit 1
+	}
+fi
+
+# The renv activation of the repository replaces the library paths, which
+# hides the packages that this step installed.
+if [[ -f renv/activate.R ]] || [[ -L renv/activate.R ]]; then
+	rm -f renv/activate.R
+	touch renv/activate.R
 fi
 
 # Auto-detect Python dependencies when no uv.lock/requirements.txt is present
 if [[ ! -f uv.lock ]] && [[ ! -f requirements.txt ]]; then
-	if echo "${engines}" | grep -qx "jupyter"; then
+	if grep -qx "jupyter" <<<"${engines}"; then
 		has_python=false
 		while IFS= read -r -d '' qmd; do
 			if grep -qP '^\s*```\{python' "${qmd}" 2>/dev/null; then
@@ -252,7 +374,7 @@ fi
 
 # Auto-detect Julia dependencies when no Project.toml is present
 if [[ ! -f Project.toml ]] && [[ ! -f JuliaProject.toml ]]; then
-	if echo "${engines}" | grep -qx "jupyter"; then
+	if grep -qx "jupyter" <<<"${engines}"; then
 		has_julia=false
 		while IFS= read -r -d '' qmd; do
 			if grep -qP '^\s*```\{julia' "${qmd}" 2>/dev/null; then
@@ -298,19 +420,6 @@ if [[ ! -f Project.toml ]] && [[ ! -f JuliaProject.toml ]]; then
 	fi
 fi
 
-if [[ -f renv.lock ]]; then
-	echo "Installing R dependencies from renv.lock for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
-	Rscript -e 'if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")' \
-		>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log" || {
-		echo "renv install failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
-		exit 1
-	}
-	Rscript -e 'renv::restore()' \
-		>>"${LOG_DIR}/stdout.log" 2>>"${LOG_DIR}/stderr.log" || {
-		echo "renv restore failed for ${EXT_ID}." >>"${LOG_DIR}/stderr.log"
-		exit 1
-	}
-fi
 if [[ -f uv.lock ]] || [[ -f requirements.txt ]]; then
 	echo "Installing Python dependencies for ${EXT_ID}." >>"${LOG_DIR}/stdout.log"
 	create_project_venv

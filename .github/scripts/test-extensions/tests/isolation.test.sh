@@ -248,17 +248,20 @@ check 'the package caches are private' '5 0' \
 		[.[] | select(index("-i"))
 			| . as $call
 			| "\($run)/\($call[index("--name") + 1] | ltrimstr("render-"))/cache" as $cache
-			| ["RENV_PATHS_CACHE=\($cache)/renv", "UV_CACHE_DIR=\($cache)/uv",
-				"JULIA_DEPOT_PATH=\($cache)/julia:", "R_LIBS_USER=\($cache)/r-lib"] - $call
+			| ["UV_CACHE_DIR=\($cache)/uv",
+				"JULIA_DEPOT_PATH=\($cache)/julia:", "R_LIBS_USER=\($cache)/r-lib",
+				"RIG_CACHE_DIR=\($cache)/rig"] - $call
 			| length]
 		| "\(length) \(add)"' "${RUN}/calls")"
+check 'no renv setting or directory is left' '0 no' \
+	"$(grep -c RENV_ "${RUN}/calls" || true) $(grep -q 'cache/renv' "${HERE}/../clone-extensions.sh" && echo yes || echo no)"
 check 'the size of each package cache is reported' '2' \
 	"$(grep -cE '^Package cache for o/(first|second): [0-9]' "${RUN}/log" || true)"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 run_batch cache-dirs "${PAIR_BATCH}" '
 	if [[ "${PHASE}" == "deps" ]]; then
-		for dir in "${RENV_PATHS_CACHE}" "${UV_CACHE_DIR}" "${JULIA_DEPOT_PATH%:}" "${R_LIBS_USER}"; do
+		for dir in "${UV_CACHE_DIR}" "${JULIA_DEPOT_PATH%:}" "${R_LIBS_USER}" "${RIG_CACHE_DIR:-}"; do
 			[[ -d "${dir}" ]] || exit 1
 		done
 	fi'
@@ -275,6 +278,16 @@ run_batch cache-marker "${PAIR_BATCH}" '
 	fi'
 check 'an entry does not see the packages of another' 'o/first|pass|| o/second|pass||' "$(results)"
 check 'the framework sees the packages of its entry' 'seen' "$(cat "${RUN}/framework-saw" 2>/dev/null)"
+
+# The dependency step reads the same allowlist as the source policy.
+printf 'o/second\n' >"${WORK}/allowlist.txt"
+# shellcheck disable=SC2016 # The container expands the payload.
+DEP_POLICY_ALLOWLIST_FILE="${WORK}/allowlist.txt" run_batch allowlist "${BATCH}" '
+	if [[ "${PHASE}" == "deps" ]]; then
+		echo "${EXT_ID}=${ALLOWLISTED:-}" >>"${GITHUB_WORKSPACE}/allowlisted"
+	fi'
+check 'only a listed entry is allowlisted' 'o/first=false o/second=true' \
+	"$(paste -sd ' ' - <"${RUN}/allowlisted")"
 
 mkdir "${WORK}/target"
 touch "${WORK}/target/file"
