@@ -39,32 +39,262 @@ metadata
   
 Output created: example.html
 
-Traceback (most recent call last):
-  File "/home/runner/work/quarto-extensions/quarto-extensions/test-21/repo/site/_scripts/copy-extension.py", line 12, in <module>
-    shutil.copytree(SITE.parent / "_extensions", SITE / "_extensions")
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/uv-python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/shutil.py", line 593, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/opt/uv-python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/shutil.py", line 491, in _copytree
-    os.makedirs(dst, exist_ok=dirs_exist_ok)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen os>", line 228, in makedirs
-FileExistsError: [Errno 17] File exists: '/home/runner/work/quarto-extensions/quarto-extensions/test-21/repo/site/_extensions'
-Render failed, retrying once...
-Traceback (most recent call last):
-  File "/home/runner/work/quarto-extensions/quarto-extensions/test-21/repo/site/_scripts/copy-extension.py", line 12, in <module>
-    shutil.copytree(SITE.parent / "_extensions", SITE / "_extensions")
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/uv-python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/shutil.py", line 593, in copytree
-    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
-                     ignore=ignore, copy_function=copy_function,
-                     ignore_dangling_symlinks=ignore_dangling_symlinks,
-                     dirs_exist_ok=dirs_exist_ok)
-  File "/opt/uv-python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/shutil.py", line 491, in _copytree
-    os.makedirs(dst, exist_ok=dirs_exist_ok)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen os>", line 228, in makedirs
-FileExistsError: [Errno 17] File exists: '/home/runner/work/quarto-extensions/quarto-extensions/test-21/repo/site/_extensions'
+
+pandoc 
+  to: html
+  output-file: support.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: Support
+  description: Help with QRemote, QRemote Relay and the qremote Quarto extension.
+  
+Output created: _site/support.html
+
+
+pandoc 
+  to: html
+  output-file: extension.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: Quarto extension
+  description: Per-slide timing, a countdown in the speaker view, and remote control for Quarto reveal.js presentations.
+  
+Output created: _site/extension.html
+
+
+pandoc 
+  to: html
+  output-file: privacy-fr.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: false
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  lang: fr
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: Politique de confidentialité
+  description: QRemote, QRemote Relay et l'extension qremote ne collectent aucune donnée.
+  date: '2026-10-07'
+  date-format: D MMMM YYYY
+  date-meta: '2026-10-07'
+  
+Output created: _site/privacy-fr.html
+
+
+pandoc 
+  to: html
+  output-file: apps.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: The apps
+  description: QRemote for iPhone and Apple Watch, and QRemote Relay for Mac.
+  
+Output created: _site/apps.html
+
+
+pandoc 
+  to: html
+  output-file: privacy.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: false
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  title: Privacy policy
+  description: QRemote, QRemote Relay and the qremote extension collect no data.
+  date: '2026-10-07'
+  date-format: D MMMM YYYY
+  date-meta: '2026-10-07'
+  
+Output created: _site/privacy.html
+
+
+pandoc 
+  to: revealjs
+  output-file: demo.html
+  standalone: true
+  title-prefix: QRemote
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1050
+  height: 700
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  title: QRemote demo
+  subtitle: Press S for the speaker view, then → to start
+  qremote:
+    relay: false
+  theme: dark
+  revealjs-plugins:
+    - qremote
+  slideNumber: c/t
+  showSlideNumber: speaker
+  
+Output created: _site/demo.html
+
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: QRemote
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: false
+  toc-depth: 2
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  theme:
+    light:
+      - cosmo
+      - theme/rosepine-dawn.scss
+      - theme/site.scss
+    dark:
+      - cosmo
+      - theme/rosepine-moon.scss
+      - theme/site.scss
+  respect-user-color-scheme: true
+  anchor-sections: true
+  smooth-scroll: true
+  pagetitle: 'QRemote: remote control for Quarto presentations'
+  description: Next slide with a double tap on your Apple Watch, a buzz when time is up, your speaker notes on your iPhone. For Quarto reveal.js presentations.
+  page-layout: article
+  
+Output created: _site/index.html
+

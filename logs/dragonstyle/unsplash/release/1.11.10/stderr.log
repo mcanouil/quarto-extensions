@@ -32,7 +32,7 @@ HttpExceptionRequest Request {
   requestVersion       = HTTP/1.1
   proxySecureMode      = ProxySecureWithConnect
 }
- (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=eoK5RqZErdCeJ53pSsSWBZLTTcpqhuOZmzqC7DJh6%2F8%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798707243\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=eoK5RqZErdCeJ53pSsSWBZLTTcpqhuOZmzqC7DJh6%2F8%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798707243\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 08:54:03 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
+ (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=cuaux4nHOsTV%2F%2F8q%2FITxlGIZ0TBIMx11Fe4tMynyj7o%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798711806\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=cuaux4nHOsTV%2F%2F8q%2FITxlGIZ0TBIMx11Fe4tMynyj7o%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798711806\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 10:10:06 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
   host                 = "source.unsplash.com"
   port                 = 443
   secure               = True
@@ -49,7 +49,7 @@ HttpExceptionRequest Request {
 }
 , responseEarlyHints = []}) "<!DOCTYPE html>\n<html>\n  <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta charset=\"utf-8\">\n    <title>Application Error</title>\n    <style media=\"screen\">\n      html,body,iframe {\n        margin: 0;\n        padding: 0;\n      }\n\n      html,body {\n        height: 100%;\n        overflow: hidden;\n      }\n\n      iframe {\n        width: 100%;\n        height: 100%;\n        border: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <iframe src=\"https://www.herokucdn.com/error-pages/application-error.html\"></iframe>\n  </body>\n</html>")
 stack traceback:
-	...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:41>
+	...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:41>
 	(...tail calls...)
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in function <[string "if pandoc.system.os == "mingw32" then..."]:805>
 	(...tail calls...)
@@ -91,7 +91,7 @@ HttpExceptionRequest Request {
   requestVersion       = HTTP/1.1
   proxySecureMode      = ProxySecureWithConnect
 }
- (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=eoK5RqZErdCeJ53pSsSWBZLTTcpqhuOZmzqC7DJh6%2F8%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798707243\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=eoK5RqZErdCeJ53pSsSWBZLTTcpqhuOZmzqC7DJh6%2F8%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798707243\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 08:54:03 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
+ (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=cuaux4nHOsTV%2F%2F8q%2FITxlGIZ0TBIMx11Fe4tMynyj7o%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798711806\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=cuaux4nHOsTV%2F%2F8q%2FITxlGIZ0TBIMx11Fe4tMynyj7o%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798711806\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 10:10:06 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
   host                 = "source.unsplash.com"
   port                 = 443
   secure               = True
@@ -108,7 +108,7 @@ HttpExceptionRequest Request {
 }
 , responseEarlyHints = []}) "<!DOCTYPE html>\n<html>\n  <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta charset=\"utf-8\">\n    <title>Application Error</title>\n    <style media=\"screen\">\n      html,body,iframe {\n        margin: 0;\n        padding: 0;\n      }\n\n      html,body {\n        height: 100%;\n        overflow: hidden;\n      }\n\n      iframe {\n        width: 100%;\n        height: 100%;\n        border: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <iframe src=\"https://www.herokucdn.com/error-pages/application-error.html\"></iframe>\n  </body>\n</html>")
 stack traceback:
-	...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:41>
+	...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:41>
 	(...tail calls...)
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in function <[string "if pandoc.system.os == "mingw32" then..."]:805>
 	(...tail calls...)
@@ -168,7 +168,7 @@ HttpExceptionRequest Request {
   requestVersion       = HTTP/1.1
   proxySecureMode      = ProxySecureWithConnect
 }
- (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=jilNFC7YWY6%2Br3QIed9y4hwSQtMtPAB%2BkDfVfrsTZh8%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798707245\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=jilNFC7YWY6%2Br3QIed9y4hwSQtMtPAB%2BkDfVfrsTZh8%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798707245\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 08:54:05 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
+ (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=3Eu055Mbg6T2RqcfRhZ6VLAlxW9%2F0JFoqraH26Ay2bc%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798711809\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=3Eu055Mbg6T2RqcfRhZ6VLAlxW9%2F0JFoqraH26Ay2bc%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798711809\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 10:10:09 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
   host                 = "source.unsplash.com"
   port                 = 443
   secure               = True
@@ -185,7 +185,7 @@ HttpExceptionRequest Request {
 }
 , responseEarlyHints = []}) "<!DOCTYPE html>\n<html>\n  <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta charset=\"utf-8\">\n    <title>Application Error</title>\n    <style media=\"screen\">\n      html,body,iframe {\n        margin: 0;\n        padding: 0;\n      }\n\n      html,body {\n        height: 100%;\n        overflow: hidden;\n      }\n\n      iframe {\n        width: 100%;\n        height: 100%;\n        border: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <iframe src=\"https://www.herokucdn.com/error-pages/application-error.html\"></iframe>\n  </body>\n</html>")
 stack traceback:
-	...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:41>
+	...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:41>
 	(...tail calls...)
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in function <[string "if pandoc.system.os == "mingw32" then..."]:805>
 	(...tail calls...)
@@ -227,7 +227,7 @@ HttpExceptionRequest Request {
   requestVersion       = HTTP/1.1
   proxySecureMode      = ProxySecureWithConnect
 }
- (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=jilNFC7YWY6%2Br3QIed9y4hwSQtMtPAB%2BkDfVfrsTZh8%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798707245\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=jilNFC7YWY6%2Br3QIed9y4hwSQtMtPAB%2BkDfVfrsTZh8%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798707245\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 08:54:05 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
+ (StatusCodeException (Response {responseStatus = Status {statusCode = 503, statusMessage = "Service Unavailable"}, responseVersion = HTTP/1.1, responseHeaders = [("Cache-Control","no-cache, no-store"),("Content-Type","text/html; charset=utf-8"),("Nel","{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"),("Report-To","{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=3Eu055Mbg6T2RqcfRhZ6VLAlxW9%2F0JFoqraH26Ay2bc%3D\\u0026sid=af571f24-03ee-46d1-9f90-ab9030c2c74c\\u0026ts=1798711809\"}],\"max_age\":3600}"),("Reporting-Endpoints","heroku-nel=\"https://nel.heroku.com/reports?s=3Eu055Mbg6T2RqcfRhZ6VLAlxW9%2F0JFoqraH26Ay2bc%3D&sid=af571f24-03ee-46d1-9f90-ab9030c2c74c&ts=1798711809\""),("Server","Heroku"),("Via","1.1 heroku-router"),("Date","Thu, 31 Dec 2026 10:10:09 GMT"),("Content-Length","567")], responseBody = (), responseCookieJar = CJ {expose = []}, responseClose' = ResponseClose, responseOriginalRequest = Request {
   host                 = "source.unsplash.com"
   port                 = 443
   secure               = True
@@ -244,7 +244,7 @@ HttpExceptionRequest Request {
 }
 , responseEarlyHints = []}) "<!DOCTYPE html>\n<html>\n  <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta charset=\"utf-8\">\n    <title>Application Error</title>\n    <style media=\"screen\">\n      html,body,iframe {\n        margin: 0;\n        padding: 0;\n      }\n\n      html,body {\n        height: 100%;\n        overflow: hidden;\n      }\n\n      iframe {\n        width: 100%;\n        height: 100%;\n        border: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <iframe src=\"https://www.herokucdn.com/error-pages/application-error.html\"></iframe>\n  </body>\n</html>")
 stack traceback:
-	...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-21/repo/_extensions/unsplash/unsplash.lua:41>
+	...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:179: in function <...xtensions/test-14/repo/_extensions/unsplash/unsplash.lua:41>
 	(...tail calls...)
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in function <[string "if pandoc.system.os == "mingw32" then..."]:805>
 	(...tail calls...)

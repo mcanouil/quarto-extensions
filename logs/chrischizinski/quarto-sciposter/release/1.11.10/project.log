@@ -2,8 +2,7 @@
 warning: unknown font family: helvetica neue
      ┌─ tests/attr-escaping.typ:1319:11
      │
-1319 │   set text(.
-.(size: base-font-size) + th.body-text-args)
+1319 │   set text(..(size: base-font-size) + th.body-text-args)
      │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica
@@ -21,73 +20,60 @@ warning: unknown font family: arial
 warning: unknown font family: helvetica neue
      ┌─ tests/attr-escaping.typ:1375:40
      │
-1375 │   show tab
-le.cell.where(y: 0): set text(..th.table-header-text-args)
-     │                                         ^^^^^^^^
-^^^^^^^^^^^^^^^^^^^
+1375 │   show table.cell.where(y: 0): set text(..th.table-
+header-text-args)
+     │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica
      ┌─ tests/attr-escaping.typ:1375:40
      │
-1375 │   show table.cell.where(y: 0): set text(..th.table-he
-ader-text-args)
+1375 │   show table.cell.where(y: 0): set text(..th.table-header-text-args)
      │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: arial
      ┌─ tests/attr-escaping.typ:1375:40
      │
-1375 │   show tabl
-e.cell.where(y: 0): set text(..th.table-header-text-args)
-     │                                         ^^^^^^^^^^^^^^
-^^^^^^^^^^^^^
+1375 │   show table.cell.where(y: 0): set text(..th.table-header-text-args)
+     │                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica neue
      ┌─ tests/attr-escaping.typ:1452:17
      │
 1452 │         set text(..th.title-text-args)
-     │     
-             ^^^^^^^^^^^^^^^^^^^^
+     │                  ^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica
      ┌─ tests/attr-escaping.typ:1452:17
      │
-1452 │         set text(..th.title-
-text-args)
+1452 │         set text(..th.title-text-args)
      │                  ^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: arial
      ┌─ tests/attr-escaping.typ:1452:17
      │
-1452 │         set text(..th.title-tex
-t-args)
+1452 │         set text(..th.title-text-args)
      │                  ^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica neue
     ┌─ tests/attr-escaping.typ:659:13
     │
-659 │  
-       text(..title-args, title)
+659 │         text(..title-args, title)
     │              ^^^^^^^^^^^^
-
 
 warning: unknown font family: helvetica
     ┌─ tests/attr-escaping.typ:659:13
     │
-659 │         text(..title-arg
-s, title)
+659 │         text(..title-args, title)
     │              ^^^^^^^^^^^^
 
 warning: unknown font family: arial
-    ┌─ 
-tests/attr-escaping.typ:659:13
+    ┌─ tests/attr-escaping.typ:659:13
     │
 659 │         text(..title-args, title)
-    │
-              ^^^^^^^^^^^^
+    │              ^^^^^^^^^^^^
 
 warning: unknown font family: helvetica neue
     ┌─ tests/attr-escaping.typ:761:15
-
     │
 761 │           text(..(size: 0.9 * base) + overlay("label-text"), upper(label))
     │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -96,53 +82,41 @@ warning: unknown font family: helvetica
     ┌─ tests/attr-escaping.typ:761:15
     │
 761 │           text(..(size: 0.9 * base) + overlay("label-text"), upper(label))
-    │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^
+    │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: arial
     ┌─ tests/attr-escaping.typ:761:15
     │
-761 │           text(..(size: 0.9 * base) + overlay("label-tex
-t"), upper(label))
-    │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^^^
+761 │           text(..(size: 0.9 * base) + overlay("label-text"), upper(label))
+    │                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica neue
     ┌─ tests/attr-escaping.typ:764:13
     │
-764 │         t
-ext(..(size: scale * base) + overlay("text"), bo
-dy)
-    │              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^
+764 │         text(..(size: scale * base) + overlay("text"), body)
+    │              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: helvetica
     ┌─ tests/attr-escaping.typ:764:13
     │
-764 │        
- text(..(size: scale * base) + overlay("text"), body)
-    │    
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
+764 │         text(..(size: scale * base) + overlay("text"), body)
+    │              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unknown font family: arial
     ┌─ tests/attr-escaping.typ:764:13
     │
-764 │         text(..(si
-ze: scale * base) + overlay("text"), body)
-    
-│              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^^^^
+764 │         text(..(size: scale * base) + overlay("text"), body)
+    │              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 DONE
 
 
 [typst]: Compiling reject-bad-handout.typ to reject-bad-handout.pdf...
-error: panicked with: poster handout must be true, "WxH" in inches ("11x8.5") or one of letter, legal, tabloid, a5, a4, a3; got "a-4"
+error
+: panicked with: poster handout must be true, "WxH" in inches ("11x8.5") or one of letter, legal, tabloid, a5, a4, a3; got "a-4"
     ┌─ tests/reject-bad-handout.typ:554:4
-    
-│
+    │
 554 │     panic(expected + "; got " + repr(handout))
     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
