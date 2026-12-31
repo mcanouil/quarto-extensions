@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Clone extensions for the test-extensions workflow.
-# Inputs (env): QUARTO_CHANNEL, GITHUB_WORKSPACE
+# Inputs (env): QUARTO_CHANNEL, GITHUB_WORKSPACE, Q2_VERSION (q2 channel only)
 # Inputs (files): extensions-batch.json
 # Outputs (files): clone-manifest.json, quarto-version.txt
 
@@ -14,17 +14,26 @@ clone_manifest_file=$(mktemp)
 clone_status_dir=$(mktemp -d)
 trap 'rm -rf "${clone_status_dir}"; rm -f "${clone_manifest_file}"' EXIT
 
-if [[ ! "${QUARTO_CHANNEL}" =~ ^(release|prerelease)$ ]]; then
+if [[ ! "${QUARTO_CHANNEL}" =~ ^(release|prerelease|q2)$ ]]; then
   echo "::error::Invalid Quarto channel '${QUARTO_CHANNEL}'."
   exit 1
 fi
 
-quarto_version=$(docker run --rm --user vscode \
-  --cap-drop=ALL --read-only --network=none \
-  render-image quarto --version | head -n 1 | tr -d '\r')
-if [[ ! "${quarto_version}" =~ ^[0-9A-Za-z._-]+$ ]]; then
-  echo "::error::Unexpected Quarto version format '${quarto_version}'."
-  exit 1
+if [[ "${QUARTO_CHANNEL}" == "q2" ]]; then
+  # The image of this channel also holds Quarto 1, which answers 'quarto'.
+  quarto_version="${Q2_VERSION:-}"
+  if [[ ! "${quarto_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "::error::Invalid Quarto 2 version '${quarto_version}'."
+    exit 1
+  fi
+else
+  quarto_version=$(docker run --rm --user vscode \
+    --cap-drop=ALL --read-only --network=none \
+    render-image quarto --version | head -n 1 | tr -d '\r')
+  if [[ ! "${quarto_version}" =~ ^[0-9A-Za-z._-]+$ ]]; then
+    echo "::error::Unexpected Quarto version format '${quarto_version}'."
+    exit 1
+  fi
 fi
 echo "Quarto version: ${quarto_version} (${QUARTO_CHANNEL})"
 echo "${quarto_version}" >quarto-version.txt

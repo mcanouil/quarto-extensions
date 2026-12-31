@@ -105,4 +105,142 @@ printf 'project:\n  pre-render: cp -R ../_extensions .\n' >"${ENTRY}/repo/site/_
 render site >/dev/null
 check 'a project below the root that copies _extensions gets no link' 'no link' "$(link_of site)"
 
+# The cases below run Quarto 2. Quarto 1 only reports the formats and the
+# documents, from the files FORMATS and INPUTS of the work directory.
+mkdir -p "${WORK}/q2-bin"
+cat >"${WORK}/q2-bin/quarto" <<'STUB'
+#!/usr/bin/env bash
+if [[ "$1" != "inspect" ]]; then
+	echo "quarto $*" >>"${WORKDIR}/calls"
+	exit 1
+fi
+if [[ "$2" == "." ]]; then
+	jq -Rn --arg root "${PWD}" '{files: {input: [inputs | "\($root)/\(.)"]}}' "${WORKDIR}/INPUTS"
+else
+	jq -Rn --arg file "${2#./}" '
+		{formats: ([inputs | split(" ") | select(.[0] == $file) | .[1:][] | {(.): {}}] | add // {})}
+	' "${WORKDIR}/FORMATS"
+fi
+STUB
+# Each call takes the next exit code of STUB_Q2_EXITS, and 0 after the last.
+# The script comes from stdin in the container, so the stub also reads stdin.
+cat >"${WORK}/q2-bin/q2" <<'STUB'
+#!/usr/bin/env bash
+cat >/dev/null
+echo "$*" >>"${WORKDIR}/calls"
+call=$(wc -l <"${WORKDIR}/calls")
+read -r -a exits <<<"${STUB_Q2_EXITS:-0}"
+printf '%s' "${STUB_Q2_STDERR:-}" | sed "s/@/${call//[[:space:]]/}/" >&2
+# The new file must be newer than the marker on a file system with a coarse clock.
+sleep 0.05
+if [[ -n "${STUB_Q2_OUTPUT-out.html}" ]]; then
+	mkdir -p "$(dirname "${STUB_Q2_OUTPUT-out.html}")"
+	echo "${call}" >"${STUB_Q2_OUTPUT-out.html}"
+fi
+exit "${exits[call - 1]:-0}"
+STUB
+chmod +x "${WORK}/q2-bin/quarto" "${WORK}/q2-bin/q2"
+
+# Run the script on the current entry with Quarto 2, from stdin as in the
+# container. Sets STATUS to the exit code, and CALLS to the calls, with "|"
+# between them.
+# Arguments:
+#   $1 - Render directory, relative to the repository (default: its root)
+#   $2 - Channel (default: q2)
+render_q2() {
+	STATUS=0
+	touch "${ENTRY}/INPUTS" "${ENTRY}/FORMATS"
+	(
+		cd "${ENTRY}/repo/${1:-.}"
+		PATH="${WORK}/q2-bin:${PATH}" EXT_TYPE=example EXT_ID=o/a WORKDIR="${ENTRY}" \
+			LOG_DIR="${ENTRY}/logs" IMAGE_VENV="${WORK}/none" QUARTO_CHANNEL="${2-q2}" \
+			bash <"${HERE}/../render-inner.sh"
+	) >&2 || STATUS=$?
+	CALLS="$(paste -sd '|' - <"${ENTRY}/calls" 2>/dev/null)" || CALLS=""
+}
+
+make_repo q2-document a.qmd
+echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
+render_q2
+check 'Quarto 2 renders each format of a document' \
+	'0 render ./a.qmd --to html -M latex-auto-install:true --json-errors|render ./a.qmd --to typst -M latex-auto-install:true --json-errors' "${STATUS} ${CALLS}"
+
+make_repo q2-project _quarto.yml a.qmd b.qmd
+printf '%s\n' a.qmd b.qmd >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html typst' 'b.qmd revealjs' >"${ENTRY}/FORMATS"
+render_q2
+check 'Quarto 2 renders a project, then the documents with several formats' \
+	'0 render -M latex-auto-install:true --json-errors|render a.qmd --to html -M latex-auto-install:true --json-errors|render a.qmd --to typst -M latex-auto-install:true --json-errors' \
+	"${STATUS} ${CALLS}"
+
+make_repo q2-empty-project _quarto.yml
+render_q2
+check 'a project with no document has nothing rendered' '66' "${STATUS}"
+
+make_repo q2-project-no-format _quarto.yml a.qmd
+echo a.qmd >"${ENTRY}/INPUTS"
+render_q2
+check 'a project document with no format has nothing rendered' '66' "${STATUS}"
+
+make_repo q2-retry a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_EXITS='1 0' STUB_Q2_STDERR='{"code":"Q-1-@"}' render_q2
+check 'a second run that passes is a pass' '0 2' "${STATUS} $(wc -l <"${ENTRY}/calls" | tr -d ' ')"
+check 'only the diagnostics of the last run count' '{"code":"Q-1-2"}' \
+	"$(cat "${ENTRY}/logs/q2-diagnostics.jsonl")"
+
+make_repo q2-failure a.qmd
+echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
+STUB_Q2_EXITS='1 1' STUB_Q2_STDERR='{"code":"Q-1-@"}' render_q2
+check 'two failures stop the entry' '1 2' "${STATUS} $(wc -l <"${ENTRY}/calls" | tr -d ' ')"
+check 'a failure keeps its diagnostics' '{"code":"Q-1-2"}' "$(cat "${ENTRY}/logs/q2-diagnostics.jsonl")"
+
+make_repo q2-lines a.qmd
+echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
+STUB_Q2_STDERR='{"code":"Q-1-@"}' render_q2
+check 'the diagnostics of two renders are on two lines' '{"code":"Q-1-1"} {"code":"Q-1-2"}' \
+	"$(paste -sd ' ' - <"${ENTRY}/logs/q2-diagnostics.jsonl")"
+
+make_repo q2-log a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_STDERR='{"title":"T1","rendered":"R1"}
+{"title":"T2"}
+{"code":"Q-1-1"}
+42
+plain text' render_q2
+check 'the log holds the readable text of each diagnostic' 'R1|T2|{"code":"Q-1-1"}|42|plain text' \
+	"$(paste -sd '|' - <"${ENTRY}/logs/stderr.log")"
+
+make_repo q2-no-document
+render_q2
+check 'no document has nothing rendered' '66 ' "${STATUS} ${CALLS}"
+
+make_repo q2-no-format a.qmd
+render_q2
+check 'a document with no format has nothing rendered' '66 ' "${STATUS} ${CALLS}"
+
+make_repo q2-no-output a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_OUTPUT='' render_q2
+check 'a render with no output file has nothing rendered' '66' "${STATUS}"
+
+make_repo q2-cache-only a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_OUTPUT='.quarto/cache' render_q2
+check 'a file in .quarto/ is not an output' '66' "${STATUS}"
+
+make_repo q2-output-above site/_quarto.yml site/a.qmd
+echo a.qmd >"${ENTRY}/INPUTS"
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_OUTPUT='../public/a.html' render_q2 site
+check 'an output directory above the project counts' '0' "${STATUS}"
+
+for channel in release ''; do
+	make_repo "q1-${channel:-unset}" a.qmd
+	echo 'a.qmd html' >"${ENTRY}/FORMATS"
+	render_q2 . "${channel}"
+	check "Quarto 2 is not called for the channel '${channel}'" '0' \
+		"$(grep -vc '^quarto render' "${ENTRY}/calls" || true)"
+done
+
 finish
