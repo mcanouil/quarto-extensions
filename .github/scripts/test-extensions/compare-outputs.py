@@ -26,6 +26,7 @@ ORDERED_WORDS_LIMIT = 20_000
 TOOL_TIMEOUT = 60
 MINIMUM_MESSAGE = 12
 SIMILARITY_SCALE = 10_000
+UNLISTED_DIRECTORIES = frozenset((".git", ".venv", "node_modules"))
 REPORTED_DIFFERENCES = 5
 REPORTED_CHARACTERS = 200
 
@@ -127,7 +128,10 @@ def list_files(root, relative):
     if not is_inside(root, top):
         return []
     found = []
-    for directory, _, names in os.walk(top):
+    for directory, subdirectories, names in os.walk(top):
+        subdirectories[:] = [
+            name for name in subdirectories if name not in UNLISTED_DIRECTORIES
+        ]
         for name in names:
             path = os.path.join(directory, name)
             if stat.S_ISREG(os.lstat(path).st_mode):
@@ -149,7 +153,6 @@ class Scope:
     def __init__(self):
         self.tag = None
         self.depth = 0
-        self.seen = False
         self.text = []
         self.elements = Counter()
 
@@ -160,7 +163,6 @@ class Page(HTMLParser):
     def __init__(self, content):
         super().__init__(convert_charrefs=True)
         self.scopes = {name: Scope() for name in ("slides", "main", "body", "page")}
-        self.scopes["page"].seen = True
         self.scopes["page"].depth = 1
         self.has_reveal = False
         self.skipped = Counter()
@@ -185,7 +187,7 @@ class Page(HTMLParser):
             if scope.depth:
                 scope.depth += tag == scope.tag
             elif tag == name or (name in classes and name == "slides"):
-                scope.tag, scope.depth, scope.seen = tag, 1, True
+                scope.tag, scope.depth = tag, 1
         if tag in ("head", "body"):
             self.in_head = tag == "head"
         for scope in self.open_scopes():
@@ -225,11 +227,12 @@ class Page(HTMLParser):
             scope.text.append(data)
 
     def visible(self, family):
-        names = ("slides", "main", "body", "page")
+        names = ("main", "body")
+        if family == "revealjs":
+            names = ("slides", *names)
         return next(
-            self.scopes[name]
-            for name in names[family != "revealjs" :]
-            if self.scopes[name].seen
+            (self.scopes[name] for name in names if self.scopes[name].tag),
+            self.scopes["page"],
         )
 
 
@@ -440,8 +443,8 @@ def compare_targets(tree_2, tree_1):
                 for page, tree in ((page_1, tree_1), (page_2, tree_2))
             )
             expected_files |= loaded_1
-            missing_files |= loaded_1 - loaded_2
             lost = sorted(loaded_1 - loaded_2)
+            missing_files.update(lost)
         else:
             try:
                 text_1, text_2 = (
@@ -499,7 +502,7 @@ def count_codes(codes):
 
 
 def read_warnings(tree_2, tree_1):
-    log = read_file(tree_1, "logs/reference.log", OUTPUT_LIMIT) or b""
+    log = read_file(tree_1, "logs/reference.log") or b""
     reference = join_white_space(re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", decode(log)))
     diagnostics = read_file(tree_2, "logs/q2-diagnostics.jsonl", DIAGNOSTICS_LIMIT)
     codes, new_codes = [], []

@@ -151,8 +151,7 @@ q2_render() {
 	fi
 }
 
-# Print the formats of a document, one for each line. Quarto 2 has no inspect
-# command, so Quarto 1 answers for both.
+# Print the formats of a document, one for each line.
 # Arguments:
 #   $1 - Document
 document_formats() {
@@ -160,7 +159,8 @@ document_formats() {
 }
 
 # Print the formats of a document for Quarto 2, one for each line, each with the
-# name of its output. Exits when there is none.
+# name of its output. Quarto 2 has no inspect command, so Quarto 1 answers.
+# Exits when there is none.
 # Arguments:
 #   $1 - Document
 q2_document_formats() {
@@ -308,18 +308,29 @@ manages_extensions() {
 	grep -qs '_extensions' "$@"
 }
 
+# Print the path from a directory up to one of its ancestors, with a final slash.
+# Arguments:
+#   $1 - Directory
+#   $2 - Ancestor, as a prefix of the directory
+up_to() {
+	local directory="$1" up=""
+	while [[ "${directory}" != "$2" ]]; do
+		directory="$(dirname "${directory}")"
+		up+="../"
+	done
+	echo "${up}"
+}
+
 # A project below the root of the repository does not see the _extensions of the
 # repository. Link the nearest one above it.
 repo_root="$(cd "${WORKDIR}/repo" && pwd -P)"
 if [[ ! -e _extensions ]] && [[ "$(pwd -P)" == "${repo_root}/"* ]] &&
 	! manages_extensions _quarto.yml _quarto.yaml; then
 	ancestor="$(pwd -P)"
-	up=""
 	while [[ "${ancestor}" != "${repo_root}" ]]; do
 		ancestor="$(dirname "${ancestor}")"
-		up+="../"
 		if [[ -d "${ancestor}/_extensions" ]]; then
-			ln -s "${up}_extensions" _extensions
+			ln -s "$(up_to "$(pwd -P)" "${ancestor}")_extensions" _extensions
 			break
 		fi
 	done
@@ -338,13 +349,7 @@ if [[ -d "${root_ext}" ]]; then
 		[[ "${proj_dir}" == "." ]] && continue
 		[[ -e "${proj_dir}/_extensions" ]] && continue
 		manages_extensions "${qy}" && continue
-		up=""
-		parent="${proj_dir}"
-		while [[ "${parent}" != "." ]]; do
-			parent="$(dirname "${parent}")"
-			up+="../"
-		done
-		ln -s "${up}_extensions" "${proj_dir}/_extensions"
+		ln -s "$(up_to "${proj_dir}" .)_extensions" "${proj_dir}/_extensions"
 	done < <(find . \( -name _quarto.yml -o -name _quarto.yaml \) -not -path './_extensions/*' -not -path './docs/*' -print0)
 fi
 

@@ -75,7 +75,6 @@ oversized() {
 }
 
 compare() {
-	: >"${WORK}/json"
 	(cd / && python3 -I - "${WORK}/q2" "${WORK}/q1" <"${HERE}/../compare-outputs.py") \
 		>"${WORK}/json" 2>"${WORK}/report" || printf 'exit %s\n' "$?" >>"${WORK}/report"
 }
