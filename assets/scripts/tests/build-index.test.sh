@@ -13,6 +13,16 @@ mkdir -p "${work}/extensions"
 printf '{}' >"${work}/results.json"
 printf '{}' >"${work}/q2-results.json"
 
+# Build ${work}/index.json from ${work}/extensions.json.
+# Arguments:
+#   $1 - Quarto 1 results file
+#   $2 - Quarto 2 results file
+run_build() {
+	EXTENSIONS_FILE="${work}/extensions.json" RESULTS_FILE="$1" \
+		Q2_RESULTS_FILE="$2" OUTPUT_FILE="${work}/index.json" EXTENSIONS_DIR="${work}/extensions" \
+		bash "${HERE}/../build-index.sh"
+}
+
 # Build the index of one extension, and print the value of one field.
 # Arguments:
 #   $1 - Field of the index record
@@ -28,9 +38,7 @@ field_of() {
 			repositoryTopics: $topics
 		}
 	}' >"${work}/extensions.json"
-	EXTENSIONS_FILE="${work}/extensions.json" RESULTS_FILE="${work}/results.json" \
-		Q2_RESULTS_FILE="${work}/q2-results.json" OUTPUT_FILE="${work}/index.json" EXTENSIONS_DIR="${work}/extensions" \
-		bash "${HERE}/../build-index.sh" >/dev/null
+	run_build "${work}/results.json" "${work}/q2-results.json" >/dev/null
 	jq -c --arg field "$1" '.[0][$field]' "${work}/index.json"
 }
 
@@ -64,9 +72,7 @@ index_with_results() {
 	else
 		jq -n --argjson results "$3" '{"owner/demo": {type: "example", results: $results}}' >"${q2_file}"
 	fi
-	EXTENSIONS_FILE="${work}/extensions.json" RESULTS_FILE="${work}/q1.json" \
-		Q2_RESULTS_FILE="${q2_file}" OUTPUT_FILE="${work}/index.json" EXTENSIONS_DIR="${work}/extensions" \
-		bash "${HERE}/../build-index.sh" >/dev/null 2>&1
+	run_build "${work}/q1.json" "${q2_file}" >/dev/null 2>&1
 }
 
 # Print the Quarto 2 state and its reason, as "<state>|<reason>".
