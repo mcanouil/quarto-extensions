@@ -83,7 +83,7 @@ check 'at most 20 codes' '20' "$(codes "${many[@]}" | jq length)"
 } >"${WORK}/large"
 # Run one function of the script with a limit of 100 bytes.
 limited() {
-	Q2_DIAGNOSTICS_LIMIT=100 bash -c 'source "$1" && "${@:2}"' _ "${HERE}/../q2-verdict.sh" "$@"
+	env Q2_DIAGNOSTICS_LIMIT=100 bash -c 'source "$1" && "${@:2}"' _ "${HERE}/../q2-verdict.sh" "$@"
 }
 check 'the start of a large file is read' 'Q-16-1' "$(limited q2_reason "${WORK}/large" 0)"
 check 'a large file is read up to the limit only' '[]' "$(limited q2_codes "${WORK}/large")"
