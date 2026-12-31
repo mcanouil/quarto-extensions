@@ -33,6 +33,10 @@ fi
 
 shopt -s nullglob
 result_files=(artefacts/results-batch-*/results.json)
+# If only one artefact matches, download-artifact adds no folder for it.
+if [[ -f artefacts/results.json ]]; then
+  result_files+=(artefacts/results.json)
+fi
 if ((${#result_files[@]} > 0)); then
   raw_current_run=$(jq -sc 'add // []' "${result_files[@]}")
 else
