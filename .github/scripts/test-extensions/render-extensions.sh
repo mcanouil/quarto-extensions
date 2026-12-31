@@ -9,6 +9,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=docker-config.sh
 source "${SCRIPT_DIR}/docker-config.sh"
+# shellcheck source=quarto-required.sh
+source "${SCRIPT_DIR}/quarto-required.sh"
 
 RENDER_CONCURRENCY="${RENDER_CONCURRENCY:-2}"
 if [[ ! "${RENDER_CONCURRENCY}" =~ ^[1-9][0-9]*$ ]]; then
@@ -300,7 +302,8 @@ render_extension() {
 		return
 	fi
 
-	# Failure-stage taxonomy: clone|policy|deps|render (empty on pass)
+	# Stage of a failure or a skip: clone|quarto-version|policy|deps|render|
+	# extension-test (empty on pass)
 	local stage="" failure_reason=""
 	if [[ "${status}" == "fail" ]]; then
 		stage="clone"
@@ -308,6 +311,17 @@ render_extension() {
 	elif [[ "${status}" == "skip" ]]; then
 		stage="clone"
 		failure_reason="repository-inaccessible"
+	else
+		# Quarto refuses to load an extension that needs a newer version, so a
+		# render on this channel says nothing about the extension.
+		local required
+		required=$(required_quarto_version "${workdir}/repo")
+		if quarto_too_old "${quarto_version}" "${required}"; then
+			status="skip"
+			stage="quarto-version"
+			failure_reason="requires Quarto >=${required}"
+			echo "Skipped ${id}: ${failure_reason}, and this channel has ${quarto_version}." >>"${log_dir}/stdout.log"
+		fi
 	fi
 
 	if [[ "${status}" == "pass" ]]; then
@@ -428,6 +442,8 @@ render_extension() {
 
 	if [[ "${status}" == "pass" ]]; then
 		echo "Result: ${id} PASSED"
+	elif [[ "${status}" == "skip" ]]; then
+		echo "::notice::Result: ${id} SKIPPED (${failure_reason})"
 	else
 		echo "::warning::Result: ${id} FAILED"
 	fi
@@ -492,8 +508,11 @@ count_renders() {
 }
 
 render_count=$(count_renders results.json)
+# An entry that needs a newer Quarto has no render to run. An inaccessible
+# repository still counts, because a network failure looks the same.
+version_skip_count=$(jq '[.[] | select(.stage == "quarto-version")] | length' results.json)
 
-if [[ "${ext_count}" -gt 0 ]] && [[ "${render_count}" -eq 0 ]]; then
+if [[ "${ext_count}" -gt "${version_skip_count}" ]] && [[ "${render_count}" -eq 0 ]]; then
 	echo "::error::No quarto render was executed for ${ext_count} extensions."
 	exit 1
 fi

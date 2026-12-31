@@ -100,7 +100,11 @@ while IFS=$'\x1f' read -r id status stage failure_reason quarto_version log_path
 		add_note "${entry}" "Pre-flight render passed with Quarto ${quarto_version} (${QUARTO_CHANNEL})."
 		;;
 	skip)
-		add_note "${entry}" "Pre-flight render skipped: repository is not publicly accessible."
+		if [[ "${stage}" == "quarto-version" ]]; then
+			add_note "${entry}" "Pre-flight render skipped: ${failure_reason}, and the ${QUARTO_CHANNEL} channel has ${quarto_version}."
+		else
+			add_note "${entry}" "Pre-flight render skipped: repository is not publicly accessible."
+		fi
 		;;
 	*)
 		failed=$((failed + 1))

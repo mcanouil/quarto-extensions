@@ -73,24 +73,52 @@ render_single_qmd() {
 	fi
 }
 
+# Whether a project puts _extensions in place itself, for example with a
+# pre-render copy. A link would collide with that copy. A comment does not count.
+# Arguments:
+#   $@ - Project files, which can be missing
+manages_extensions() {
+	[[ "$(sed -E 's/(^|[[:space:]])#.*$//' "$@" 2>/dev/null)" == *_extensions* ]]
+}
+
+# A project below the root of the repository does not see the _extensions of the
+# repository. Link the nearest one above it.
+repo_root="$(cd "${WORKDIR}/repo" && pwd -P)"
+if [[ ! -e _extensions ]] && [[ "$(pwd -P)" == "${repo_root}/"* ]] &&
+	! manages_extensions _quarto.yml _quarto.yaml; then
+	ancestor="$(pwd -P)"
+	while [[ "${ancestor}" != "${repo_root}" ]]; do
+		ancestor="$(dirname "${ancestor}")"
+		if [[ -d "${ancestor}/_extensions" ]]; then
+			ln -s "${ancestor}/_extensions" _extensions
+			break
+		fi
+	done
+fi
+
 # Extension dev repos keep _extensions at the repo root and symlink it into
 # example/test subprojects, where the link is typically gitignored. Recreate
 # those links so nested _quarto.yml projects resolve the extension when their
-# documents are rendered individually. Skip projects whose _quarto.yml already
-# references _extensions: they manage it themselves (e.g. a pre-render copy),
-# and a pre-created symlink would collide with that copy. docs/ is skipped
-# because a documentation website there is never rendered as part of a
-# repository that has other content; see the discovery below.
+# documents are rendered individually. docs/ is skipped because a documentation
+# website there is never rendered as part of a repository that has other
+# content; see the discovery below.
 root_ext="$(pwd)/_extensions"
 if [[ -d "${root_ext}" ]]; then
 	while IFS= read -r -d '' qy; do
 		proj_dir="$(dirname "${qy}")"
 		[[ "${proj_dir}" == "." ]] && continue
 		[[ -e "${proj_dir}/_extensions" ]] && continue
-		grep -q '_extensions' "${qy}" && continue
+		manages_extensions "${qy}" && continue
 		ln -s "${root_ext}" "${proj_dir}/_extensions"
 	done < <(find . \( -name _quarto.yml -o -name _quarto.yaml \) -not -path './_extensions/*' -not -path './docs/*' -print0)
 fi
+
+# List the documents outside the extension, separated by a null character.
+# Arguments:
+#   $@ - Extra conditions for find
+find_documents() {
+	find . -name '*.qmd' -not -path './_extensions/*' "$@" -print0
+}
 
 if [[ -f _quarto.yml ]] || [[ -f _quarto.yaml ]]; then
 	quarto_render "project" || exit 1
@@ -109,9 +137,15 @@ else
 	# failure the extension does not have. Keep it out of the discovery, unless
 	# the repository holds nothing else: rendering the site is still better than
 	# rendering nothing, which the loop below would report as a pass.
-	mapfile -d '' qmd_found < <(find . -name '*.qmd' -not -path './_extensions/*' -not -path './docs/*' -print0)
+	#
+	# tests/ at the root is left out too. Its documents are written for a test
+	# runner: some must fail, and others need files that the runner puts in place.
+	mapfile -d '' qmd_found < <(find_documents -not -path './docs/*' -not -path './tests/*')
 	if [[ "${#qmd_found[@]}" -eq 0 ]]; then
-		mapfile -d '' qmd_found < <(find . -name '*.qmd' -not -path './_extensions/*' -print0)
+		mapfile -d '' qmd_found < <(find_documents -not -path './docs/*')
+	fi
+	if [[ "${#qmd_found[@]}" -eq 0 ]]; then
+		mapfile -d '' qmd_found < <(find_documents)
 	fi
 	for qmd in "${qmd_found[@]}"; do
 		render_single_qmd "${qmd}"

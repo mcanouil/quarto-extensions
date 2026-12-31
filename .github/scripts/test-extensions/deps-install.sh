@@ -6,6 +6,25 @@ set -euo pipefail
 # Inputs (env): EXT_ID, LOG_DIR, R_LIBS_USER, RIG_CACHE_DIR, ALLOWLISTED (default false)
 # Inputs (cwd): render_dir contents (lock files, qmd files)
 
+# The documents that render-inner.sh renders. Only they decide which
+# dependencies are needed: a document that is not rendered must not fail the
+# entry. See render-inner.sh for the reasons to leave out docs/ and tests/.
+# A project at the root renders its own tests/, so they stay in the list.
+qmd_list=$(mktemp)
+trap 'rm -f "${qmd_list}"' EXIT
+find_documents() {
+	find . -type f -name '*.qmd' -not -path './_extensions/*' "$@" -print0 >"${qmd_list}"
+}
+if [[ ! -f _quarto.yml ]] && [[ ! -f _quarto.yaml ]]; then
+	find_documents -not -path './docs/*' -not -path './tests/*'
+fi
+if [[ ! -s "${qmd_list}" ]]; then
+	find_documents -not -path './docs/*'
+fi
+if [[ ! -s "${qmd_list}" ]]; then
+	find_documents
+fi
+
 detect_engines() {
 	local engines=""
 	if [[ -f _quarto.yml ]] || [[ -f _quarto.yaml ]]; then
@@ -18,7 +37,7 @@ detect_engines() {
 			if [[ -n "${file_engines}" ]]; then
 				engines=$(printf '%s\n%s' "${engines}" "${file_engines}")
 			fi
-		done < <(find . -name '*.qmd' -not -path './_extensions/*' -print0 2>/dev/null)
+		done <"${qmd_list}"
 		engines=$(echo "${engines}" | sort -u | sed '/^$/d')
 	fi
 	echo "${engines}"
@@ -217,17 +236,6 @@ install_from_lock() {
 		| select(.value.Source == "Repository" or .value.Source == "Bioconductor") | .key' "${scratch}/renv.lock") || return 1
 	install_packages "${names}"
 }
-
-# A documentation website under docs/ is a separate project that documents the
-# extension rather than exercising it, and render-inner.sh keeps it out of the
-# render surface. Its dependencies are therefore not needed, unless the
-# repository holds nothing else.
-qmd_list=$(mktemp)
-trap 'rm -f "${qmd_list}"' EXIT
-find . -type f -name '*.qmd' -not -path './_extensions/*' -not -path './docs/*' -print0 >"${qmd_list}"
-if [[ ! -s "${qmd_list}" ]]; then
-	find . -type f -name '*.qmd' -not -path './_extensions/*' -print0 >"${qmd_list}"
-fi
 
 # This step runs again after a failure, and rig cannot repair metadata that a
 # failed run left incomplete.

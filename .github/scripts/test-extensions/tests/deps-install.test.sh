@@ -234,4 +234,35 @@ lock failed-both "${LOCK}"
 run_deps failed-both STUB_IMPORT_FAILS=1 STUB_OFFLINE=1
 check 'a failed install by name stops the step' '1' "${RUN_STATUS}"
 
+# Print the documents whose engine the step reads, for a clone with the given
+# files.
+inspected() {
+	local dir="${WORK}/inspected" file
+	rm -rf "${dir}"
+	mkdir -p "${dir}/bin" "${dir}/repo" "${dir}/logs" "${dir}/rig"
+	cat >"${dir}/bin/quarto" <<-'STUB'
+		#!/usr/bin/env bash
+		echo "$2" >>"${INSPECT_LOG}"
+		echo '{"engines":["markdown"]}'
+	STUB
+	chmod +x "${dir}/bin/quarto"
+	for file in "$@"; do
+		mkdir -p "$(dirname "${dir}/repo/${file}")"
+		touch "${dir}/repo/${file}"
+	done
+	(
+		cd "${dir}/repo"
+		PATH="${dir}/bin:${WORK}/bin:${PATH}" INSPECT_LOG="${dir}/calls" STUB_DIR="${dir}" EXT_ID=o/a \
+			LOG_DIR="${dir}/logs" R_LIBS_USER="${dir}/lib" RIG_CACHE_DIR="${dir}/rig" \
+			bash "${HERE}/../deps-install.sh"
+	) >&2
+	sort "${dir}/calls" | paste -sd ' ' -
+}
+check 'only a document that is rendered gives its engine' './example.qmd' \
+	"$(inspected example.qmd tests/a.qmd docs/index.qmd _extensions/demo/template.qmd)"
+check 'tests/ gives its engine when there is nothing else' './tests/a.qmd' \
+	"$(inspected tests/a.qmd docs/index.qmd)"
+check 'docs/ gives its engine when there is nothing else' './docs/index.qmd' "$(inspected docs/index.qmd)"
+check 'a project gives its engines at once' '.' "$(inspected _quarto.yml index.qmd tests/a.qmd)"
+
 finish

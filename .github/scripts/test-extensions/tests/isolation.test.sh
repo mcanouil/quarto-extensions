@@ -297,4 +297,22 @@ check 'remove_tree removes a symlink' '0 no' "${status} $(exists "${WORK}/link")
 check 'remove_tree keeps the target of a symlink' 'yes read-only' \
 	"$(exists "${WORK}/target/file") $(if [[ -w "${WORK}/target" ]]; then echo "writable"; else echo "read-only"; fi)"
 
+# shellcheck disable=SC2016 # The container expands the payload.
+NEEDS_NEWER='
+	if [[ "${PHASE}" == "clone" ]]; then
+		mkdir -p "${STUB_WORKDIR}/repo/_extensions/demo"
+		[[ "${STUB_WORKDIR}" == */test-1 && -n "${SECOND_FAILS:-}" ]] && exit 1
+		[[ "${STUB_WORKDIR}" == */test-1 && -n "${SECOND_RUNS:-}" ]] && exit 0
+		echo "quarto-required: \">=1.12.1\"" >"${STUB_WORKDIR}/repo/_extensions/demo/_extension.yml"
+	fi'
+SECOND_RUNS=1 run_batch newer "${BATCH}" "${NEEDS_NEWER}"
+check 'an extension that needs a newer Quarto is skipped with the reason' \
+	'o/first|skip|quarto-version|requires Quarto >=1.12.1 o/second|pass||' "$(results)"
+check 'a skipped extension runs no container after the clone' '1' \
+	"$(jq -s '[.[] | select(.[0] == "run" and index("render-test-0"))] | length' "${RUN}/calls")"
+run_batch all-newer "${BATCH}" "${NEEDS_NEWER}"
+check 'a batch of version skips does not fail the job' '0' "${RUN_STATUS}"
+SECOND_FAILS=1 run_batch newer-and-failed "${BATCH}" "${NEEDS_NEWER}"
+check 'a version skip does not hide a batch without a render' '1' "${RUN_STATUS}"
+
 finish
