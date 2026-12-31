@@ -101,6 +101,7 @@ readonly FRAMEWORK_RUNNER="${FRAMEWORK_DIR}/_extensions/extension-test/run.lua"
 # format grows with the extension rather than with the catalogue.
 readonly FRAMEWORK_MAX_GENERATED=40
 readonly FRAMEWORK_TIMEOUT=600
+readonly RENDER_TIMEOUT=300
 
 # Whether any entry in this batch will call the framework at all.
 framework_required() {
@@ -390,12 +391,13 @@ render_extension() {
 			render_rc=0
 			local -a init_option=()
 			[[ "${QUARTO_CHANNEL}" != "q2" ]] || init_option=(--init)
-			docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" \
+			docker_run_render "${RENDER_TIMEOUT}" "${workdir}" "${log_dir}" "${render_dir}" \
 				"${init_option[@]}" \
 				-e EXT_TYPE="${ext_type}" \
 				-e EXT_ID="${id}" \
 				-e WORKDIR="${workdir}" \
 				-e QUARTO_CHANNEL="${QUARTO_CHANNEL}" \
+				-e RENDER_TIMEOUT="${RENDER_TIMEOUT}" \
 				<"${SCRIPT_DIR}/render-inner.sh" || render_rc=$?
 			if [[ "${QUARTO_CHANNEL}" == "q2" ]]; then
 				# Quarto 2 exits with 0 when an extension does not load, so its
