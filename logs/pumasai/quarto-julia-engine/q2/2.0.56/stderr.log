@@ -1,0 +1,23 @@
+Cloning into 'repo'...
+Render failed, retrying once...
+Execution failed in julia: Julia server returned error after receiving "run" command:
+
+Failed to run notebook: /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/docs/julia-engine/error/error.qmd
+
+The underlying Julia error was:
+
+EvaluationError: Encountered 1 error during evaluation
+
+Error 1 of 1
+@ /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/tests/docs/julia-engine/error/error.qmd:5
+intentional failure
+Stacktrace:
+ [1] [0m[1merror[22m[0m[1m([22m[90ms[39m::[0mString[0m[1m)[22m
+ [90m  @[39m [90mBase[39m [90m./[39m[90m[4merror.jl:44[24m[39m
+ [2] top-level scope
+ [90m  @[39m [90m~/repo/tests/docs/julia-engine/error/[39m[90m[4merror.qmd:6[24m[39m
+
+`_quarto.yml` does not declare a Quarto version
+engine extension `julia-engine` declares no static language claims
+engine extension `julia-engine` does not declare static claims
+engine extension `julia-engine` failed to load

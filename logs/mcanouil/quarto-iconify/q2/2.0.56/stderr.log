@@ -1,0 +1,24 @@
+Cloning into 'repo'...
+mediabag.fetch failed for https://api.iconify.design/fluent-emoji/no-such-icon-9999.svg?color=%23b22222: Network error: HTTP 404 Not Found for https://api.iconify.design/fluent-emoji/no-such-icon-9999.svg?color=%23b22222
+mediabag.fetch failed for https://api.iconify.design/fluent-emoji/also-missing.svg?color=%23b22222: Network error: HTTP 404 Not Found for https://api.iconify.design/fluent-emoji/also-missing.svg?color=%23b22222
+Analyzing imports in example.typ...
+Discovering imports in example.typ...
+Skipping @preview/fontawesome:0.5.0 (cached)
+Warning: [Q-11-1] [iconify] Could not retrieve icon "fluent-emoji:no-such-icon-9999" for Typst output; using fallback.
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:214:78 ]
+     │
+ 214 │ | `{{{< iconify fluent-emoji no-such-icon-9999 fallback="🤯" >}}}`          | {{< iconify fluent-emoji no-such-icon-9999 fallback="🤯" >}}          |
+     │                                                                               ─────────────────────────────┬──────────────────────────────  
+     │                                                                                                            ╰──────────────────────────────── [iconify] Could not retrieve icon "fluent-emoji:no-such-icon-9999" for Typst output; using fallback.
+─────╯
+• Raised by the `iconify` shortcode handler at `/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/_extensions/iconify/_vendor/quarto-lua-modules/logging.lua:32`
+
+Warning: [Q-11-1] [iconify] Could not retrieve icon "fluent-emoji:also-missing" for Typst output; using fallback.
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:215:79 ]
+     │
+ 215 │ | `{{{< iconify fluent-emoji also-missing fallback=":exploding-head:" >}}}` | {{< iconify fluent-emoji also-missing fallback=":exploding-head:" >}} |
+     │                                                                               ──────────────────────────────────┬──────────────────────────────────  
+     │                                                                                                                 ╰──────────────────────────────────── [iconify] Could not retrieve icon "fluent-emoji:also-missing" for Typst output; using fallback.
+─────╯
+• Raised by the `iconify` shortcode handler at `/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/_extensions/iconify/_vendor/quarto-lua-modules/logging.lua:32`
+

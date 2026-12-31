@@ -1,0 +1,13 @@
+Cloning into 'repo'...
+Render failed, retrying once...
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/demo.qmd","error":"Error: [Q-2-15] Unclosed Strong Underscore Emphasis\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/demo.qmd:60:24 ]\n    │\n 60 │ * [.animate__backInDown]{.animate__backInDown data-appear-parent=\"true\"}\n    │            ─┬          ┬  \n    │             ╰───────────── This is the opening '__' mark.\n    │                        │  \n    │                        ╰── I reached the end of the block before finding a closing '__' for the strong emphasis.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unclosed Strong Underscore Emphasis","code":"Q-2-15","problem":"I reached the end of the block before finding a closing '__' for the strong emphasis.","hints":[],"start_line":60,"start_column":24,"end_line":60,"end_column":25,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/demo.qmd","details":[{"kind":"info","content":"This is the opening '__' mark.","start_line":60,"start_column":12,"end_line":60,"end_column":14}],"rendered":"Error: [Q-2-15] Unclosed Strong Underscore Emphasis\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/demo.qmd:60:24 ]\n    │\n 60 │ * [.animate__backInDown]{.animate__backInDown data-appear-parent=\"true\"}\n    │            ─┬          ┬  \n    │             ╰───────────── This is the opening '__' mark.\n    │                        │  \n    │                        ╰── I reached the end of the block before finding a closing '__' for the strong emphasis.\n────╯\n"}]}
+`_quarto.yml` does not declare a Quarto version
+Warning: [Q-5-29] `css` refers to missing file 'style.css'
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:10 ]
+    │
+ 17 │     css: style.css
+    │          ────┬────  
+    │              ╰────── The declared stylesheet `style.css` does not exist, so it was not copied into the output. Every page linking it will request a file that is not there. The render continued without it.
+────╯
+ℹ Check the path in the `css` entry (it is resolved relative to the file that declares it), or add the missing stylesheet.
+

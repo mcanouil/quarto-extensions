@@ -1,0 +1,16 @@
+Cloning into 'repo'...
+Analyzing imports in template.typ...
+Discovering imports in template.typ...
+Downloading @preview/drafting:0.2.2...
+  -> /tmp/quarto-pipeline_4oN4V0/typst-packages/packages/preview/drafting/0.2.2
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/template.qmd:136:164 ]
+     │
+ 136 │ Text is displayed with a modest lightness (`luma(30)`) to reduce the harshness of the contrast between the type and the paper; links are displayed underline like  <www.example.com>.
+     │                                                                                                                                                                    ────────┬────────  
+     │                                                                                                                                                                            ╰────────── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+typst compile diagnostic

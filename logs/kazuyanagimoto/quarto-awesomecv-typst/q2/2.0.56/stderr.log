@@ -1,0 +1,72 @@
+Cloning into 'repo'...
+Reading dependencies from renv.lock
+Package repositories in rproj.toml:
+  bioc: off
+Imported R 4.6 and 27 dependencies from renv.lock into rproj.toml
+Created rproj.toml
+Created .Renviron
+Created .gitignore
+Created .rvenvlib/.gitignore
+Created .rvenvlib/rvenv
+Reading dependencies from rproj.toml
+Updating metadata of repository P3M
+Updating known vulnerabilities
+Downloading binary package metadata
+Solving dependencies for 5 targets
+Error: Cannot resolve dependencies for R 4.6.2 / x86_64-unknown-linux-gnu-ubuntu-24.04:
+  Package typstcv is not available in the configured repositories.
+Cannot lock the package versions of renv.lock. rproj.toml is ready, run `rig proj lock` to lock compatible versions instead, or import again with --no-lock-versions.
+Updating metadata of repository Bioconductor 3.23
+Updating metadata of repository BioCann
+Updating metadata of repository BioCexp
+Updating metadata of repository BioCworkflows
+Updating metadata of repository BioCbooks
+Updating known vulnerabilities
+Error: Could not find package 'typstcv' in the package repositories.
+Downloading binary package metadata
+Solving dependencies
+Solved dependencies
+1 of 1 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-4/cache/r-lib)
+Downloading 1 packages
+Downloaded: renv
+1 packages downloaded, 0 already cached
+Installing 1 packages.
+Installed renv 1.3.1
+Installed all 1 packages successfully
+Installed 1 package (/home/runner/work/quarto-extensions/quarto-extensions/test-4/cache/r-lib)
+Render failed, retrying once...
+Analyzing imports in _site/template.typ...
+Discovering imports in _site/template.typ...
+Downloading @preview/fontawesome:0.6.2...
+
+
+processing file: template-typstcv.rmarkdown
+  -> /tmp/quarto-pipeline_L02MIJ/typst-packages/packages/preview/fontawesome/0.6.2
+Error in `library()`:
+! there is no package called 'typstcv'
+Backtrace:
+    ▆
+ 1. └─base::library(typstcv)
+
+Quitting from template-typstcv.rmarkdown:198-202 [unnamed-chunk-1]
+Execution halted
+Missing package: typstcv
+typst compile exited with exit status: 1:
+error: file not found (searched at /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/_site/assets/icon/bi-house-fill.svg)
+    ┌─ _site/template.typ:373:15
+    │
+373 │     #box(image(icon_string))
+    │                ^^^^^^^^^^^
+
+  while calling `parse_icon_string` at _site/template.typ:555:16
+    parse_icon_string(contact.icon)
+  while calling `create-header-contacts` at _site/template.typ:575:5
+    create-header-contacts(contacts: contacts)
+  while calling `create-header-info` at _site/template.typ:621:4
+    create-header-info(…)
+  while calling `create-header` at _site/template.typ:769:2
+    create-header(…)
+
+
+`_quarto.yml` does not declare a Quarto version
+Search index is missing 2 pages not rendered in this run

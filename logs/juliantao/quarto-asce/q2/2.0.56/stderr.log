@@ -1,0 +1,30 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 11 packages in 241ms
+Downloading fonttools (6.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading pillow (6.8MiB)
+Downloading numpy (15.6MiB)
+ Downloaded kiwisolver
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded numpy
+Prepared 11 packages in 352ms
+Installed 11 packages in 807ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.6.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + tzdata==2026.6
+Render failed, retrying once...
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/asce-template.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/asce-template.qmd:280:13 ]\n     │\n 280 │ (Table \\ref{tbl-assembly}).\n     │             ──────┬─────  \n     │                   ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":280,"start_column":13,"end_line":280,"end_column":25,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/asce-template.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-12/repo/asce-template.qmd:280:13 ]\n     │\n 280 │ (Table \\ref{tbl-assembly}).\n     │             ──────┬─────  \n     │                   ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n"}]}

@@ -1,0 +1,75 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 13 packages in 230ms
+Downloading kiwisolver (1.4MiB)
+Downloading fonttools (6.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading pillow (6.8MiB)
+Downloading pandas (11.4MiB)
+Downloading numpy (15.6MiB)
+ Downloaded kiwisolver
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded numpy
+Prepared 13 packages in 331ms
+Installed 13 packages in 154ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.6.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + pillow==13.0.0
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + seaborn==0.13.2
+ + tzdata==2026.6
+Render failed, retrying once...
+
+
+processing file: index.rmarkdown
+
+
+processing file: qtabby-faq.rmarkdown
+Downloading cpython-3.13.15-linux-x86_64-gnu (download) (33.4MiB)
+ Downloaded cpython-3.13.15-linux-x86_64-gnu (download)
+Installed 1 package in 71ms
+Error in py_call_impl(callable, call_args$unnamed, call_args$named) : 
+  ModuleNotFoundError: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+
+Quitting from qtabby-faq.rmarkdown:252-257 [unnamed-chunk-1]
+Execution halted
+output file: index.knit.md
+
+
+
+processing file: qtabby-example.rmarkdown
+Downloading cpython-3.13.14-linux-x86_64-gnu (download) (33.2MiB)
+ Downloaded cpython-3.13.14-linux-x86_64-gnu (download)
+Installed 1 package in 64ms
+Error in py_call_impl(callable, call_args$unnamed, call_args$named) : 
+  ModuleNotFoundError: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+
+Quitting from qtabby-example.rmarkdown:517-528 [fig-python]
+Execution halted
+Lua filter error: runtime error: ...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:103: attempt to call a nil value (field 'Tab')
+stack traceback:
+	...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:103: in function <...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:78>
+Execution failed in knitr at lines 311-318: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+Execution failed in knitr at lines 78-82: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+`_quarto.yml` does not declare a Quarto version
+Search index is missing 3 pages not rendered in this run

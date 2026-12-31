@@ -1,0 +1,184 @@
+Cloning into 'repo'...
+Updating metadata of repository P3M
+Updating metadata of repository Bioconductor 3.23
+Updating metadata of repository BioCann
+Updating metadata of repository BioCexp
+Updating metadata of repository BioCworkflows
+Updating metadata of repository BioCbooks
+Updating known vulnerabilities
+Error: Could not find package 'InraeThemes' in the package repositories.
+Downloading binary package metadata
+Solving dependencies
+Solved dependencies
+67 of 67 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-10/cache/r-lib)
+Downloading 67 packages
+Downloaded: cpp11
+Downloaded: askpass
+Downloaded: lifecycle
+Downloaded: rappdirs
+Downloaded: mime
+Downloaded: fs
+Downloaded: cachem
+Downloaded: carrier
+Downloaded: crayon
+Downloaded: magrittr
+Downloaded: fastmap
+Downloaded: lobstr
+Downloaded: extrafont
+Downloaded: evaluate
+Downloaded: digest
+Downloaded: generics
+Downloaded: mirai
+Downloaded: base64enc
+Downloaded: pkgconfig
+Downloaded: prettyunits
+Downloaded: nanonext
+Downloaded: extrafontdb
+Downloaded: memoise
+Downloaded: glue
+Downloaded: R6
+Downloaded: fontBitstreamVera
+Downloaded: cli
+Downloaded: htmltools
+Downloaded: purrr
+Downloaded: Rttf2pt1
+Downloaded: gdtools
+Downloaded: ragg
+Downloaded: highr
+Downloaded: jquerylib
+Downloaded: jsonlite
+Downloaded: pillar
+Downloaded: rlang
+Downloaded: Rcpp
+Downloaded: sys
+Downloaded: knitr
+Downloaded: stringr
+Downloaded: tidyselect
+Downloaded: withr
+Downloaded: utf8
+Downloaded: textshaping
+Downloaded: tinytex
+Downloaded: uuid
+Downloaded: yaml
+Downloaded: xml2
+Downloaded: systemfonts
+Downloaded: fontquiver
+Downloaded: xfun
+Downloaded: tibble
+Downloaded: tidyr
+Downloaded: openssl
+Downloaded: dplyr
+Downloaded: fontawesome
+Downloaded: zip
+Downloaded: sass
+Downloaded: data.table
+Downloaded: rmarkdown
+Downloaded: vctrs
+Downloaded: fontLiberation
+Downloaded: flextable
+Downloaded: officer
+Downloaded: bslib
+Downloaded: stringi
+67 packages downloaded, 0 already cached
+Installing 67 packages.
+Installed fastmap 1.2.0
+Installed xfun 0.64
+Installed sys 3.4.3
+Installed magrittr 2.0.5
+Installed cli 3.6.6
+Installed crayon 1.5.3
+Installed nanonext 1.10.4
+Installed prettyunits 1.2.0
+Installed jsonlite 2.1.0
+Installed zip 3.0.2
+Installed uuid 1.2-2
+Installed mirai 2.7.4
+Installed data.table 1.18.6.1
+Installed tinytex 0.62
+Installed utf8 1.2.6
+Installed generics 0.1.4
+Installed rappdirs 0.3.4
+Installed highr 0.12
+Installed fs 2.1.0
+Installed yaml 2.3.12
+Installed glue 1.8.1
+Installed extrafontdb 1.1
+Installed base64enc 0.1-6
+Installed Rttf2pt1 1.3.14
+Installed evaluate 1.0.5
+Installed rlang 1.3.0
+Installed askpass 1.2.1
+Installed fontLiberation 0.1.0
+Installed stringi 1.8.9
+Installed cpp11 0.5.5
+Installed xml2 1.6.0
+Installed lifecycle 1.0.5
+Installed withr 3.0.3
+Installed openssl 3.0.0
+Installed cachem 1.1.0
+Installed extrafont 0.20
+Installed lobstr 1.2.2
+Installed mime 0.13
+Installed systemfonts 1.3.6
+Installed fontBitstreamVera 0.1.1
+Installed vctrs 0.7.4
+Installed memoise 2.0.1
+Installed R6 2.6.1
+Installed knitr 1.53
+Installed textshaping 1.1.0
+Installed fontquiver 0.2.1
+Installed carrier 0.4.0
+Installed stringr 1.6.0
+Installed digest 0.6.39
+Installed pillar 1.11.1
+Installed ragg 1.6.0
+Installed tidyselect 1.2.1
+Installed pkgconfig 2.0.3
+Installed purrr 1.3.0
+Installed tibble 3.3.1
+Installed htmltools 0.5.9
+Installed dplyr 1.2.1
+Installed Rcpp 1.1.2
+Installed sass 0.5.0
+Installed gdtools 0.6.1
+Installed fontawesome 0.5.3
+Installed jquerylib 0.1.4
+Installed tidyr 1.3.2
+Installed officer 0.7.9
+Installed bslib 0.12.0
+Installed rmarkdown 2.33
+Installed flextable 0.10.5
+Installed all 67 packages successfully
+Installed 67 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-10/cache/r-lib)
+Render failed, retrying once...
+Multiple formats in one render are not yet supported
+
+
+processing file: index.rmarkdown
+
+
+processing file: template_html.rmarkdown
+Error in `library()`:
+! there is no package called 'InraeThemes'
+Backtrace:
+    x
+ 1. \-base::library(InraeThemes)
+Error in `library()`:
+! there is no package called 'InraeThemes'
+Backtrace:
+    x
+ 1. \-base::library(InraeThemes)
+
+Quitting from template_html.rmarkdown:222-242 [unnamed-chunk-1]
+Execution halted
+
+Quitting from index.rmarkdown:234-254 [unnamed-chunk-1]
+Execution halted
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd","error":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd:74:1 ]\n    │\n 74 │ ╭─▶ +-----------+-----------+--------------------+\n 75 │ │   | Fruit     | Price     | Advantages         |\n 76 │ │   +===========+===========+====================+\n 77 │ │   | Bananas   | $1.34     | - built-in wrapper |\n 78 │ │   |           |           | - bright color     |\n 79 │ │   +-----------+-----------+--------------------+\n 80 │ │   | Oranges   | $2.10     | - cures scurvy     |\n 81 │ │   |           |           | - tasty            |\n 82 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n\nWarning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd:84:1 ]\n    │\n 84 │ : Sample grid table.\n    │ ──────────┬──────────  \n    │           ╰──────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Grid tables are not supported","code":"Q-2-39","problem":"Grid tables aren't supported. Use a list table instead.","hints":[],"start_line":74,"start_column":1,"end_line":82,"end_column":47,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd","details":[{"kind":"error","content":"","start_line":75,"start_column":1,"end_line":75,"end_column":47},{"kind":"error","content":"","start_line":76,"start_column":1,"end_line":76,"end_column":47},{"kind":"error","content":"","start_line":77,"start_column":1,"end_line":77,"end_column":47},{"kind":"error","content":"","start_line":78,"start_column":1,"end_line":78,"end_column":47},{"kind":"error","content":"","start_line":79,"start_column":1,"end_line":79,"end_column":47},{"kind":"error","content":"","start_line":80,"start_column":1,"end_line":80,"end_column":47},{"kind":"error","content":"","start_line":81,"start_column":1,"end_line":81,"end_column":47}],"rendered":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd:74:1 ]\n    │\n 74 │ ╭─▶ +-----------+-----------+--------------------+\n 75 │ │   | Fruit     | Price     | Advantages         |\n 76 │ │   +===========+===========+====================+\n 77 │ │   | Bananas   | $1.34     | - built-in wrapper |\n 78 │ │   |           |           | - bright color     |\n 79 │ │   +-----------+-----------+--------------------+\n 80 │ │   | Oranges   | $2.10     | - cures scurvy     |\n 81 │ │   |           |           | - tasty            |\n 82 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)","code":"Q-0-99","hints":[],"start_line":84,"start_column":1,"end_line":85,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd","details":[],"rendered":"Warning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_beamer.qmd:84:1 ]\n    │\n 84 │ : Sample grid table.\n    │ ──────────┬──────────  \n    │           ╰──────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_pdf.qmd","error":"Error: [Q-2-36] Old-style knitr chunk options are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_pdf.qmd:32:1 ]\n    │\n 32 │ ```{r setup}\n    │ ──────┬─────  \n    │       ╰─────── Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Old-style knitr chunk options are not supported","code":"Q-2-36","problem":"Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.","hints":[],"start_line":32,"start_column":1,"end_line":32,"end_column":13,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_pdf.qmd","details":[],"rendered":"Error: [Q-2-36] Old-style knitr chunk options are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_pdf.qmd:32:1 ]\n    │\n 32 │ ```{r setup}\n    │ ──────┬─────  \n    │       ╰─────── Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd","error":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd:75:1 ]\n    │\n 75 │ ╭─▶ +-----------+-----------+--------------------+\n 76 │ │   | Fruit     | Price     | Advantages         |\n 77 │ │   +===========+===========+====================+\n 78 │ │   | Bananas   | $1.34     | - built-in wrapper |\n 79 │ │   |           |           | - bright color     |\n 80 │ │   +-----------+-----------+--------------------+\n 81 │ │   | Oranges   | $2.10     | - cures scurvy     |\n 82 │ │   |           |           | - tasty            |\n 83 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n\nWarning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd:85:1 ]\n    │\n 85 │ : Sample grid table.\n    │ ──────────┬──────────  \n    │           ╰──────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Grid tables are not supported","code":"Q-2-39","problem":"Grid tables aren't supported. Use a list table instead.","hints":[],"start_line":75,"start_column":1,"end_line":83,"end_column":47,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd","details":[{"kind":"error","content":"","start_line":76,"start_column":1,"end_line":76,"end_column":47},{"kind":"error","content":"","start_line":77,"start_column":1,"end_line":77,"end_column":47},{"kind":"error","content":"","start_line":78,"start_column":1,"end_line":78,"end_column":47},{"kind":"error","content":"","start_line":79,"start_column":1,"end_line":79,"end_column":47},{"kind":"error","content":"","start_line":80,"start_column":1,"end_line":80,"end_column":47},{"kind":"error","content":"","start_line":81,"start_column":1,"end_line":81,"end_column":47},{"kind":"error","content":"","start_line":82,"start_column":1,"end_line":82,"end_column":47}],"rendered":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd:75:1 ]\n    │\n 75 │ ╭─▶ +-----------+-----------+--------------------+\n 76 │ │   | Fruit     | Price     | Advantages         |\n 77 │ │   +===========+===========+====================+\n 78 │ │   | Bananas   | $1.34     | - built-in wrapper |\n 79 │ │   |           |           | - bright color     |\n 80 │ │   +-----------+-----------+--------------------+\n 81 │ │   | Oranges   | $2.10     | - cures scurvy     |\n 82 │ │   |           |           | - tasty            |\n 83 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)","code":"Q-0-99","hints":[],"start_line":85,"start_column":1,"end_line":86,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd","details":[],"rendered":"Warning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_powerpoint.qmd:85:1 ]\n    │\n 85 │ : Sample grid table.\n    │ ──────────┬──────────  \n    │           ╰──────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd","error":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd:86:1 ]\n    │\n 86 │ ╭─▶ +-----------+-----------+--------------------+\n 87 │ │   | Fruit     | Price     | Advantages         |\n 88 │ │   +===========+===========+====================+\n 89 │ │   | Bananas   | $1.34     | - built-in         |\n 90 │ │   |           |           | - bright color     |\n 91 │ │   +-----------+-----------+--------------------+\n 92 │ │   | Oranges   | $2.10     | - cures            |\n 93 │ │   |           |           | - tasty            |\n 94 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n\nWarning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd:96:1 ]\n    │\n 96 │ : Sample grid table.\n    │ ──────────┬─────────  \n    │           ╰─────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Grid tables are not supported","code":"Q-2-39","problem":"Grid tables aren't supported. Use a list table instead.","hints":[],"start_line":86,"start_column":1,"end_line":94,"end_column":47,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd","details":[{"kind":"error","content":"","start_line":87,"start_column":1,"end_line":87,"end_column":47},{"kind":"error","content":"","start_line":88,"start_column":1,"end_line":88,"end_column":47},{"kind":"error","content":"","start_line":89,"start_column":1,"end_line":89,"end_column":47},{"kind":"error","content":"","start_line":90,"start_column":1,"end_line":90,"end_column":47},{"kind":"error","content":"","start_line":91,"start_column":1,"end_line":91,"end_column":47},{"kind":"error","content":"","start_line":92,"start_column":1,"end_line":92,"end_column":47},{"kind":"error","content":"","start_line":93,"start_column":1,"end_line":93,"end_column":47}],"rendered":"Error: [Q-2-39] Grid tables are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd:86:1 ]\n    │\n 86 │ ╭─▶ +-----------+-----------+--------------------+\n 87 │ │   | Fruit     | Price     | Advantages         |\n 88 │ │   +===========+===========+====================+\n 89 │ │   | Bananas   | $1.34     | - built-in         |\n 90 │ │   |           |           | - bright color     |\n 91 │ │   +-----------+-----------+--------------------+\n 92 │ │   | Oranges   | $2.10     | - cures            |\n 93 │ │   |           |           | - tasty            |\n 94 │ ├─▶ +-----------+-----------+--------------------+\n    │ │                                                    \n    │ ╰──────────────────────────────────────────────────── Grid tables aren't supported. Use a list table instead.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)","code":"Q-0-99","hints":[],"start_line":96,"start_column":1,"end_line":96,"end_column":21,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd","details":[],"rendered":"Warning: [Q-0-99] Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_revealjs.qmd:96:1 ]\n    │\n 96 │ : Sample grid table.\n    │ ──────────┬─────────  \n    │           ╰─────────── Caption found without a preceding table (at crates/pampa/src/utils/diagnostic_collector.rs:54)\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd","error":"Error: [Q-2-36] Old-style knitr chunk options are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd:38:1 ]\n    │\n 38 │ ```{r plot-n-lights}\n    │ ──────────┬─────────  \n    │           ╰─────────── Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.\n────╯\n\nError: [Q-2-56] Key-value Pair Before Identifier in Attribute\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd:102:54 ]\n     │\n 102 │ ![A photo](field.jpg){width=\"50%\" fig-align=\"center\" #fig-photo}\n     │                                  ─────────┬───────── ─────┬────  \n     │                                           ╰────────────────────── This key-value pair cannot appear before the identifier.\n     │                                                           │      \n     │                                                           ╰────── This identifier appears after a key-value pair.\n─────╯\nℹ Reorder the attributes as `{#fig-photo width=\"50%\" fig-align=\"center\"}`: the identifier comes first, then classes, then key-value pairs.\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Old-style knitr chunk options are not supported","code":"Q-2-36","problem":"Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.","hints":[],"start_line":38,"start_column":1,"end_line":38,"end_column":21,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd","details":[],"rendered":"Error: [Q-2-36] Old-style knitr chunk options are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd:38:1 ]\n    │\n 38 │ ```{r plot-n-lights}\n    │ ──────────┬─────────  \n    │           ╰─────────── Quarto Markdown does not support knitr-style chunk options in the header. Move options into the body using `#| key: value` syntax, or use the Pandoc class form `{.r ...}` instead of `{r ...}`.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Key-value Pair Before Identifier in Attribute","code":"Q-2-56","problem":"This identifier appears after a key-value pair.","hints":["Reorder the attributes as `{#fig-photo width=\"50%\" fig-align=\"center\"}`: the identifier comes first, then classes, then key-value pairs."],"start_line":102,"start_column":54,"end_line":102,"end_column":64,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd","details":[{"kind":"info","content":"This key-value pair cannot appear before the identifier.","start_line":102,"start_column":34,"end_line":102,"end_column":53}],"rendered":"Error: [Q-2-56] Key-value Pair Before Identifier in Attribute\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template_word.qmd:102:54 ]\n     │\n 102 │ ![A photo](field.jpg){width=\"50%\" fig-align=\"center\" #fig-photo}\n     │                                  ─────────┬───────── ─────┬────  \n     │                                           ╰────────────────────── This key-value pair cannot appear before the identifier.\n     │                                                           │      \n     │                                                           ╰────── This identifier appears after a key-value pair.\n─────╯\nℹ Reorder the attributes as `{#fig-photo width=\"50%\" fig-align=\"center\"}`: the identifier comes first, then classes, then key-value pairs.\n"}]}
+Missing package: InraeThemes
+Missing package: InraeThemes
+`_quarto.yml` does not declare a Quarto version
