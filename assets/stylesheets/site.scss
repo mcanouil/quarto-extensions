@@ -284,6 +284,34 @@ a.version-pill:focus-visible {
   font-weight: 400;
 }
 
+// Equal sides keep the icons in the centre of the card. On a card too narrow for
+// that, each item keeps its text on one line and the icons move off centre.
+.card-footer-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  white-space: nowrap;
+
+  > span {
+    flex: 1 0 0;
+  }
+
+  > :last-child {
+    text-align: right;
+  }
+}
+
+// The clock gives up its space on a small card, so that the row stays on one line.
+.extension-card .card-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 14.5rem) {
+  .card-footer-info .bi-clock {
+    display: none;
+  }
+}
+
 // ===========================================================================
 // LIST VIEW
 // ===========================================================================
@@ -410,9 +438,8 @@ a.version-pill:focus-visible {
 }
 
 .basics-btn {
-  gap: 0.5rem;
+  gap: 0.25rem;
   min-height: 24px;
-  margin-left: -0.25rem;
 }
 
 .basics-present {
