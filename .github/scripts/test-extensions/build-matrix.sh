@@ -7,14 +7,17 @@ set -euo pipefail
 #               UNTESTED_WINDOW_DAYS (how recently the extension was listed,
 #               default 7, 0 for no window), GITHUB_REPOSITORY
 # Inputs (env, debug only): REPO_OWNER (filters to same-owner extensions)
-# Inputs (files, failing-only and untested-only): test-results.json, written and
+# Inputs (env, optional): CHANNELS (release, prerelease or q2, separated by
+#               spaces, default "release prerelease"), RESULTS_FILE (default
+#               test-results.json)
+# Inputs (files, failing-only and untested-only): RESULTS_FILE, written and
 #               checked by fetch-results.sh
 # Outputs (to GITHUB_OUTPUT): matrix, skipped, render_count
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=retry.sh
+# shellcheck source=SCRIPTDIR/retry.sh
 source "${SCRIPT_DIR}/retry.sh"
-# shellcheck source=classify-extension.sh
+# shellcheck source=SCRIPTDIR/classify-extension.sh
 source "${SCRIPT_DIR}/classify-extension.sh"
 
 if [[ ! "${DEBUG}" =~ ^(true|false)$ ]]; then
@@ -56,6 +59,21 @@ if [[ "${UNTESTED_ONLY}" == "true" ]] && [[ "${UNTESTED_WINDOW_DAYS}" -gt 0 ]] &
   exit 1
 fi
 
+RESULTS_FILE="${RESULTS_FILE:-test-results.json}"
+
+read -r -a channels <<<"${CHANNELS:-release prerelease}"
+if [[ "${#channels[@]}" -eq 0 ]]; then
+  echo "::error::CHANNELS holds no channel. Expected 'release', 'prerelease' or 'q2'."
+  exit 1
+fi
+for channel in "${channels[@]}"; do
+  if [[ ! "${channel}" =~ ^(release|prerelease|q2)$ ]]; then
+    echo "::error::Invalid channel: '${channel}'. Expected 'release', 'prerelease' or 'q2'."
+    exit 1
+  fi
+done
+channels_json=$(jq -nc '$ARGS.positional' --args "${channels[@]}")
+
 # Entries added to the extension list in the last window, one per line. An
 # extension that cannot be rendered never gets a stored result, so without this
 # window it would be selected by every run for ever.
@@ -84,7 +102,7 @@ if [[ "${UNTESTED_ONLY}" == "true" ]]; then
   # Filtering here, before the repository trees are fetched, keeps the tree
   # requests to the extensions that need a first result.
   # --slurpfile keeps the stored results off the jq command line, hence $tr[0].
-  extensions_json=$(jq -c --slurpfile tr test-results.json '
+  extensions_json=$(jq -c --slurpfile tr "${RESULTS_FILE}" '
     with_entries(.key as $id | select($tr[0] | has($id) | not))
   ' <<<"${extensions_json}")
   untested_total=$(jq 'length' <<<"${extensions_json}")
@@ -106,7 +124,7 @@ if [[ "${UNTESTED_ONLY}" == "true" ]]; then
     untested_total=$(jq 'length' <<<"${extensions_json}")
   fi
 
-  # A reset test-results.json makes every extension untested. The cap keeps that
+  # A reset results file makes every extension untested. The cap keeps that
   # from launching a full run on a path that reuses the images as they stand; the
   # rest are taken by the following runs.
   if [[ "${untested_total}" -gt "${MAX_UNTESTED}" ]]; then
@@ -235,8 +253,9 @@ fi
 entries=$(jq -nc --argjson a "${entries_phase_a}" --argjson b "${phase_b_entries}" '$a + $b')
 
 image_meta_map=$(jq -nc '{}')
-for channel in release prerelease; do
-  image_tag="ghcr.io/mcanouil/quarto-extensions:${channel}"
+for channel in "${channels[@]}"; do
+  # Quarto 2 has no image. Its batches add the binary to the release image.
+  image_tag="ghcr.io/mcanouil/quarto-extensions:${channel/#q2/release}"
 
   # Read the digest from the registry manifest. The render jobs pull the image
   # themselves, so downloading it here to inspect it would move gigabytes for
@@ -261,9 +280,8 @@ for channel in release prerelease; do
     '. + {($ch): {image_ref: $ref}}')
 done
 
-if ! echo "${image_meta_map}" | jq -e '
-  (.release.image_ref | type == "string")
-  and (.prerelease.image_ref | type == "string")
+if ! echo "${image_meta_map}" | jq -e --argjson channels "${channels_json}" '
+  . as $meta | $channels | all($meta[.].image_ref | type == "string")
 ' >/dev/null 2>&1; then
   echo "::error::Image metadata is incomplete."
   exit 1
@@ -279,21 +297,26 @@ fi
 total=$(echo "${entries}" | jq 'length')
 echo "Total extensions to test: ${total}"
 
-# Map entries to channels. Default: every extension in both channels.
+# Map entries to channels. Default: every extension in each channel.
 # Failing-only: per channel, keep extensions whose latest tested version failed,
 # or that have no stored result for that channel (never tested).
-entries_by_channel=$(jq -nc --argjson e "${entries}" '{release: $e, prerelease: $e}')
-count=$((total * 2))
+# Quarto 2 only renders. The other test modes need features of Quarto 1.
+entries_by_channel=$(jq -c --argjson channels "${channels_json}" '
+  . as $entries
+  | $channels
+  | map({(.): (if . == "q2" then ($entries | map(.test_mode = "render-only")) else $entries end)})
+  | add
+' <<<"${entries}")
 # Untested-only leaves nothing for failing-only to select: every survivor has no
 # stored result, so the per-channel filter would keep them all and the log line
 # would claim a selection that did not happen.
 if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
   entries_file=$(mktemp)
-  printf '%s' "${entries}" >"${entries_file}"
+  printf '%s' "${entries_by_channel}" >"${entries_file}"
   # Pass large JSON via files (--slurpfile) rather than --argjson so the entry
   # list and test history do not overflow ARG_MAX on the jq command line.
   # --slurpfile wraps each file's content in an array, hence $e[0] and $tr[0].
-  entries_by_channel=$(jq -nc --slurpfile e "${entries_file}" --slurpfile tr test-results.json '
+  entries_by_channel=$(jq -nc --slurpfile e "${entries_file}" --slurpfile tr "${RESULTS_FILE}" '
     def core(v): (v // "" | split("+")[0] | split("-")[0]
       | split(".") | map((tonumber? // 0)) | . + [0, 0, 0, 0] | .[0:4]);
     def suffix(v): (v // "" | split("+")[0] | split("-")[1:] | join("-"));
@@ -313,30 +336,26 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
                 if . == null or newer($r.quarto_version; .quarto_version)
                 then $r else . end) | .status == "fail")
         end;
-    $e[0] as $entries
-    | $tr[0] as $results
-    | {
-        release: [$entries[] | select(selected($results; .id; "release"))],
-        prerelease: [$entries[] | select(selected($results; .id; "prerelease"))]
-      }
+    $tr[0] as $results
+    | $e[0]
+    | with_entries(.key as $ch | .value |= map(select(selected($results; .id; $ch))))
   ')
   rm -f "${entries_file}"
-  rel_count=$(echo "${entries_by_channel}" | jq '.release | length')
-  pre_count=$(echo "${entries_by_channel}" | jq '.prerelease | length')
-  echo "Failing-only selection: release=${rel_count}, prerelease=${pre_count}"
-  count=$((rel_count + pre_count))
+  echo "Failing-only selection: $(jq -r 'to_entries | map("\(.key)=\(.value | length)") | join(", ")' <<<"${entries_by_channel}")"
 fi
+count=$(jq 'map(length) | add' <<<"${entries_by_channel}")
 
-# Renders to run across both channels. The workflow skips the render and
+# Renders to run across the channels. The workflow skips the render and
 # publication jobs when this is zero.
 echo "Renders to run: ${count}"
 
-matrix=$(echo "${entries_by_channel}" | jq -c --argjson n "${BATCH_SIZE}" --argjson meta "${image_meta_map}" '
+matrix=$(echo "${entries_by_channel}" | jq -c --argjson n "${BATCH_SIZE}" --argjson meta "${image_meta_map}" \
+  --argjson channels "${channels_json}" '
   def pad3: tostring | if length < 3 then ("000" + .)[-3:] else . end;
   . as $byc
   | {
       include: (
-        ["release", "prerelease"]
+        $channels
         | map(
             . as $ch
             | ($byc[$ch] // []) as $list

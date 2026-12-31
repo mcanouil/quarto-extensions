@@ -16,7 +16,7 @@ mkdir -p "${WORK}/bin"
 # gives the file, and the default media type gives an empty "content".
 cat >"${WORK}/bin/gh" <<'STUB'
 #!/usr/bin/env bash
-echo call >>"${STUB_CALLS}"
+echo "call $*" >>"${STUB_CALLS}"
 case "${STUB_MODE}" in
 missing)
 	echo 'gh: Not Found (HTTP 404)' >&2
@@ -51,6 +51,15 @@ fetch() {
 
 check 'a stored file is read' '0' "$(fetch file '{"o/a":{"results":[]}}')"
 check 'the content is the stored file' '{"o/a":{"results":[]}}' "$(cat "${WORK}/out.json")"
+
+check 'the default file is test-results.json' '1' \
+	"$(grep -cF 'contents/test-results.json?ref=quarto-tests' "${WORK}/calls")"
+
+check 'another results file is read' '0' "$(RESULTS_FILE=q2-results.json fetch file '{}')"
+check 'the request names the results file' '1' \
+	"$(grep -cF 'contents/q2-results.json?ref=quarto-tests' "${WORK}/calls")"
+check 'a server error on another results file stops the run' '1' "$(RESULTS_FILE=q2-results.json fetch error)"
+check 'the error names the results file' '1' "$(grep -c '^::error.*q2-results.json' "${WORK}/log")"
 
 check 'no stored file is not an error' '0' "$(fetch missing)"
 check 'no stored file gives an empty object' '{}' "$(cat "${WORK}/out.json")"

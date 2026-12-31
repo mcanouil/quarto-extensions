@@ -30,13 +30,18 @@ chmod +x "${WORK}/bin/docker" "${WORK}/bin/timeout"
 
 # Clone the given extensions-batch.json, and print the exit status, then each
 # manifest entry as id|clone_status, then each ::error:: line the script logged.
+# Arguments:
+#   $1 - Content of extensions-batch.json
+#   $2 - Channel (default: release)
+#   $3 - Quarto 2 version (default: empty)
 run_clone() {
 	local run="${WORK}/run-$((passed + failed))" status=0
 	mkdir -p "${run}"
 	printf '%s' "$1" >"${run}/extensions-batch.json"
 	(
 		cd "${run}"
-		PATH="${WORK}/bin:${PATH}" QUARTO_CHANNEL=release GITHUB_WORKSPACE="${run}" \
+		PATH="${WORK}/bin:${PATH}" QUARTO_CHANNEL="${2:-release}" Q2_VERSION="${3:-}" \
+			GITHUB_WORKSPACE="${run}" \
 			bash "${HERE}/../clone-extensions.sh" >"${run}/log" 2>&1
 	) || status=$?
 	printf '%s' "${status}"
@@ -44,6 +49,9 @@ run_clone() {
 		jq -r '.[] | " \(.id)|\(.clone_status)"' "${run}/clone-manifest.json" | tr -d '\n'
 	fi
 	sed -n 's/^::error::/ /p' "${run}/log" | tr -d '\n'
+	if [[ -n "${2:-}" && -f "${run}/quarto-version.txt" ]]; then
+		printf ' version=%s' "$(cat "${run}/quarto-version.txt")"
+	fi
 }
 
 check 'a valid entry clones' '0 o/r|pass' \
@@ -54,5 +62,11 @@ check 'an entry with an empty id stops the batch' '1 Missing required entry fiel
 	"$(run_clone '[{"id":"","type":"document","project_path":"docs"}]')"
 check 'a value that starts with a hyphen is recorded, not read as an option' '0 o/r|fail' \
 	"$(run_clone '[{"id":"o/r","type":"-n"}]')"
+check 'the q2 channel takes its version from Q2_VERSION' '0 o/r|pass version=2.0.56' \
+	"$(run_clone '[{"id":"o/r","type":"document"}]' q2 2.0.56)"
+check 'the q2 channel without a version stops the batch' "1 Invalid Quarto 2 version ''." \
+	"$(run_clone '[{"id":"o/r","type":"document"}]' q2)"
+check 'the q2 channel with a malformed version stops the batch' "1 Invalid Quarto 2 version '2.0.56/..'." \
+	"$(run_clone '[{"id":"o/r","type":"document"}]' q2 2.0.56/..)"
 
 finish

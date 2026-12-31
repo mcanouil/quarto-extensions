@@ -11,13 +11,48 @@ source "${HERE}/../../quarto-wizard/tests/helpers.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "${WORK}"' EXIT
 
-# The script commits and pushes. The stub takes the place of git, so nothing
-# leaves the work directory.
-mkdir -p "${WORK}/bin" "${WORK}/run/artefacts/results-batch-000-release"
-printf '#!/usr/bin/env bash\nexit 0\n' >"${WORK}/bin/git"
-chmod +x "${WORK}/bin/git"
+# The script commits and pushes. The stubs take the place of git and sleep, so
+# nothing leaves the work directory. The push fails as many times as
+# STUB_PUSH_FAILURES says.
+mkdir -p "${WORK}/bin"
+cat >"${WORK}/bin/git" <<'STUB'
+#!/usr/bin/env bash
+echo "$*" >>"${STUB_CALLS}"
+case "$1" in
+diff) exit 1 ;;
+push) (($(grep -c '^push ' "${STUB_CALLS}") > ${STUB_PUSH_FAILURES:-0})) ;;
+esac
+STUB
+printf '#!/usr/bin/env bash\nexit 0\n' >"${WORK}/bin/sleep"
+chmod +x "${WORK}/bin/git" "${WORK}/bin/sleep"
 
-jq -n '
+# publish <name> <channels> <results file> <artefact JSON>
+# An empty value for the channels or the results file gives the default.
+publish() {
+	RUN="${WORK}/$1"
+	SUMMARY="${RUN}/summary"
+	CALLS="${RUN}/calls"
+	mkdir -p "${RUN}/artefacts/results-batch-000"
+	echo '{}' >"${RUN}/test-results.json"
+	printf '%s' "$4" >"${RUN}/artefacts/results-batch-000/results.json"
+	status=0
+	(
+		cd "${RUN}"
+		PATH="${WORK}/bin:${PATH}" STUB_CALLS="${CALLS}" CHANNELS="$2" RESULTS_FILE="$3" \
+			GITHUB_REPOSITORY=o/r GITHUB_STEP_SUMMARY="${SUMMARY}" \
+			bash "${HERE}/../publish-results.sh" >"${RUN}/log" 2>&1
+	) || status=$?
+}
+
+line() {
+	grep -F -- "$1" "${SUMMARY}" || echo "no line"
+}
+
+count_of() {
+	grep -c "^$1 " "${CALLS}" || true
+}
+
+default_results=$(jq -n '
 	def result(id; channel; version; status; stage; reason): {
 		id: id, type: "example", status: status, log: "logs/\(id)",
 		quarto_version: version, quarto_channel: channel, stage: stage, failure_reason: reason
@@ -32,17 +67,9 @@ jq -n '
 		prerelease("o/private"; "skip"; "clone"; "repository-inaccessible"),
 		release("o/good"; "pass"; ""; ""), prerelease("o/good"; "pass"; ""; ""),
 		release("o/bad"; "fail"; "render"; "exit 1"), prerelease("o/bad"; "pass"; ""; "")
-	]' >"${WORK}/run/artefacts/results-batch-000-release/results.json"
-
-(
-	cd "${WORK}/run"
-	PATH="${WORK}/bin:${PATH}" GITHUB_REPOSITORY=o/r GITHUB_STEP_SUMMARY="${WORK}/summary" \
-		bash "${HERE}/../publish-results.sh" >"${WORK}/log" 2>&1
-) || cat "${WORK}/log"
-
-line() {
-	grep -F -- "$1" "${WORK}/summary" || echo "no line"
-}
+	]')
+publish default '' '' "${default_results}"
+[[ "${status}" == 0 ]] || cat "${RUN}/log"
 
 check 'every extension is in the total' '- **Extensions tested:** 5' "$(line 'Extensions tested')"
 check 'a pass and a skip count as a pass' '- **Pass:** 2' "$(line '**Pass:**')"
@@ -56,6 +83,38 @@ check 'the table shows the reason of a version skip' \
 	"$(line '| o/newer |')"
 check 'the table keeps an inaccessible repository as it was' '| o/private | ⏭️ | ⏭️ |' "$(line '| o/private |')"
 check 'the published result keeps the reason' 'skip quarto-version requires Quarto >=1.12.1' \
-	"$(jq -r '."o/newer".results[] | select(.quarto_channel == "release") | "\(.status) \(.stage) \(.failure_reason)"' "${WORK}/run/test-results.json")"
+	"$(jq -r '."o/newer".results[] | select(.quarto_channel == "release") | "\(.status) \(.stage) \(.failure_reason)"' "${RUN}/test-results.json")"
+check 'the default summary has one column for each channel' \
+	'| Extension | Release (1.11.10) | Pre-release (1.12.4) |' "$(line '| Extension |')"
+check 'the default summary has no code section' 'no line' "$(line 'codes that do not block')"
+
+q2_results=$(jq -n '
+	def result(id; status): {
+		id: id, type: "example", status: status, log: "logs/\(id)",
+		quarto_version: "2.0.56", quarto_channel: "q2"
+	};
+	[
+		result("o/good"; "pass"),
+		result("o/bad"; "fail") + {codes: ["Q-13-4", "not a code `x`"]}
+	]')
+publish q2 q2 q2-results.json "${q2_results}"
+
+check 'q2 results go to their own file' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
+check 'the Quarto 1 results do not change' '{}' "$(cat "${RUN}/test-results.json")"
+check 'the q2 results file is staged' 'add q2-results.json' "$(grep '^add .*json' "${CALLS}")"
+check 'the old q2 logs are removed' 'ls-files logs/*/*/q2/2.0.56/*' "$(grep '^ls-files' "${CALLS}")"
+check 'the summary has one column for q2' '| Extension | Quarto 2 (2.0.56) |' "$(line '| Extension |')"
+check 'the q2 row links to the q2 log' \
+	'| o/good | [✅](https://github.com/o/r/tree/quarto-tests/logs/o/good/q2/2.0.56) |' "$(line '| o/good |')"
+# shellcheck disable=SC2016 # The backticks are literal Markdown.
+check 'the summary lists the codes' '- `Q-13-4`: 1' "$(line 'Q-13-4')"
+check 'only a code reaches the summary' 'no line' "$(line 'not a code')"
+check 'the codes are not stored' 'null' "$(jq -c '."o/bad".results[0].codes' "${RUN}/q2-results.json")"
+
+STUB_PUSH_FAILURES=1 publish refused-once q2 q2-results.json "${q2_results}"
+check 'a refused push is tried again after a rebase' '0 2 1' "${status} $(count_of push) $(count_of pull)"
+
+STUB_PUSH_FAILURES=99 publish refused-always q2 q2-results.json "${q2_results}"
+check 'a push that is always refused fails the run' '1' "${status}"
 
 finish
