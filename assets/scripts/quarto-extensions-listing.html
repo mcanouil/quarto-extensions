@@ -269,12 +269,43 @@
     // Rendering
     // -----------------------------------------------------------------------
 
+    const Q2_STATES = {
+      compatible: { badge: 'Quarto 2: compatible', phrase: 'Compatible with', icon: 'bi-check-circle-fill', colour: 'q2-positive' },
+      'not-yet': { badge: 'Quarto 2: not yet', phrase: 'Not yet compatible with', icon: 'bi-hourglass-split', colour: 'q2-neutral' },
+      unknown: { badge: 'Quarto 2: unknown', phrase: 'No clear result with', icon: 'bi-question-circle', colour: 'q2-neutral' }
+    };
+
+    const logLink = (log) => `<a href="${escapeHtml(`https://github.com/mcanouil/quarto-extensions/tree/quarto-tests/${log}`)}"
+      target="_blank" rel="noopener noreferrer">Log</a>`;
+
+    const q2Badge = (item) => {
+      if (!item.q2) return '';
+      const state = Q2_STATES[item.q2.state];
+      return `<button type="button" class="test-badge-btn" data-modal="tests" data-key="${escapeHtml(item.key)}"
+        aria-label="${state.badge}, tested with ${escapeHtml(item.q2.version)}. View test history.">
+        <i class="bi ${state.icon} ${state.colour}" aria-hidden="true"></i>
+        <span class="${state.colour}">${state.badge}</span>
+      </button>`;
+    };
+
+    const q2Section = (item) => {
+      if (!item.q2) return '';
+      const state = Q2_STATES[item.q2.state];
+      return `<div class="${item.tests.length ? 'mb-3' : ''}">
+        <p class="fw-bold mb-2">Quarto 2 (experimental)</p>
+        <p class="mb-1"><i class="bi ${state.icon} ${state.colour}" aria-hidden="true"></i>
+          ${state.phrase} ${escapeHtml(item.q2.version)} (${escapeHtml(item.q2.date)}). ${logLink(item.q2.log)}</p>
+        ${item.q2.reason ? `<p class="mb-1">${escapeHtml(item.q2.reason)}</p>` : ''}
+        <p class="small text-muted mb-0">Quarto 2 testing is a work in progress. These results and logs are advisory only.</p>
+      </div>`;
+    };
+
     const testBadges = (item) => {
       if (!item.tests.length) {
         return `<span class="test-badge-btn" style="cursor: default;">
           <i class="bi bi-question-circle text-muted" aria-hidden="true"></i>
           <span class="text-muted">No tests</span>
-        </span>`;
+        </span>${q2Badge(item)}`;
       }
       const latest = latestTestByChannel(item.tests);
       return ['release', 'prerelease'].map((channel) => {
@@ -291,7 +322,7 @@
           <i class="bi ${icon} ${colour}" aria-hidden="true"></i>
           <span class="${colour}">${escapeHtml(result.version)}</span>
         </button>`;
-      }).join('');
+      }).join('') + q2Badge(item);
     };
 
     const categoryBadges = (item) => item.displayCategories.map((category) => `
@@ -444,7 +475,6 @@
     const testRow = (result, toggle = '') => {
       const icon = result.status === 'pass' ? 'bi-check-circle-fill text-success'
         : result.status === 'fail' ? 'bi-x-circle-fill text-danger' : 'bi-dash-circle-fill text-secondary';
-      const logUrl = `https://github.com/mcanouil/quarto-extensions/tree/quarto-tests/${result.log}`;
       // Counted against the cases the run decided, not its total:
       // a skip is not a case that failed. An all-skip run would
       // otherwise read as 0/N beside a green pass, which says every
@@ -460,7 +490,7 @@
         <td>${escapeHtml(result.date)}</td>
         <td>${escapeHtml(result.mode || 'render-only')}</td>
         <td>${casesCell}</td>
-        <td><a href="${escapeHtml(logUrl)}" target="_blank" rel="noopener noreferrer">Log</a></td>
+        <td>${logLink(result.log)}</td>
       </tr>`;
     };
 
@@ -515,12 +545,13 @@
       }),
       tests: (item) => ({
         title: `Test history for ${item.title}`,
-        body: `<table class="table table-sm align-middle mb-0 test-history">
+        body: q2Section(item) + (item.tests.length ? `${item.q2 ? '<p class="fw-bold mb-2">Quarto 1</p>' : ''}
+        <table class="table table-sm align-middle mb-0 test-history">
           <thead><tr><th scope="col"><span class="visually-hidden">Older results</span></th>
             <th scope="col">Quarto</th><th scope="col">Channel</th><th scope="col">Status</th>
             <th scope="col">Date</th><th scope="col">Mode</th><th scope="col">Cases</th><th scope="col">Log</th></tr></thead>
           ${groupByMinor(item.tests).map(testGroup).join('')}
-        </table>`
+        </table>` : '')
       })
     };
 
