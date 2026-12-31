@@ -26,7 +26,7 @@ run_container() {
 	local name="$1" time_limit="$2" status=0
 	shift 2
 	timeout --kill-after=30 "${time_limit}" \
-		docker run --rm --name "${name}" "$@" || status=$?
+		docker run --rm --init --name "${name}" "$@" || status=$?
 	docker rm -f "${name}" >/dev/null 2>&1 || true
 	return "${status}"
 }

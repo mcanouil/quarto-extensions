@@ -389,10 +389,7 @@ render_extension() {
 		# Phase B: Render
 		if [[ "${status}" == "pass" ]]; then
 			render_rc=0
-			local -a init_option=()
-			[[ "${QUARTO_CHANNEL}" != "q2" ]] || init_option=(--init)
 			docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" \
-				"${init_option[@]}" \
 				-e EXT_TYPE="${ext_type}" \
 				-e EXT_ID="${id}" \
 				-e WORKDIR="${workdir}" \
