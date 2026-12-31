@@ -186,7 +186,8 @@ read_repo_info() {
 # updatedAt alone misses new tags: a push changes pushedAt but not always
 # updatedAt. The latest tag and its release URL are compared too, because a
 # release can be created or flagged as a prerelease on a tag that already
-# exists, with no push.
+# exists, with no push. A record stored without the archived state counts as
+# not archived.
 # Arguments:
 #   $1 - record_file: Stored extension.json
 #   $2 - key: Lower-cased entry the record is stored under
@@ -195,7 +196,7 @@ record_is_current() {
   local record_file="$1"
   local key="$2"
   local repo_info="$3"
-  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
+  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl, (.isArchived // false)]'
 
   local stored current
   stored=$(jq -c --arg key "${key}" ".[\$key] // {} | ${fields}" "${record_file}" 2>/dev/null) || return 1

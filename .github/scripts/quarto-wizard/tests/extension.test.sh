@@ -79,6 +79,18 @@ store 2024-02-01T00:00:00Z 2024-03-01T00:00:00Z v1.3.0
 current=$(jq -c '.latestReleaseUrl = "https://github.com/owner/demo/releases/tag/v1.3.0"' <<<"${current}")
 check 'a new release URL makes the record stale' 'stale' "$(is_current)"
 
+# Records stored before the archived state was collected do not have the field.
+store 2024-02-01T00:00:00Z 2024-03-01T00:00:00Z v1.3.0
+current=$(jq -c '.latestReleaseUrl = null | .isArchived = false' <<<"${current}")
+check 'a record without the archived state is current when the repository is not archived' \
+	'current' "$(is_current)"
+current=$(jq -c '.isArchived = true' <<<"${current}")
+check 'a repository that is now archived makes the record stale' 'stale' "$(is_current)"
+jq '."owner/demo".isArchived = true' "${record}" >"${record}.new" && mv "${record}.new" "${record}"
+check 'a record with the same archived state is current' 'current' "$(is_current)"
+current=$(jq -c '.isArchived = false' <<<"${current}")
+check 'a repository that is no longer archived makes the record stale' 'stale' "$(is_current)"
+
 echo '{"owner/other": {}}' >"${record}"
 check 'a record without the entry is stale' 'stale' "$(is_current)"
 

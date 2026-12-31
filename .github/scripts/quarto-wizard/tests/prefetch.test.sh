@@ -28,6 +28,7 @@ cat >"${work}/response.json" <<'JSON'
       "description": "Demo.",
       "openGraphImageUrl": "https://example.com/card.png",
       "stargazerCount": 3,
+      "isArchived": true,
       "licenseInfo": {"name": "MIT License"},
       "url": "https://github.com/Owner/demo",
       "latestRelease": {"tagName": "v1.2.0", "url": "https://github.com/Owner/demo/releases/tag/v1.2.0"},
@@ -78,6 +79,10 @@ check 'stores "none" when GitHub returns no releases and no tags' \
 	'none' "$(jq -r '.latestRelease' "${bare}")"
 check 'keeps pushedAt for the skip check' \
 	'2024-03-01T00:00:00Z' "$(jq -r '.pushedAt' "${demo}")"
+check 'stores the archived state' 'true' "$(jq -r '.isArchived' "${demo}")"
+check 'a missing archived state is stored as false' 'false' "$(jq -r '.isArchived' "${bare}")"
+check 'asks GitHub for the archived state' \
+	'1' "$(grep -cw 'isArchived' "${work}/query")"
 check 'asks GitHub for the releases' \
 	'1' "$(grep -c 'releases(first: 100' "${work}/query")"
 check 'asks GitHub for the tags' \
