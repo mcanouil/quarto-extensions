@@ -73,12 +73,12 @@ check 'docs/ is rendered when there is nothing else' './docs/index.qmd' "$(rende
 make_repo extension-document example.qmd _extensions/demo/template.qmd
 check 'documents of the extension are left out' './example.qmd' "$(render)"
 
-make_repo comment examples/a.qmd
-printf 'project:\n  # Quarto loads _extensions/ here.\n  type: default # not _extensions\n' \
-	>"${ENTRY}/repo/examples/_quarto.yml"
+# The script of the pre-render makes the copy, so only the comment names it.
+make_repo comment site/a.qmd
+printf 'project:\n  # Copies ../_extensions here (see the script)\n  pre-render: copy.py\n' \
+	>"${ENTRY}/repo/site/_quarto.yml"
 render >/dev/null
-check 'a comment about _extensions does not stop the link' \
-	"${ENTRY}/repo/_extensions" "$(link_of examples)"
+check 'a project that names _extensions in a comment gets no link' 'no link' "$(link_of site)"
 
 make_repo managed examples/a.qmd
 printf 'project:\n  pre-render: cp -R ../_extensions .\n' >"${ENTRY}/repo/examples/_quarto.yml"
