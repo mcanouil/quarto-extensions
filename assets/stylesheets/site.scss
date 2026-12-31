@@ -284,6 +284,23 @@ a.version-pill:focus-visible {
   font-weight: 400;
 }
 
+// Equal sides keep the icons in the centre of the card, as far as the text of
+// each side fits.
+.card-footer-info {
+  container-type: inline-size;
+
+  > span {
+    flex: 1 0 0;
+  }
+}
+
+// The clock gives up its space on a small card, so that the row stays on one line.
+@container (max-width: 14.5rem) {
+  .card-footer-info .bi-clock {
+    display: none;
+  }
+}
+
 // ===========================================================================
 // LIST VIEW
 // ===========================================================================
@@ -410,9 +427,7 @@ a.version-pill:focus-visible {
 }
 
 .basics-btn {
-  gap: 0.5rem;
   min-height: 24px;
-  margin-left: -0.25rem;
 }
 
 .basics-present {
