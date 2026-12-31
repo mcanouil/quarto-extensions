@@ -232,6 +232,29 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
   border-color: body-mix(85%);
 }
 
+.extension-title > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.version-pill {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid body-mix(50%);
+  border-radius: 1rem;
+  color: $body-color;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.version-pill:hover,
+a.version-pill:focus-visible {
+  border-color: $primary;
+  color: $primary;
+}
+
 // Social cards are shown whole. A fixed wrapper ratio with object-fit: cover
 // cropped the left and right off every card, because the flex column stretched
 // the wrapper away from the ratio it was given and cover then ate the overflow.
@@ -259,6 +282,23 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
 .category-badge {
   cursor: pointer;
   font-weight: 400;
+}
+
+// Equal sides keep the icons in the centre of the card, as far as the text of
+// each side fits.
+.card-footer-info {
+  container-type: inline-size;
+
+  > span {
+    flex: 1 0 0;
+  }
+}
+
+// The clock gives up its space on a small card, so that the row stays on one line.
+@container (max-width: 14.5rem) {
+  .card-footer-info .bi-clock {
+    display: none;
+  }
 }
 
 // ===========================================================================
@@ -395,9 +435,7 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
 }
 
 .basics-btn {
-  gap: 0.5rem;
   min-height: 24px;
-  margin-left: -0.25rem;
 }
 
 .basics-present {
@@ -417,6 +455,18 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
     inset: 50% -0.15em auto;
     border-top: 2px solid currentcolor;
     transform: rotate(-45deg);
+  }
+}
+
+// The hash is drawn smaller than the icons beside it. Its strokes lean the same
+// way as the line, so the line crosses them from the other side.
+.basics-btn .bi-hash {
+  &::before {
+    transform: scale(1.35);
+  }
+
+  &.basics-missing::after {
+    transform: rotate(45deg);
   }
 }
 
@@ -460,7 +510,8 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
   }
 }
 
-.filter-chip {
+.filter-chip,
+#active-filter {
   min-width: 2.5rem;
 
   @media (max-width: 576px) {
@@ -509,7 +560,7 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
   border: 1px dashed body-mix(80%);
   border-radius: 0.5rem;
 
-  i {
+  > i {
     font-size: 2rem;
     color: body-mix(60%);
   }

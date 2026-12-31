@@ -43,6 +43,7 @@ normalise='{
   description: (.description // ""),
   openGraphImageUrl: .openGraphImageUrl,
   stargazerCount: .stargazerCount,
+  isArchived: .isArchived,
   licenseInfo: .licenseInfo,
   url: .url,
   latestRelease: ({releases: (.releases.nodes // []), tags: [(.refs.nodes // [])[].name]} | latest_tag),
@@ -60,6 +61,7 @@ fragment='fragment RepoFields on Repository {
   description
   openGraphImageUrl
   stargazerCount
+  isArchived
   licenseInfo { name }
   url
   releases(first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {

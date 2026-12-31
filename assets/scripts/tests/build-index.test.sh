@@ -28,14 +28,16 @@ run_build() {
 #   $1 - Field of the index record
 #   $2 - Description, as JSON
 #   $3 - Repository topics, as JSON
+#   $4 - Archived state, as JSON; null when left out
 field_of() {
-	jq -n --argjson description "$2" --argjson topics "$3" '{
+	jq -n --argjson description "$2" --argjson topics "$3" --argjson archived "${4:-null}" '{
 		"owner/demo": {
 			nameWithOwner: "owner/demo",
 			title: "DEMO",
 			owner: "owner",
 			description: $description,
-			repositoryTopics: $topics
+			repositoryTopics: $topics,
+			isArchived: $archived
 		}
 	}' >"${work}/extensions.json"
 	run_build "${work}/results.json" "${work}/q2-results.json" >/dev/null
@@ -55,6 +57,16 @@ check 'the topics that the harvester adds do not count' 'false' \
 	"$(field_of hasTopics '""' '["template","example"]')"
 check 'a topic beside one that the harvester adds counts' 'true' \
 	"$(field_of hasTopics '""' '["html","example"]')"
+
+check 'an archived repository gets the archived category' '["html","archived"]' \
+	"$(field_of categories '""' '["html"]' true)"
+check 'the archived category is not added twice' '["archived","html"]' \
+	"$(field_of categories '""' '["archived","html"]' true)"
+check 'a repository that is not archived keeps its topics' '["html"]' \
+	"$(field_of categories '""' '["html"]' false)"
+check 'a missing archived state adds no category' '[]' "$(field_of categories '""' 'null')"
+check 'the added archived category does not count as a topic' 'false' \
+	"$(field_of hasTopics '""' '[]' true)"
 
 # Build the index of one extension with test results, in ${work}/index.json.
 # Arguments:

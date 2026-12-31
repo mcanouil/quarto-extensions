@@ -53,8 +53,8 @@ check 'a cache miss stores the latest tag by the same rule' \
 # A stored record holds its fields under the lower-cased entry.
 record="${work}/extension.json"
 store() {
-	jq -n --arg u "$1" --arg p "$2" --arg t "$3" \
-		'{"owner/demo": {updatedAt: $u, pushedAt: $p, latestRelease: $t, latestReleaseUrl: null}}' >"${record}"
+	jq -n --arg u "$1" --arg p "$2" --arg t "$3" --argjson archived "${4:-null}" \
+		'{"owner/demo": {updatedAt: $u, pushedAt: $p, latestRelease: $t, latestReleaseUrl: null, isArchived: $archived}}' >"${record}"
 }
 current='{"updatedAt":"2024-02-01T00:00:00Z","pushedAt":"2024-03-01T00:00:00Z","latestRelease":"v1.3.0","latestReleaseUrl":null}'
 
@@ -78,6 +78,17 @@ check 'a change of updatedAt makes the record stale' 'stale' "$(is_current)"
 store 2024-02-01T00:00:00Z 2024-03-01T00:00:00Z v1.3.0
 current=$(jq -c '.latestReleaseUrl = "https://github.com/owner/demo/releases/tag/v1.3.0"' <<<"${current}")
 check 'a new release URL makes the record stale' 'stale' "$(is_current)"
+
+store 2024-02-01T00:00:00Z 2024-03-01T00:00:00Z v1.3.0
+current=$(jq -c '.latestReleaseUrl = null | .isArchived = false' <<<"${current}")
+check 'a record without the archived state is current when the repository is not archived' \
+	'current' "$(is_current)"
+current=$(jq -c '.isArchived = true' <<<"${current}")
+check 'a repository that is now archived makes the record stale' 'stale' "$(is_current)"
+store 2024-02-01T00:00:00Z 2024-03-01T00:00:00Z v1.3.0 true
+check 'a record with the same archived state is current' 'current' "$(is_current)"
+current=$(jq -c '.isArchived = false' <<<"${current}")
+check 'a repository that is no longer archived makes the record stale' 'stale' "$(is_current)"
 
 echo '{"owner/other": {}}' >"${record}"
 check 'a record without the entry is stale' 'stale' "$(is_current)"

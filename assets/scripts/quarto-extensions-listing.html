@@ -30,9 +30,17 @@
       ['odt', 'OpenDocument']
     ]);
 
+    // An extension is active for this many whole days after its last push, the
+    // limit that a new submission must also meet (check-maturity.sh).
+    const MAX_IDLE_DAYS = 365;
+
     const els = {
       results: document.getElementById('extensions-results'),
       empty: document.getElementById('extensions-empty'),
+      emptyReason: document.getElementById('extensions-empty-reason'),
+      active: document.getElementById('active-filter'),
+      showHidden: document.getElementById('show-hidden'),
+      emptyShowHidden: document.getElementById('empty-show-hidden'),
       counter: document.getElementById('extensions-counter'),
       search: document.getElementById('extension-search'),
       category: document.getElementById('category-filter'),
@@ -52,9 +60,12 @@
     let extensions = [];
     const byKey = new Map();
     let visible = [];
+    // Extensions that match every other filter, but are not active.
+    let hiddenCount = 0;
 
     const state = {
       query: '',
+      active: true,
       filters: new Set(),
       author: null,
       category: '',
@@ -143,9 +154,9 @@
     // when the colour does not; superseded and deprecated previously shared
     // both a colour and an icon and so were indistinguishable.
     const STATUSES = [
-      { name: 'superseded', text: 'Superseded', icon: 'bi-arrow-right-circle-fill' },
-      { name: 'deprecated', text: 'Deprecated', icon: 'bi-exclamation-triangle-fill' },
-      { name: 'archived', text: 'Archived', icon: 'bi-archive-fill' },
+      { name: 'superseded', text: 'Superseded', icon: 'bi-arrow-right-circle-fill', retired: true },
+      { name: 'deprecated', text: 'Deprecated', icon: 'bi-exclamation-triangle-fill', retired: true },
+      { name: 'archived', text: 'Archived', icon: 'bi-archive-fill', retired: true },
       { name: 'experimental', text: 'Experimental', icon: 'bi-flask' },
       { name: 'stable', text: 'Stable', icon: 'bi-check-circle-fill' }
     ];
@@ -154,6 +165,9 @@
       const lower = new Set(categories.map((c) => c.toLowerCase()));
       return STATUSES.find((status) => lower.has(status.name)) || null;
     };
+
+    const isActive = (item) => Math.floor((Date.now() - new Date(item.modified)) / 86400000) <= MAX_IDLE_DAYS
+      && !statusBanner(item.categories)?.retired;
 
     const repositoryBasics = (item) => [
       {
@@ -165,14 +179,14 @@
       },
       {
         name: 'Topics',
-        icon: 'bi-tags',
+        icon: 'bi-hash',
         present: item.hasTopics,
         detail: 'Used by the category filter and the search.',
         fix: 'Add topics that say what the extension does. Topics such as "quarto" or "quarto-extension" do not count.'
       },
       {
         name: 'Stable version',
-        icon: 'bi-bookmark',
+        icon: 'bi-tag',
         present: Boolean(item.version),
         detail: `Latest version: ${item.version}.`,
         fix: 'Publish a release with a tag such as 1.2.3 or v1.2.3. Pre-releases do not count.'
@@ -193,6 +207,7 @@
     const readStateFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       state.query = params.get('q') || '';
+      state.active = params.get('active') !== 'false';
       state.filters = new Set((params.get('filter') || '').split(',').filter(Boolean));
       state.author = params.get('author') || null;
       state.category = params.get('category') || '';
@@ -206,6 +221,7 @@
     const writeStateToUrl = (push) => {
       const params = new URLSearchParams();
       if (state.query) params.set('q', state.query);
+      if (!state.active) params.set('active', 'false');
       if (state.filters.size) params.set('filter', Array.from(state.filters).join(','));
       if (state.author) params.set('author', state.author);
       if (state.category) params.set('category', state.category);
@@ -250,6 +266,9 @@
         if (state.format && !item.formats.includes(state.format)) return false;
         return matchesFilters(item);
       });
+      const matching = visible.length;
+      if (state.active) visible = visible.filter(isActive);
+      hiddenCount = matching - visible.length;
 
       const direction = state.direction === 'asc' ? 1 : -1;
       visible.sort((a, b) => {
@@ -344,6 +363,15 @@
       </button>`;
     };
 
+    const versionPill = (item) => {
+      if (!item.version) return '';
+      const content = `<i class="bi bi-tag" aria-hidden="true"></i>
+        <span class="visually-hidden">Latest version of the extension:</span> ${escapeHtml(item.version)}`;
+      return item.versionUrl
+        ? `<a href="${escapeHtml(item.versionUrl)}" target="_blank" rel="noopener noreferrer" class="version-pill">${content}</a>`
+        : `<span class="version-pill">${content}</span>`;
+    };
+
     const cardMarkup = (item) => {
       const banner = statusBanner(item.categories);
       const image = item.image || PLACEHOLDER;
@@ -367,12 +395,15 @@
                 ${item.example ? '<span class="badge badge-example ms-1">Example</span>' : ''}
               </div>
             </div>
-            <h3 class="card-title h6 d-flex align-items-center justify-content-between no-anchor extension-title">
+            <h3 class="card-title h6 d-flex align-items-center justify-content-between gap-2 no-anchor extension-title">
               <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
-                class="btn btn-outline-body btn-sm ms-auto" aria-label="View ${escapeHtml(item.title)} on GitHub">
-                <i class="bi bi-github" aria-hidden="true"></i>
-              </a>
+              <span class="d-flex align-items-center gap-2 flex-shrink-0">
+                ${versionPill(item)}
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline-body btn-sm" aria-label="View ${escapeHtml(item.title)} on GitHub">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                </a>
+              </span>
             </h3>
             <p class="card-text small text-muted mb-2">
               <button type="button" class="btn btn-link p-0 text-muted text-decoration-none author-filter"
@@ -382,11 +413,11 @@
             </p>
             <p class="card-text flex-grow-1 extension-description">${escapeHtml(item.description)}</p>
             <div class="card-categories mb-2">${categoryBadges(item)}</div>
-            <div class="mb-1">${basicsButton(item)}</div>
-            <div class="card-footer-info d-flex justify-content-between align-items-center small text-muted">
+            <div class="card-footer-info d-flex align-items-center text-nowrap small text-muted">
               <span><i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
                 <span class="visually-hidden">Stars:</span> ${item.stars}</span>
-              <span><i class="bi bi-clock" aria-hidden="true"></i>
+              ${basicsButton(item)}
+              <span class="text-end"><i class="bi bi-clock" aria-hidden="true"></i>
                 <span class="visually-hidden">Updated:</span> ${relativeTime(item.modified)}</span>
             </div>
           </div>
@@ -418,6 +449,14 @@
       els.loadMore.classList.toggle('d-none', shown >= visible.length);
       els.loadMore.textContent = `Load more (${visible.length - shown} remaining)`;
 
+      els.showHidden.classList.toggle('d-none', hiddenCount === 0 || visible.length === 0);
+      els.emptyShowHidden.classList.toggle('d-none', hiddenCount === 0);
+      const hidden = hiddenCount === 0 ? ''
+        : ` ${hiddenCount} ${hiddenCount === 1 ? 'other is' : 'others are'} hidden.`;
+      els.emptyReason.textContent = hidden
+        ? `No active extensions match.${hidden}`
+        : 'No extensions match the current filters.';
+
       // Report what is on screen, not what matched: saying "all 359" while a
       // single page of 24 was rendered read as a rendering failure.
       const total = extensions.length;
@@ -428,6 +467,11 @@
         return;
       }
       const head = shown < visible.length ? `Showing ${shown} of ${visible.length}` : `Showing all ${visible.length}`;
+      if (state.active) {
+        const matching = visible.length + hiddenCount === total ? '' : ' matching';
+        els.counter.innerHTML = `<em>${head}${matching} active extensions.${hidden}</em>`;
+        return;
+      }
       const tail = visible.length === total ? ' extensions' : ` matching extensions, out of ${total}`;
       els.counter.innerHTML = `<em>${head}${tail}</em>`;
     };
@@ -610,6 +654,7 @@
 
     [els.clear, els.emptyClear].forEach((button) => button.addEventListener('click', () => {
       state.query = '';
+      state.active = true;
       state.filters.clear();
       state.author = null;
       state.category = '';
@@ -632,14 +677,28 @@
       refresh({ resetPage: false });
     });
 
+    const setActive = (active) => {
+      state.active = active;
+      setPressed(els.active, active);
+      refresh({ push: true });
+    };
+
+    els.active.addEventListener('click', () => setActive(!state.active));
+
+    // The button that was clicked is hidden by the update, so the focus moves to
+    // the control that brings the filter back.
+    [els.showHidden, els.emptyShowHidden].forEach((button) => button.addEventListener('click', () => {
+      setActive(false);
+      els.active.focus();
+    }));
+
     root.addEventListener('click', (event) => {
       const chip = event.target.closest('.filter-chip');
       if (chip) {
         const filter = chip.dataset.filter;
         if (state.filters.has(filter)) state.filters.delete(filter);
         else state.filters.add(filter);
-        chip.classList.toggle('active', state.filters.has(filter));
-        chip.setAttribute('aria-pressed', String(state.filters.has(filter)));
+        setPressed(chip, state.filters.has(filter));
         refresh({ push: true });
         return;
       }
@@ -714,7 +773,13 @@
       els.sortDirection.querySelector('i').className = descending ? 'bi bi-sort-down' : 'bi bi-sort-up';
     }
 
+    function setPressed(button, pressed) {
+      button.classList.toggle('active', pressed);
+      button.setAttribute('aria-pressed', String(pressed));
+    }
+
     function syncControls() {
+      setPressed(els.active, state.active);
       els.search.value = state.query;
       els.category.value = state.category;
       els.format.value = state.format;
@@ -726,9 +791,7 @@
       els.gridView.checked = state.view === 'grid';
       els.listView.checked = state.view === 'list';
       root.querySelectorAll('.filter-chip').forEach((chip) => {
-        const active = state.filters.has(chip.dataset.filter);
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
+        setPressed(chip, state.filters.has(chip.dataset.filter));
       });
     }
 
