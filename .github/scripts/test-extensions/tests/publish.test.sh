@@ -26,15 +26,16 @@ STUB
 printf '#!/usr/bin/env bash\nexit 0\n' >"${WORK}/bin/sleep"
 chmod +x "${WORK}/bin/git" "${WORK}/bin/sleep"
 
-# publish <name> <channels> <results file> <artefact JSON>
+# publish <name> <channels> <results file> <artefact JSON> [<artefact folder>]
 # An empty value for the channels or the results file gives the default.
 publish() {
 	RUN="${WORK}/$1"
 	SUMMARY="${RUN}/summary"
 	CALLS="${RUN}/calls"
-	mkdir -p "${RUN}/artefacts/results-batch-000"
+	local folder="${RUN}/artefacts/${5-results-batch-000}"
+	mkdir -p "${folder}"
 	echo '{}' >"${RUN}/test-results.json"
-	printf '%s' "$4" >"${RUN}/artefacts/results-batch-000/results.json"
+	printf '%s' "$4" >"${folder}/results.json"
 	status=0
 	(
 		cd "${RUN}"
@@ -110,6 +111,10 @@ check 'the q2 row links to the q2 log' \
 check 'the summary lists the codes' '- `Q-13-4`: 1' "$(line 'Q-13-4')"
 check 'only a code reaches the summary' 'no line' "$(line 'not a code')"
 check 'the codes are not stored' 'null' "$(jq -c '."o/bad".results[0].codes' "${RUN}/q2-results.json")"
+
+publish one-batch q2 q2-results.json "${q2_results}" ''
+check 'the results of a single batch are published' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
+check 'the summary counts the results of a single batch' '- **Extensions tested:** 2' "$(line 'Extensions tested')"
 
 STUB_PUSH_FAILURES=1 publish refused-once q2 q2-results.json "${q2_results}"
 check 'a refused push is tried again after a rebase' '0 2 1' "${status} $(count_of push) $(count_of pull)"
