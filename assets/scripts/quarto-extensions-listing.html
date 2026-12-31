@@ -431,6 +431,51 @@
       </div>`;
     };
 
+    const groupByMinor = (tests) => {
+      const groups = new Map();
+      tests.slice().sort((a, b) => compareVersionsDesc(a.version, b.version)).forEach((result) => {
+        const minor = String(result.version || '').split('.').slice(0, 2).join('.');
+        if (!groups.has(minor)) groups.set(minor, []);
+        groups.get(minor).push(result);
+      });
+      return Array.from(groups, ([minor, [latest, ...older]]) => ({ minor, latest, older }));
+    };
+
+    const testRow = (result, toggle = '') => {
+      const icon = result.status === 'pass' ? 'bi-check-circle-fill text-success'
+        : result.status === 'fail' ? 'bi-x-circle-fill text-danger' : 'bi-dash-circle-fill text-secondary';
+      const logUrl = `https://github.com/mcanouil/quarto-extensions/tree/quarto-tests/${result.log}`;
+      return `<tr>
+        <td>${toggle}</td>
+        <td><code>${escapeHtml(result.version)}</code></td>
+        <td>${result.channel === 'prerelease' ? 'Pre-release' : 'Release'}</td>
+        <td><i class="bi ${icon}" aria-hidden="true"></i> ${escapeHtml(result.status)}</td>
+        <td>${escapeHtml(result.date)}</td>
+        <td>${escapeHtml(result.mode || 'render-only')}</td>
+        <td>${(() => {
+          // Counted against the cases the run decided, not its total:
+          // a skip is not a case that failed. An all-skip run would
+          // otherwise read as 0/N beside a green pass, which says every
+          // case failed when none of them ran.
+          const cases = result.cases;
+          if (!cases) return '&mdash;';
+          const decided = (cases.pass || 0) + (cases.fail || 0);
+          if (decided === 0) return '&mdash;';
+          return `${escapeHtml(String(cases.pass || 0))}/${escapeHtml(String(decided))}`;
+        })()}</td>
+        <td><a href="${escapeHtml(logUrl)}" target="_blank" rel="noopener noreferrer">Log</a></td>
+      </tr>`;
+    };
+
+    const testGroup = ({ minor, latest, older }, index) => {
+      if (older.length === 0) return `<tbody>${testRow(latest)}</tbody>`;
+      const id = `older-tests-${index}`;
+      const toggle = `<button type="button" class="older-tests-toggle" aria-expanded="false" aria-controls="${id}"
+        aria-label="Older ${escapeHtml(minor)} results (${older.length})"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>`;
+      return `<tbody>${testRow(latest, toggle)}</tbody>
+        <tbody id="${id}" hidden>${older.map((result) => testRow(result)).join('')}</tbody>`;
+    };
+
     const modalContent = {
       install: (item) => ({
         title: `Install ${item.title}`,
@@ -471,43 +516,15 @@
           </li>`).join('')}
         </ul>`
       }),
-      tests: (item) => {
-        const rows = item.tests
-          .slice()
-          .sort((a, b) => compareVersionsDesc(a.version, b.version))
-          .map((result) => {
-            const icon = result.status === 'pass' ? 'bi-check-circle-fill text-success'
-              : result.status === 'fail' ? 'bi-x-circle-fill text-danger' : 'bi-dash-circle-fill text-secondary';
-            const logUrl = `https://github.com/mcanouil/quarto-extensions/tree/quarto-tests/${result.log}`;
-            return `<tr>
-              <td><code>${escapeHtml(result.version)}</code></td>
-              <td>${result.channel === 'prerelease' ? 'Pre-release' : 'Release'}</td>
-              <td><i class="bi ${icon}" aria-hidden="true"></i> ${escapeHtml(result.status)}</td>
-              <td>${escapeHtml(result.date)}</td>
-              <td>${escapeHtml(result.mode || 'render-only')}</td>
-              <td>${(() => {
-                // Counted against the cases the run decided, not its total:
-                // a skip is not a case that failed. An all-skip run would
-                // otherwise read as 0/N beside a green pass, which says every
-                // case failed when none of them ran.
-                const cases = result.cases;
-                if (!cases) return '&mdash;';
-                const decided = (cases.pass || 0) + (cases.fail || 0);
-                if (decided === 0) return '&mdash;';
-                return `${escapeHtml(String(cases.pass || 0))}/${escapeHtml(String(decided))}`;
-              })()}</td>
-              <td><a href="${escapeHtml(logUrl)}" target="_blank" rel="noopener noreferrer">Log</a></td>
-            </tr>`;
-          }).join('');
-        return {
-          title: `Test history for ${item.title}`,
-          body: `<table class="table table-sm align-middle mb-0">
-            <thead><tr><th scope="col">Quarto</th><th scope="col">Channel</th><th scope="col">Status</th>
-              <th scope="col">Date</th><th scope="col">Mode</th><th scope="col">Cases</th><th scope="col">Log</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>`
-        };
-      }
+      tests: (item) => ({
+        title: `Test history for ${item.title}`,
+        body: `<table class="table table-sm align-middle mb-0">
+          <thead><tr><th scope="col"><span class="visually-hidden">Older results</span></th>
+            <th scope="col">Quarto</th><th scope="col">Channel</th><th scope="col">Status</th>
+            <th scope="col">Date</th><th scope="col">Mode</th><th scope="col">Cases</th><th scope="col">Log</th></tr></thead>
+          ${groupByMinor(item.tests).map(testGroup).join('')}
+        </table>`
+      })
     };
 
     const openModal = (kind, trigger) => {
@@ -621,6 +638,14 @@
     });
 
     els.modalBody.addEventListener('click', (event) => {
+      const toggle = event.target.closest('.older-tests-toggle');
+      if (toggle) {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        document.getElementById(toggle.getAttribute('aria-controls')).hidden = expanded;
+        return;
+      }
+
       const button = event.target.closest('.copy-button');
       if (!button) return;
       navigator.clipboard.writeText(button.dataset.copy).then(() => {
