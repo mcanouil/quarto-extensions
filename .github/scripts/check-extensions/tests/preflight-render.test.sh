@@ -77,4 +77,14 @@ check 'a failure reason with a newline stays in one note' \
 	'Pre-flight render failed with Quarto 1.11.9 (release) at stage `render` (line one line two).' \
 	"$(run_preflight "${MULTILINE_RESULTS}" 'o/c')"
 
+VERSION_RESULTS='[{"id":"o/d","status":"skip","stage":"quarto-version","failure_reason":"requires Quarto >=1.12.1","quarto_version":"1.11.10","log":"logs/o/d"}]'
+check 'a version skip reports the required version' \
+	'Pre-flight render skipped: requires Quarto >=1.12.1, and the release channel has 1.11.10.' \
+	"$(run_preflight "${VERSION_RESULTS}" 'o/d')"
+
+CLONE_RESULTS='[{"id":"o/e","status":"skip","stage":"clone","failure_reason":"repository-inaccessible","quarto_version":"1.11.10","log":"logs/o/e"}]'
+check 'an inaccessible repository keeps its note' \
+	'Pre-flight render skipped: repository is not publicly accessible.' \
+	"$(run_preflight "${CLONE_RESULTS}" 'o/e')"
+
 finish
