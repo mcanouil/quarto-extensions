@@ -107,46 +107,66 @@ check 'a project below the root that copies _extensions gets no link' 'no link' 
 
 # The cases below run Quarto 2. Quarto 1 only reports the formats and the
 # documents, from the files FORMATS and INPUTS of the work directory. A line of
-# INPUTS can also hold the "format" of the front matter, as JSON.
+# INPUTS can also hold the "format" of the front matter, as JSON, then its
+# "output-file". The file OUTPUT_NAMES gives the output name that a document
+# takes in place of its own name. The channel "reference" renders with Quarto 1.
 mkdir -p "${WORK}/q2-bin"
 cat >"${WORK}/q2-bin/quarto" <<'STUB'
 #!/usr/bin/env bash
 if [[ "$1" != "inspect" ]]; then
 	echo "quarto $*" >>"${WORKDIR}/calls"
-	exit 1
+	[[ "${QUARTO_CHANNEL}" == "reference" ]] || exit 1
+	STUB_EXITS="${STUB_Q1_EXITS:-0}" exec stub-render
 fi
 if [[ "$2" == "." ]]; then
 	jq -Rn --arg root "${PWD}" '
-		[inputs | capture("^(?<path>[^ ]+)( (?<format>.+))?$")] as $documents
+		[inputs | capture("^(?<path>[^ ]+)( (?<format>[^ ]+))?( (?<output>.+))?$")] as $documents
 		| {files: {input: [$documents[] | "\($root)/\(.path)"]},
 			fileInformation: ([$documents[] | select(.format)
-				| {(.path): {metadata: {format: (.format | fromjson)}}}] | add // {})}
+				| {(.path): {metadata: ({format: (.format | fromjson)}
+					+ if .output then {"output-file": .output} else {} end)}}] | add // {})}
 	' "${WORKDIR}/INPUTS"
 else
 	echo "${2#./}" >>"${WORKDIR}/inspected"
-	jq -Rn --arg file "${2#./}" '
-		{formats: ([inputs | split(" ") | select(.[0] == $file) | .[1:][] | {(.): {}}] | add // {})}
+	name=$(sed -n "s|^${2#./} ||p" "${WORKDIR}/OUTPUT_NAMES")
+	jq -Rn --arg file "${2#./}" --arg name "${name}" '
+		{typst: "pdf", pdf: "pdf", docx: "docx"} as $extensions
+		| {formats: ([inputs | split(" ") | select(.[0] == $file) | .[1:][]
+			| ($extensions[.] // "html") as $extension
+			| {(.): {
+				pandoc: {"output-file": (if $name != "" then $name
+					else ($file | split("/")[-1] | rtrimstr(".qmd")) + "." + $extension end)},
+				render: {"output-ext": $extension}
+			}}] | add // {})}
 	' "${WORKDIR}/FORMATS"
 fi
 STUB
-# Each call takes the next exit code of STUB_Q2_EXITS, and 0 after the last.
+# Each call takes the next exit code of STUB_EXITS, and 0 after the last.
 # The script comes from stdin in the container, so the stub also reads stdin.
 cat >"${WORK}/q2-bin/q2" <<'STUB'
 #!/usr/bin/env bash
-cat >/dev/null
 echo "$*" >>"${WORKDIR}/calls"
-call=$(wc -l <"${WORKDIR}/calls")
-read -r -a exits <<<"${STUB_Q2_EXITS:-0}"
-printf '%s' "${STUB_Q2_STDERR:-}" | sed "s/@/${call//[[:space:]]/}/" >&2
+STUB_EXITS="${STUB_Q2_EXITS:-0}" exec stub-render
+STUB
+cat >"${WORK}/q2-bin/stub-render" <<'STUB'
+#!/usr/bin/env bash
+cat >/dev/null
+call=$(($(wc -l <"${WORKDIR}/calls")))
+read -r -a exits <<<"${STUB_EXITS}"
+printf '%s' "${STUB_Q2_STDERR:-}" | sed "s/@/${call}/" >&2
 # The new file must be newer than the marker on a file system with a coarse clock.
 sleep 0.05
 if [[ -n "${STUB_Q2_OUTPUT-out.html}" ]]; then
 	mkdir -p "$(dirname "${STUB_Q2_OUTPUT-out.html}")"
 	echo "${call}" >"${STUB_Q2_OUTPUT-out.html}"
 fi
+if [[ -n "${STUB_Q2_CACHE:-}" ]]; then
+	mkdir -p .quarto
+	echo "${call}" >.quarto/cache
+fi
 exit "${exits[call - 1]:-0}"
 STUB
-chmod +x "${WORK}/q2-bin/quarto" "${WORK}/q2-bin/q2"
+chmod +x "${WORK}/q2-bin/"*
 
 # Run the script on the current entry with Quarto 2, from stdin as in the
 # container. Sets STATUS to the exit code, and CALLS to the calls, with "|"
@@ -156,7 +176,7 @@ chmod +x "${WORK}/q2-bin/quarto" "${WORK}/q2-bin/q2"
 #   $2 - Channel (default: q2)
 render_q2() {
 	STATUS=0
-	touch "${ENTRY}/INPUTS" "${ENTRY}/FORMATS"
+	touch "${ENTRY}/INPUTS" "${ENTRY}/FORMATS" "${ENTRY}/OUTPUT_NAMES"
 	(
 		cd "${ENTRY}/repo/${1:-.}"
 		PATH="${WORK}/q2-bin:${PATH}" EXT_TYPE=example EXT_ID=o/a WORKDIR="${ENTRY}" \
@@ -248,6 +268,11 @@ plain text' render_q2
 check 'the log holds the readable text of each diagnostic' 'R1|T2|{"code":"Q-1-1"}|42|plain text' \
 	"$(paste -sd '|' - <"${ENTRY}/logs/stderr.log")"
 
+make_repo q2-log-code a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_STDERR='{"code":"Q-5-53","title":"T2"}' render_q2
+check 'the log shows a code that has no rendered text' '[Q-5-53] T2' "$(tail -n 1 "${ENTRY}/logs/stderr.log")"
+
 make_repo q2-no-document
 render_q2
 check 'no document has nothing rendered' '66 ' "${STATUS} ${CALLS}"
@@ -279,5 +304,126 @@ for channel in release ''; do
 	check "Quarto 2 is not called for the channel '${channel}'" '0' \
 		"$(grep -vc '^quarto render' "${ENTRY}/calls" || true)"
 done
+
+# Print the list of renders: number, document, format and outputs of each, with
+# "|" between the renders.
+plan() {
+	jq -r '[.render, .document, .format, (.targets | map(.output) | join(","))] | join(" ")' \
+		"${ENTRY}/render-plan.jsonl" | paste -sd '|' -
+}
+
+# Print the content of one saved file, for each render that has it.
+# Arguments:
+#   $1 - Path relative to the repository
+saved() {
+	local directory
+	for directory in "${ENTRY}/outputs"/*/; do
+		[[ ! -f "${directory}$1" ]] || cat "${directory}$1"
+	done | paste -sd ' ' -
+}
+
+make_repo plan-document a.qmd
+echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
+render_q2
+check 'the list of renders of a document' '1 a.qmd html a.html|2 a.qmd typst a.pdf' "$(plan)"
+check 'two formats that write one file are both saved' '1 2' "$(saved out.html)"
+
+make_repo plan-project _quarto.yml a.qmd sub/b.qmd
+printf '%s\n' a.qmd sub/b.qmd >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html typst' 'sub/b.qmd html' >"${ENTRY}/FORMATS"
+render_q2
+check 'the targets of a project render' '1   b.html|2 a.qmd html a.html|3 a.qmd typst a.pdf' "$(plan)"
+check 'a target names its document and format' '[{"document":"sub/b.qmd","format":"html","output":"b.html"}]' \
+	"$(head -n 1 "${ENTRY}/render-plan.jsonl" | jq -c .targets)"
+
+make_repo plan-output-name a.qmd
+echo 'a.qmd revealjs' >"${ENTRY}/FORMATS"
+echo 'a.qmd slides' >"${ENTRY}/OUTPUT_NAMES"
+render_q2
+check 'an output name without an extension' '1 a.qmd revealjs slides.html' "$(plan)"
+
+make_repo plan-shared _quarto.yml a.qmd b.qmd c.qmd
+printf '%s\n' 'a.qmd null' 'b.qmd null' 'c.qmd null page' >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html' 'b.qmd html' 'c.qmd html' >"${ENTRY}/FORMATS"
+echo 'c.qmd page' >"${ENTRY}/OUTPUT_NAMES"
+render_q2
+check 'a document with its own output name is inspected' 'a.qmd c.qmd' "$(inspected)"
+check 'documents that share an inspection keep their own output names' '1   a.html,b.html,page.html' "$(plan)"
+
+make_repo plan-shared-name _quarto.yml a.qmd b.qmd
+printf '%s\n' 'a.qmd null' 'b.qmd null' >"${ENTRY}/INPUTS"
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+echo 'a.qmd page' >"${ENTRY}/OUTPUT_NAMES"
+render_q2
+check 'an output name of the project is the name for each document' '1   page.html,page.html' "$(plan)"
+
+make_repo save-retry a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_EXITS='1 0' render_q2
+check 'only the last attempt is saved' '2' "$(saved out.html)"
+
+make_repo save-cache a.qmd
+echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
+STUB_Q2_OUTPUT='sub/_freeze/x' render_q2
+check 'the files of _freeze are not saved' '0 ' "${STATUS} $(saved sub/_freeze/x)"
+
+make_repo save-quarto-cache a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_Q2_CACHE=1 render_q2
+check 'the files of .quarto are not saved' '' "$(saved .quarto/cache)"
+check 'the output next to .quarto is saved' '1' "$(saved out.html)"
+
+make_repo save-old a.qmd old.html
+touch -t 202001010000 "${ENTRY}/repo/old.html"
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+render_q2
+check 'a file from before the render is not saved' 'no' "$([[ -e "${ENTRY}/outputs/1/old.html" ]] && echo yes || echo no)"
+
+make_repo save-refused a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+echo 'not a directory' >"${ENTRY}/outputs"
+render_q2
+check 'outputs that cannot be saved do not change the result' '0' "${STATUS}"
+check 'outputs that cannot be saved leave no list of renders' 'no' \
+	"$([[ -e "${ENTRY}/render-plan.jsonl" ]] && echo yes || echo no)"
+
+# Write the list of renders of the current entry, in the wrong order.
+write_plan() {
+	printf '%s\n' '{"render":2,"document":"a.qmd","format":"html","targets":[]}' \
+		'{"render":1,"document":"","format":"","targets":[]}' >"${ENTRY}/render-plan.jsonl"
+}
+
+make_repo reference _quarto.yml a.qmd
+write_plan
+STUB_Q2_STDERR='WARN x' render_q2 . reference
+check 'Quarto 1 runs the same list' \
+	'0 quarto render -M latex-auto-install:true|quarto render a.qmd --to html -M latex-auto-install:true' \
+	"${STATUS} ${CALLS}"
+check 'the outputs of Quarto 1 are saved' '1 2' "$(saved out.html)"
+check 'the messages of Quarto 1 have their own log' 'WARN xWARN x' "$(cat "${ENTRY}/logs/reference.log")"
+
+make_repo reference-retry a.qmd
+write_plan
+STUB_Q1_EXITS='1 0' render_q2 . reference
+check 'a reference that fails one time is rendered again' '0 2 3' "${STATUS} $(saved out.html)"
+
+make_repo reference-failure a.qmd
+write_plan
+STUB_Q1_EXITS='1 1' render_q2 . reference
+check 'a reference that fails two times' '1' "${STATUS}"
+
+make_repo reference-no-output a.qmd
+write_plan
+STUB_Q2_OUTPUT='' render_q2 . reference
+check 'a reference that writes no file is not a failure' '0' "${STATUS}"
+
+make_repo reference-no-list a.qmd
+render_q2 . reference
+check 'a reference without a list' '1' "${STATUS}"
+
+make_repo reference-empty-list a.qmd
+touch "${ENTRY}/render-plan.jsonl"
+render_q2 . reference
+check 'a reference with an empty list' '1' "${STATUS}"
 
 finish
