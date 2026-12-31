@@ -76,14 +76,16 @@ for ((n = 100; n < 130; n++)); do
 done
 check 'at most 20 codes' '20' "$(codes "${many[@]}" | jq length)"
 
-# The limit is 10 MB, and each filler line has 1 KB.
-filler="$(printf '%01023d' 0)"
 {
 	printf '%s\n' '{"code":"Q-16-1"}'
-	for ((n = 0; n < 10240; n++)); do printf '%s\n' "${filler}"; done
+	printf '%0200d\n' 0
 	printf '%s\n' "${shortcode_line/Q-16-3/Q-13-4}"
 } >"${WORK}/large"
-check 'the start of a large file is read' 'Q-16-1' "$(q2_reason "${WORK}/large" 0)"
-check 'a large file is read up to the limit only' '[]' "$(q2_codes "${WORK}/large")"
+# Run one function of the script with a limit of 100 bytes.
+limited() {
+	Q2_DIAGNOSTICS_LIMIT=100 bash -c 'source "$1" && "${@:2}"' _ "${HERE}/../q2-verdict.sh" "$@"
+}
+check 'the start of a large file is read' 'Q-16-1' "$(limited q2_reason "${WORK}/large" 0)"
+check 'a large file is read up to the limit only' '[]' "$(limited q2_codes "${WORK}/large")"
 
 finish

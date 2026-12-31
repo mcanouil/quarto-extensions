@@ -307,7 +307,6 @@ entries_by_channel=$(jq -c --argjson channels "${channels_json}" '
   | map({(.): (if . == "q2" then ($entries | map(.test_mode = "render-only")) else $entries end)})
   | add
 ' <<<"${entries}")
-count=$((total * ${#channels[@]}))
 # Untested-only leaves nothing for failing-only to select: every survivor has no
 # stored result, so the per-channel filter would keep them all and the log line
 # would claim a selection that did not happen.
@@ -343,8 +342,8 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
   ')
   rm -f "${entries_file}"
   echo "Failing-only selection: $(jq -r 'to_entries | map("\(.key)=\(.value | length)") | join(", ")' <<<"${entries_by_channel}")"
-  count=$(jq 'map(length) | add' <<<"${entries_by_channel}")
 fi
+count=$(jq 'map(length) | add' <<<"${entries_by_channel}")
 
 # Renders to run across the channels. The workflow skips the render and
 # publication jobs when this is zero.

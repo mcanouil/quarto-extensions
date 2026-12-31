@@ -10,7 +10,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/retry.sh"
 
 read -r -a channels <<<"${CHANNELS:-release prerelease}"
-channels_json=$(printf '%s\n' "${channels[@]}" | jq -R . | jq -sc .)
+channels_json=$(jq -nc '$ARGS.positional' --args "${channels[@]}")
 
 # --- Merge results ---
 

@@ -8,7 +8,7 @@
 
 Q2_BLOCKING_CODES_FILE="$(dirname "${BASH_SOURCE[0]}")/q2-blocking-codes.txt"
 readonly Q2_BLOCKING_CODES_FILE
-readonly Q2_DIAGNOSTICS_LIMIT=10485760
+readonly Q2_DIAGNOSTICS_LIMIT="${Q2_DIAGNOSTICS_LIMIT:-10485760}"
 
 # Run a jq filter on the diagnostics. The filter gets the diagnostics as
 # $diagnostics and the blocking codes, in the order of the list, as $blocking.
