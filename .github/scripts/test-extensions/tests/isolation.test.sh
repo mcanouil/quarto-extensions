@@ -333,6 +333,8 @@ check 'a blocking code of Quarto 2 fails an entry with exit 0' \
 	'o/first|fail|render|Q-16-3 o/second|pass||' "$(results)"
 check 'the other codes are in the result' '[["Q-13-4"],[]]' "$(jq -c 'map(.codes)' "${RUN}/results.json")"
 check 'no text of a container is in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
+check 'each render knows its time limit' '2' \
+	"$(jq -s '[.[] | select(index("EXT_TYPE=document") and index("RUN_TIMEOUT=300"))] | length' "${RUN}/calls")"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 CHANNEL=q2 run_batch q2-exit "${BATCH}" '

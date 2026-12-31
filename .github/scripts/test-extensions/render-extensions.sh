@@ -75,6 +75,7 @@ docker_run_render() {
 		--user "${DOCKER_USER}" \
 		"${DOCKER_SECURITY_OPTS[@]}" \
 		"$@" \
+		-e RUN_TIMEOUT="${run_timeout}" \
 		-e NO_COLOR=1 \
 		-e QUARTO_CHROMIUM="/usr/bin/google-chrome-stable" \
 		-e LOG_DIR="${workdir}/logs" \

@@ -3,7 +3,8 @@ set -euo pipefail
 
 # Render an extension inside the render container.
 # Executed via stdin by render-extensions.sh (docker run ... bash < render-inner.sh).
-# Inputs (env): EXT_TYPE, EXT_ID, WORKDIR, LOG_DIR, QUARTO_CHANNEL
+# Inputs (env): EXT_TYPE, EXT_ID, WORKDIR, LOG_DIR, QUARTO_CHANNEL,
+# RUN_TIMEOUT (time limit of the container in seconds)
 # Inputs (cwd): render_dir contents; ${WORKDIR}/ext-meta.json
 # Outputs (q2 channel only): ${LOG_DIR}/q2-diagnostics.jsonl, and exit code 66
 # when nothing was rendered
@@ -63,23 +64,28 @@ quarto_render() {
 readonly NOTHING_RENDERED=66
 q2_rendered=false
 
-# Render with Quarto 2, and try a failure one more time. Only the diagnostics
-# of the last run count. Exits when the render fails or writes no file.
+# Render with Quarto 2, and try a failure one more time. There is no second run
+# when it would not fit in the time limit of the container, because a timeout
+# hides the reason of the failure. Only the diagnostics of the last run count.
+# Exits when the render fails or writes no file.
 # Arguments:
 #   $@ - Arguments of q2 render
 q2_render() {
 	local diagnostics="${WORKDIR}/q2-stderr" marker="${WORKDIR}/q2-marker"
-	local attempt status
+	local attempt status start
 	for attempt in 1 2; do
 		if [[ "${attempt}" -eq 2 ]]; then
 			echo "Render failed, retrying once..." >>"${LOG_DIR}/stderr.log"
 		fi
 		status=0
+		start="${SECONDS}"
 		touch "${marker}"
 		# This script comes from stdin, so the command must not read it.
 		q2 render "$@" -M latex-auto-install:true --json-errors </dev/null \
 			>>"${LOG_DIR}/stdout.log" 2>"${diagnostics}" || status=$?
 		[[ "${status}" -ne 0 ]] || break
+		# The second run probably takes as long as the first.
+		((SECONDS + SECONDS - start < RUN_TIMEOUT)) || break
 	done
 	q2_rendered=true
 
@@ -132,18 +138,37 @@ q2_render_formats() {
 # Render a project with Quarto 2. This takes one format for each document, and
 # nothing tells which one, so a document with several formats is then rendered
 # to each of them.
+#
+# Quarto 1 takes the formats of a document from its front matter, its directory
+# and the project. Documents with the same directory and the same names in
+# "format" thus have the same formats, and one inspection is enough for all of them.
 q2_render_project() {
-	local root documents document formats
+	local root documents document group formats
+	local -A formats_of=()
 	root="$(pwd)"
 	q2_render
-	documents=$(quarto inspect . 2>/dev/null </dev/null | jq -r '.files.input[]' 2>/dev/null) || documents=""
+	# Each line is a group and a document. A document is its own group when
+	# Quarto 1 does not report its front matter.
+	documents=$(quarto inspect . 2>/dev/null </dev/null | jq -r --arg root "${root}/" '
+		.fileInformation as $information
+		| .files.input[]
+		| ltrimstr($root) as $document
+		| $information[$document].metadata as $metadata
+		# A null or false value turns a format off, so it is not an option.
+		| ($metadata.format | if type == "object" then map_values(. != null and . != false) else . end) as $names
+		| [(if $metadata then [($document | split("/")[:-1]), $names] else $document end | tojson),
+			$document]
+		| join("\u001f")
+	' 2>/dev/null) || documents=""
 	if [[ -z "${documents}" ]]; then
 		echo "Quarto 1 reports no document for the project." >>"${LOG_DIR}/stderr.log"
 		exit "${NOTHING_RENDERED}"
 	fi
-	while IFS= read -r document; do
-		document="${document#"${root}/"}"
-		formats=$(q2_document_formats "${document}") || exit "${NOTHING_RENDERED}"
+	while IFS=$'\x1f' read -r group document; do
+		if [[ -z "${formats_of["${group}"]:-}" ]]; then
+			formats_of["${group}"]=$(q2_document_formats "${document}") || exit "${NOTHING_RENDERED}"
+		fi
+		formats="${formats_of["${group}"]}"
 		if [[ "${formats}" == *$'\n'* ]]; then
 			q2_render_formats "${document}" "${formats}"
 		fi

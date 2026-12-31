@@ -106,7 +106,8 @@ render site >/dev/null
 check 'a project below the root that copies _extensions gets no link' 'no link' "$(link_of site)"
 
 # The cases below run Quarto 2. Quarto 1 only reports the formats and the
-# documents, from the files FORMATS and INPUTS of the work directory.
+# documents, from the files FORMATS and INPUTS of the work directory. A line of
+# INPUTS can also hold the "format" of the front matter, as JSON.
 mkdir -p "${WORK}/q2-bin"
 cat >"${WORK}/q2-bin/quarto" <<'STUB'
 #!/usr/bin/env bash
@@ -115,8 +116,14 @@ if [[ "$1" != "inspect" ]]; then
 	exit 1
 fi
 if [[ "$2" == "." ]]; then
-	jq -Rn --arg root "${PWD}" '{files: {input: [inputs | "\($root)/\(.)"]}}' "${WORKDIR}/INPUTS"
+	jq -Rn --arg root "${PWD}" '
+		[inputs | capture("^(?<path>[^ ]+)( (?<format>.+))?$")] as $documents
+		| {files: {input: [$documents[] | "\($root)/\(.path)"]},
+			fileInformation: ([$documents[] | select(.format)
+				| {(.path): {metadata: {format: (.format | fromjson)}}}] | add // {})}
+	' "${WORKDIR}/INPUTS"
 else
+	echo "${2#./}" >>"${WORKDIR}/inspected"
 	jq -Rn --arg file "${2#./}" '
 		{formats: ([inputs | split(" ") | select(.[0] == $file) | .[1:][] | {(.): {}}] | add // {})}
 	' "${WORKDIR}/FORMATS"
@@ -154,7 +161,7 @@ render_q2() {
 		cd "${ENTRY}/repo/${1:-.}"
 		PATH="${WORK}/q2-bin:${PATH}" EXT_TYPE=example EXT_ID=o/a WORKDIR="${ENTRY}" \
 			LOG_DIR="${ENTRY}/logs" IMAGE_VENV="${WORK}/none" QUARTO_CHANNEL="${2-q2}" \
-			bash <"${HERE}/../render-inner.sh"
+			RUN_TIMEOUT="${STUB_TIMEOUT:-300}" bash <"${HERE}/../render-inner.sh"
 	) >&2 || STATUS=$?
 	CALLS="$(paste -sd '|' - <"${ENTRY}/calls" 2>/dev/null)" || CALLS=""
 }
@@ -172,6 +179,28 @@ render_q2
 check 'Quarto 2 renders a project, then the documents with several formats' \
 	'0 render -M latex-auto-install:true --json-errors|render a.qmd --to html -M latex-auto-install:true --json-errors|render a.qmd --to typst -M latex-auto-install:true --json-errors' \
 	"${STATUS} ${CALLS}"
+
+# Print the documents that Quarto 1 inspected.
+inspected() {
+	paste -sd ' ' - <"${ENTRY}/inspected"
+}
+
+make_repo q2-project-shared _quarto.yml a.qmd b.qmd c.qmd e.qmd f.qmd sub/d.qmd
+printf '%s\n' 'a.qmd null' 'b.qmd null' 'c.qmd {"html":{},"pdf":{}}' \
+	'e.qmd {"html":{"toc":true},"pdf":{}}' 'f.qmd {"html":{},"pdf":false}' 'sub/d.qmd null' >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html typst' 'b.qmd html typst' 'c.qmd html pdf' 'e.qmd html pdf' 'f.qmd html' 'sub/d.qmd docx' >"${ENTRY}/FORMATS"
+render_q2
+check 'documents with the same directory and format share one inspection' \
+	'a.qmd c.qmd f.qmd sub/d.qmd' "$(inspected)"
+check 'a document that shares an inspection renders to each format' \
+	'a.qmd html a.qmd typst b.qmd html b.qmd typst c.qmd html c.qmd pdf e.qmd html e.qmd pdf' \
+	"$(sed -n 's/^render \([^ ]*\) --to \([^ ]*\) .*/\1 \2/p' "${ENTRY}/calls" | paste -sd ' ' -)"
+
+make_repo q2-project-no-metadata _quarto.yml a.qmd b.qmd
+printf '%s\n' a.qmd b.qmd >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html' 'b.qmd html' >"${ENTRY}/FORMATS"
+render_q2
+check 'documents with no reported front matter are inspected one by one' 'a.qmd b.qmd' "$(inspected)"
 
 make_repo q2-empty-project _quarto.yml
 render_q2
@@ -194,6 +223,14 @@ echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
 STUB_Q2_EXITS='1 1' STUB_Q2_STDERR='{"code":"Q-1-@"}' render_q2
 check 'two failures stop the entry' '1 2' "${STATUS} $(wc -l <"${ENTRY}/calls" | tr -d ' ')"
 check 'a failure keeps its diagnostics' '{"code":"Q-1-2"}' "$(cat "${ENTRY}/logs/q2-diagnostics.jsonl")"
+
+make_repo q2-no-time a.qmd
+echo 'a.qmd html' >"${ENTRY}/FORMATS"
+STUB_TIMEOUT=0 STUB_Q2_EXITS='1 0' STUB_Q2_STDERR='{"code":"Q-1-@"}' render_q2
+check 'a failure is final when a second run does not fit in the time limit' '1 1' \
+	"${STATUS} $(wc -l <"${ENTRY}/calls" | tr -d ' ')"
+check 'a failure with no second run keeps its diagnostics' '{"code":"Q-1-1"}' \
+	"$(cat "${ENTRY}/logs/q2-diagnostics.jsonl")"
 
 make_repo q2-lines a.qmd
 echo 'a.qmd html typst' >"${ENTRY}/FORMATS"

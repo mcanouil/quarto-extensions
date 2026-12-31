@@ -1,0 +1,225 @@
+name: Render and Publish
+
+# The render and publication jobs that the Quarto 1 and Quarto 2 tests share.
+# The caller builds the matrix, and calls this workflow only when there is
+# something to render. The env of a caller does not reach a called workflow, so
+# each setting is an input.
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        description: "Test matrix from build-matrix.sh, as JSON"
+        type: string
+        required: true
+      skipped:
+        description: "Skipped extensions from build-matrix.sh, as a JSON array"
+        type: string
+        required: true
+      channels:
+        description: "Channels to publish, separated by spaces"
+        type: string
+        required: true
+      results_file:
+        description: "File of the quarto-tests branch that holds the results"
+        type: string
+        required: true
+      render_concurrency:
+        description: "Number of concurrent renders per batch, empty for the default"
+        type: string
+        default: ""
+      q2_version:
+        description: "Quarto 2 version, empty for a run without Quarto 2"
+        type: string
+        default: ""
+      q2_sha256:
+        description: "SHA-256 of the Quarto 2 archive, needed with q2_version"
+        type: string
+        default: ""
+    secrets:
+      APP_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-extensions:
+    name: test-extensions (batch ${{ matrix.batch_index }}, ${{ matrix.quarto_channel }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      IMAGE: ${{ matrix.image_ref }}
+      QUARTO_CHANNEL: ${{ matrix.quarto_channel }}
+      RENDER_CONCURRENCY: ${{ inputs.render_concurrency }}
+      Q2_VERSION: ${{ inputs.q2_version }}
+      Q2_SHA256: ${{ inputs.q2_sha256 }}
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts/test-extensions
+          sparse-checkout-cone-mode: false
+
+      # The catalogue runs one pinned framework version against every entry, so
+      # results are comparable and an upgrade is a single reviewable change.
+      # The ref is the tag's commit rather than the tag, because this code is
+      # mounted into the container that runs third-party extensions and a
+      # moved tag would change it without a change here. The image the same
+      # container runs is digest pinned for the same reason.
+      # Quarto 2 only renders, so its runs do not need the framework.
+      - name: Checkout the test framework
+        if: matrix.quarto_channel != 'q2'
+        uses: actions/checkout@v7
+        with:
+          repository: mcanouil/quarto-extension-test
+          # Tag 0.1.0
+          ref: "09e2dc09029ee8662f01976846dd88fc204952c5"
+          path: extension-test
+          persist-credentials: false
+
+      - name: Write extensions batch to file
+        env:
+          EXTENSIONS_JSON: ${{ toJSON(matrix.extensions) }}
+        run: printf '%s\n' "${EXTENSIONS_JSON}" > extensions-batch.json
+
+      - name: Inspect batch
+        id: inspect-batch
+        run: |
+          set -euo pipefail
+          ext_count=$(jq 'length' extensions-batch.json)
+          echo "count=${ext_count}" >> "${GITHUB_OUTPUT}"
+          if [[ "${ext_count}" -eq 0 ]]; then
+            echo "::notice::No extensions in this batch."
+            echo '[]' > results.json
+            mkdir -p logs
+          fi
+
+      - name: Prepare render image
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/prepare-image.sh
+
+      - name: Clone extensions
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/clone-extensions.sh
+
+      - name: Render extensions
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/render-extensions.sh
+
+      - name: Upload results
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
+          path: results.json
+          retention-days: 7
+
+      - name: Enforce log limits
+        id: enforce-log-limits
+        if: always()
+        env:
+          MAX_LOG_FILE_BYTES: "10485760"
+          MAX_LOG_FILES: "300"
+          MAX_LOG_TOTAL_BYTES: "104857600"
+        run: bash .github/scripts/test-extensions/enforce-log-limits.sh
+
+      - name: Upload logs
+        uses: actions/upload-artifact@v7
+        if: always() && steps.enforce-log-limits.outcome == 'success'
+        with:
+          name: logs-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
+          path: logs/
+          retention-days: 7
+
+  summarise-and-publish:
+    needs: [test-extensions]
+    # A failed batch must not stop the publication of the others.
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      CHANNELS: ${{ inputs.channels }}
+      RESULTS_FILE: ${{ inputs.results_file }}
+    steps:
+      - name: Get the token
+        id: token
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+          require-app: true
+
+      - name: Setup git and check branch
+        id: setup
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The branch may be initialised with git init below, which has no
+          # checkout credentials, so git pushes through gh.
+          gh auth setup-git
+          if gh api "repos/${GITHUB_REPOSITORY}/branches/quarto-tests" >/dev/null 2>&1; then
+            echo "branch-exists=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "branch-exists=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Checkout quarto-tests branch
+        if: steps.setup.outputs.branch-exists == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: quarto-tests
+          token: ${{ steps.token.outputs.token }}
+
+      - name: Initialise if branch does not exist
+        if: steps.setup.outputs.branch-exists == 'false'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git checkout --orphan quarto-tests
+          echo '{}' > "${RESULTS_FILE}"
+          git add "${RESULTS_FILE}"
+          git commit -m "ci: initialise quarto-tests branch"
+          if ! git push -u origin quarto-tests; then
+            echo "::warning::Branch initialisation raced with another run. Fetching existing branch."
+            git fetch origin quarto-tests
+            git checkout -B quarto-tests origin/quarto-tests
+          fi
+
+      - name: Download all result artefacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artefacts
+          pattern: results-batch-*
+
+      - name: Download all log artefacts
+        uses: actions/download-artifact@v8
+        with:
+          path: downloaded-logs
+          pattern: logs-batch-*
+          merge-multiple: true
+
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts/test-extensions
+          sparse-checkout-cone-mode: false
+          path: _scripts
+
+      - name: Publish results
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SKIPPED: ${{ inputs.skipped }}
+        shell: bash
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/publish-results.sh"
