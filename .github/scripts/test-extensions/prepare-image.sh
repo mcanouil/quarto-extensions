@@ -5,7 +5,8 @@ set -euo pipefail
 # render-extensions.sh: pull the test image and apply a job-level overlay
 # (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID).
 # With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2, and the
-# Pandoc that it needs. Its Typst is the one of Quarto 1.
+# Pandoc and Node that it needs, and a Julia that any user can run. Its Typst
+# is the one of Quarto 1.
 # Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one),
 #   Q2_VERSION (optional), Q2_SHA256 (hash of the Linux archive, needed with
 #   Q2_VERSION)
@@ -19,6 +20,10 @@ source "${SCRIPT_DIR}/retry.sh"
 # image of the release channel does not have.
 PANDOC_VERSION="3.15"
 PANDOC_SHA256="b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac"
+# Quarto 2 runs its Julia engine in Node, and with the Node 22 of the image it
+# reports that the runtime of the engine is not available.
+NODE_VERSION="24.24.0"
+NODE_SHA256="dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937"
 
 Q2_VERSION="${Q2_VERSION:-}"
 Q2_SHA256="${Q2_SHA256:-}"
@@ -96,18 +101,26 @@ if [[ -n "${Q2_VERSION}" ]]; then
 		--build-arg Q2_SHA256="${Q2_SHA256}" \
 		--build-arg PANDOC_VERSION="${PANDOC_VERSION}" \
 		--build-arg PANDOC_SHA256="${PANDOC_SHA256}" \
+		--build-arg NODE_VERSION="${NODE_VERSION}" \
+		--build-arg NODE_SHA256="${NODE_SHA256}" \
 		- <<'OVERLAY'
 FROM render-image
 ARG Q2_VERSION
 ARG Q2_SHA256
 ARG PANDOC_VERSION
 ARG PANDOC_SHA256
+ARG NODE_VERSION
+ARG NODE_SHA256
 USER root
 ADD --checksum=sha256:${Q2_SHA256} https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/q2-${Q2_VERSION}-linux_amd64.tar.gz /tmp/q2.tar.gz
 RUN tar -xzf /tmp/q2.tar.gz -C /usr/local/bin q2 && chmod 755 /usr/local/bin/q2 && rm /tmp/q2.tar.gz
 ADD --checksum=sha256:${PANDOC_SHA256} https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz /tmp/pandoc.tar.gz
 RUN tar -xzf /tmp/pandoc.tar.gz -C /usr/local --strip-components=1 pandoc-${PANDOC_VERSION}/bin/pandoc && rm /tmp/pandoc.tar.gz
 RUN ln -s /opt/quarto/bin/tools/x86_64/typst /usr/local/bin/typst
+ADD --checksum=sha256:${NODE_SHA256} https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz /tmp/node.tar.gz
+RUN tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1 node-v${NODE_VERSION}-linux-x64/bin/node && rm /tmp/node.tar.gz
+# Only the owner of /home/vscode can reach the Julia that the image holds there.
+RUN mv /home/vscode/.julia/juliaup/julia-*/ /opt/julia && ln -s /opt/julia/bin/julia /usr/local/bin/julia
 OVERLAY
 	echo "Added Quarto 2 ${Q2_VERSION}."
 fi
