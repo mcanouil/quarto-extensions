@@ -311,12 +311,12 @@ entries_by_channel=$(jq -c --argjson channels "${channels_json}" '
 # stored result, so the per-channel filter would keep them all and the log line
 # would claim a selection that did not happen.
 if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
-  entries_file=$(mktemp)
-  printf '%s' "${entries_by_channel}" >"${entries_file}"
+  by_channel_file=$(mktemp)
+  printf '%s' "${entries_by_channel}" >"${by_channel_file}"
   # Pass large JSON via files (--slurpfile) rather than --argjson so the entry
   # list and test history do not overflow ARG_MAX on the jq command line.
   # --slurpfile wraps each file's content in an array, hence $e[0] and $tr[0].
-  entries_by_channel=$(jq -nc --slurpfile e "${entries_file}" --slurpfile tr "${RESULTS_FILE}" '
+  entries_by_channel=$(jq -nc --slurpfile e "${by_channel_file}" --slurpfile tr "${RESULTS_FILE}" '
     def core(v): (v // "" | split("+")[0] | split("-")[0]
       | split(".") | map((tonumber? // 0)) | . + [0, 0, 0, 0] | .[0:4]);
     def suffix(v): (v // "" | split("+")[0] | split("-")[1:] | join("-"));
@@ -340,7 +340,7 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
     | $e[0]
     | with_entries(.key as $ch | .value |= map(select(selected($results; .id; $ch))))
   ')
-  rm -f "${entries_file}"
+  rm -f "${by_channel_file}"
   echo "Failing-only selection: $(jq -r 'to_entries | map("\(.key)=\(.value | length)") | join(", ")' <<<"${entries_by_channel}")"
 fi
 count=$(jq 'map(length) | add' <<<"${entries_by_channel}")
