@@ -74,11 +74,12 @@ render_single_qmd() {
 }
 
 # Whether a project puts _extensions in place itself, for example with a
-# pre-render copy. A link would collide with that copy. A comment does not count.
+# pre-render copy. A link would collide with that copy. A comment counts too: a
+# script can make the copy, and the comment is then the only sign of it.
 # Arguments:
 #   $@ - Project files, which can be missing
 manages_extensions() {
-	[[ "$(sed -E 's/(^|[[:space:]])#.*$//' "$@" 2>/dev/null)" == *_extensions* ]]
+	grep -qs '_extensions' "$@"
 }
 
 # A project below the root of the repository does not see the _extensions of the
