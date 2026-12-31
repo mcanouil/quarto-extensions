@@ -112,7 +112,6 @@ check 'the summary lists the codes' '- `Q-13-4`: 1' "$(line 'Q-13-4')"
 check 'only a code reaches the summary' 'no line' "$(line 'not a code')"
 check 'the codes are not stored' 'null' "$(jq -c '."o/bad".results[0].codes' "${RUN}/q2-results.json")"
 
-# With one artefact, download-artifact adds no folder for it.
 publish one-batch q2 q2-results.json "${q2_results}" ''
 check 'the results of a single batch are published' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
 check 'the summary counts the results of a single batch' '- **Extensions tested:** 2' "$(line 'Extensions tested')"
