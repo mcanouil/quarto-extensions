@@ -363,7 +363,8 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
 }
 
 .test-badge-btn,
-.basics-btn {
+.basics-btn,
+.older-tests-toggle {
   font-size: 0.75rem;
   line-height: 1.2;
   display: inline-flex;
@@ -417,6 +418,23 @@ $status-missing: if($is-dark, #e0a458, #8f5511);
 
 #extension-modal code {
   font-size: 0.8rem;
+}
+
+.test-history tr > :first-child {
+  width: 24px;
+  padding-inline: 0;
+}
+
+.older-tests-toggle {
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: inherit;
+
+  &[aria-expanded="true"] i {
+    transform: rotate(90deg);
+  }
 }
 
 // ===========================================================================
