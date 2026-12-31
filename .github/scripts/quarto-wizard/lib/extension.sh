@@ -195,7 +195,7 @@ record_is_current() {
   local record_file="$1"
   local key="$2"
   local repo_info="$3"
-  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl]'
+  local fields='[.author, .updatedAt, .pushedAt, .latestRelease, .latestReleaseUrl, (.isArchived // false)]'
 
   local stored current
   stored=$(jq -c --arg key "${key}" ".[\$key] // {} | ${fields}" "${record_file}" 2>/dev/null) || return 1

@@ -58,7 +58,8 @@ jq -n \
           author: (if ($e.author // "") == "" or $e.author == "null" then $e.owner else $e.author end),
           created: $e.createdAt,
           modified: $e.pushedAt,
-          categories: ($e.repositoryTopics // []),
+          categories: (($e.repositoryTopics // []) as $topics
+            | $topics + (if $e.isArchived == true then ["archived"] - $topics else [] end)),
           hasTopics: ((($e.repositoryTopics // []) - ["template", "example"]) | length > 0),
           contributes: ($e.contributes // []),
           formats: ($e.formats // []),

@@ -38,6 +38,10 @@ grid:
 
     <div class="quick-filters mb-3">
       <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
+        <button type="button" class="btn btn-sm btn-outline-body active" id="active-filter" aria-pressed="true"
+          title="Updated in the last 365 days, and not deprecated, superseded or archived.">
+          <i class="bi bi-activity" aria-hidden="true"></i> Active
+        </button>
         <button type="button" class="btn btn-sm btn-outline-success filter-chip" data-filter="test-pass"
           aria-pressed="false">
           <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Passing
@@ -119,9 +123,12 @@ grid:
     </div>
   </form>
 
-  <p id="extensions-counter" class="mb-3 text-muted text-center" aria-live="polite">
-    <em>Loading extensions…</em>
-  </p>
+  <div class="d-flex flex-wrap justify-content-center align-items-center column-gap-3 row-gap-1 mb-3">
+    <p id="extensions-counter" class="mb-0 text-muted text-center" aria-live="polite">
+      <em>Loading extensions…</em>
+    </p>
+    <button type="button" class="btn btn-outline-body btn-sm d-none" id="show-hidden">Show hidden extensions</button>
+  </div>
 
   <noscript>
     <div class="alert alert-warning" role="alert">
@@ -134,8 +141,9 @@ grid:
 
   <div id="extensions-empty" class="d-none">
     <i class="bi bi-search" aria-hidden="true"></i>
-    <p class="mt-3 mb-1"><strong>No extensions match the current filters.</strong></p>
+    <p class="mt-3 mb-1"><strong id="extensions-empty-reason">No extensions match the current filters.</strong></p>
     <p class="text-muted">Try a different search term, or clear the filters to start again.</p>
+    <button type="button" class="btn btn-outline-body btn-sm d-none" id="empty-show-hidden">Show hidden extensions</button>
     <button type="button" class="btn btn-outline-body btn-sm" id="empty-clear-filters">
       <i class="bi bi-x-circle" aria-hidden="true"></i> Clear filters
     </button>

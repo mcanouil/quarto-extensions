@@ -13,6 +13,7 @@
   description: (if .description == "" then "No description available." else .description end),
   openGraphImageUrl: .openGraphImageUrl,
   stargazerCount: (.stargazerCount // 0),
+  isArchived: (.isArchived // false),
   licenseInfo: (.licenseInfo.name // "none"),
   url: .url,
   latestRelease: (.latestRelease.tagName // "none"),

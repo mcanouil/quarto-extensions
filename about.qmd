@@ -52,6 +52,12 @@ Please make sure that:
 
 :::
 
+## Active Extensions
+
+The list of extensions opens with the **Active** filter on.
+An extension is active when its repository has a push in the last 365 days, and is not `deprecated`, `superseded` or `archived`.
+To see all the extensions, select **Active** to turn the filter off.
+
 ## Extension Status Indicators
 
 Extensions can display status banners to indicate their maintenance or development state.
@@ -63,6 +69,8 @@ Add one of the following topics to your GitHub repository to display a status ba
 - [{{< iconify bi:flask >}} experimental]{.status-banner .status-experimental} - For extensions that are in early development or testing phase.
 - [{{< iconify bi:check-circle-fill >}} stable]{.status-banner .status-stable} - For extensions that are production-ready and actively maintained.
 
+The `archived` banner also appears when the repository is archived on GitHub, without a topic.
+
 If multiple status topics are present, the priority order is: `superseded` > `deprecated` > `archived` > `experimental` > `stable`.
 
 ## Repository Basics
@@ -72,8 +80,8 @@ A line through an icon means that the item is missing.
 Select the icons to open a checklist that tells how to add each missing item.
 
 - {{< iconify bi:card-text >}} **Description**: The repository has a description.
-- {{< iconify bi:tags >}} **Topics**: At least one topic says what the extension does. Topics such as `quarto` or `quarto-extension` do not count.
-- {{< iconify bi:bookmark >}} **Stable version**: At least one release or tag has a stable version, such as `1.2.3` or `v1.2.3`. Pre-releases do not count.
+- {{< iconify bi:hash >}} **Topics**: At least one topic says what the extension does. Topics such as `quarto` or `quarto-extension` do not count.
+- {{< iconify bi:tag >}} **Stable version**: At least one release or tag has a stable version, such as `1.2.3` or `v1.2.3`. Pre-releases do not count.
 - {{< iconify bi:file-earmark-text >}} **Licence**: GitHub finds a licence in the repository.
 
 ## Disclaimer
