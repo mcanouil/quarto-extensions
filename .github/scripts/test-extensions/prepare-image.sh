@@ -3,10 +3,10 @@ set -euo pipefail
 
 # Prepare the local 'render-image' used by clone-extensions.sh and
 # render-extensions.sh: pull the test image and apply a job-level overlay
-# (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID).
+# (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID,
+# and a Python environment and a Julia that any user can run).
 # With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2, and the
-# Pandoc and Node that it needs, and a Julia that any user can run. Its Typst
-# is the one of Quarto 1.
+# Pandoc and Node that it needs. Its Typst is the one of Quarto 1.
 # Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one),
 #   Q2_VERSION (optional), Q2_SHA256 (hash of the Linux archive, needed with
 #   Q2_VERSION)
@@ -93,6 +93,8 @@ RUN if [ -d /opt/tinytex ] && [ -n "${CTAN_MIRROR}" ] && command -v tlmgr >/dev/
     tlmgr repository set "${CTAN_MIRROR}" && tlmgr update --self; \
     fi
 RUN if [ -d /opt/tinytex ]; then chown -R "${HOST_UID}:${HOST_GID}" /opt/tinytex; fi
+# Only the owner of /home/vscode can reach the tools that the image holds there.
+RUN chmod o+x /home/vscode && ln -s /home/vscode/.julia/juliaup/julia-*/bin/julia /usr/local/bin/julia
 OVERLAY
 
 if [[ -n "${Q2_VERSION}" ]]; then
@@ -119,8 +121,6 @@ RUN tar -xzf /tmp/pandoc.tar.gz -C /usr/local --strip-components=1 pandoc-${PAND
 RUN ln -s /opt/quarto/bin/tools/x86_64/typst /usr/local/bin/typst
 ADD --checksum=sha256:${NODE_SHA256} https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz /tmp/node.tar.gz
 RUN tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1 node-v${NODE_VERSION}-linux-x64/bin/node && rm /tmp/node.tar.gz
-# Only the owner of /home/vscode can reach the Julia that the image holds there.
-RUN mv /home/vscode/.julia/juliaup/julia-*/ /opt/julia && ln -s /opt/julia/bin/julia /usr/local/bin/julia
 OVERLAY
 	echo "Added Quarto 2 ${Q2_VERSION}."
 fi

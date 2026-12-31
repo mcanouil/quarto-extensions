@@ -108,6 +108,10 @@ check 'every container has a name and is removed' \
 			| if $calls[$n + 1] == ["rm", "-f", $name] then $name else "\($name):kept" end]
 		| join(" ")' "${RUN}/calls")"
 
+check 'a time limit can stop every container' '6 0' \
+	"$(jq -rs '[.[] | select(.[0] == "run" and index("-v"))]
+		| "\(length) \(map(select(index("--init") | not)) | length)"' "${RUN}/calls")"
+
 check 'no container mounts the published logs' '0' \
 	"$(jq -s --arg logs "${RUN}/logs" '
 		[.[] | . as $call | range(length) | select($call[.] == "-v") | $call[. + 1]
@@ -329,9 +333,6 @@ check 'a blocking code of Quarto 2 fails an entry with exit 0' \
 	'o/first|fail|render|Q-16-3 o/second|pass||' "$(results)"
 check 'the other codes are in the result' '[["Q-13-4"],[]]' "$(jq -c 'map(.codes)' "${RUN}/results.json")"
 check 'no text of a container is in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
-check 'a time limit can stop each render of Quarto 2' '2 0' \
-	"$(jq -rs '[.[] | select(index("EXT_TYPE=document"))]
-		| "\(length) \(map(select(index("--init") | not)) | length)"' "${RUN}/calls")"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 CHANNEL=q2 run_batch q2-exit "${BATCH}" '
