@@ -16,6 +16,7 @@ project:
     - mv quarto-extensions.json extensions.json
     - bash -c "bash assets/scripts/fetch-data-branch.sh quarto-tests || true"
     - bash -c "git restore --source=quarto-tests test-results.json || echo '{}' > test-results.json"
+    - bash -c "git restore --source=quarto-tests q2-results.json || echo '{}' > q2-results.json"
     - bash assets/scripts/build-index.sh
   resources:
     # Consumed by the client renderer on this site.
