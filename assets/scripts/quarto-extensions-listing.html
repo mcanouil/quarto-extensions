@@ -33,14 +33,14 @@
     // An extension is active for this many whole days after its last push, the
     // limit that a new submission must also meet (check-maturity.sh).
     const MAX_IDLE_DAYS = 365;
-    const RETIRED_STATUSES = new Set(['deprecated', 'superseded', 'archived']);
 
     const els = {
       results: document.getElementById('extensions-results'),
       empty: document.getElementById('extensions-empty'),
       emptyReason: document.getElementById('extensions-empty-reason'),
       active: document.getElementById('active-filter'),
-      showHidden: root.querySelectorAll('.show-hidden'),
+      showHidden: document.getElementById('show-hidden'),
+      emptyShowHidden: document.getElementById('empty-show-hidden'),
       counter: document.getElementById('extensions-counter'),
       search: document.getElementById('extension-search'),
       category: document.getElementById('category-filter'),
@@ -154,9 +154,9 @@
     // when the colour does not; superseded and deprecated previously shared
     // both a colour and an icon and so were indistinguishable.
     const STATUSES = [
-      { name: 'superseded', text: 'Superseded', icon: 'bi-arrow-right-circle-fill' },
-      { name: 'deprecated', text: 'Deprecated', icon: 'bi-exclamation-triangle-fill' },
-      { name: 'archived', text: 'Archived', icon: 'bi-archive-fill' },
+      { name: 'superseded', text: 'Superseded', icon: 'bi-arrow-right-circle-fill', retired: true },
+      { name: 'deprecated', text: 'Deprecated', icon: 'bi-exclamation-triangle-fill', retired: true },
+      { name: 'archived', text: 'Archived', icon: 'bi-archive-fill', retired: true },
       { name: 'experimental', text: 'Experimental', icon: 'bi-flask' },
       { name: 'stable', text: 'Stable', icon: 'bi-check-circle-fill' }
     ];
@@ -167,7 +167,7 @@
     };
 
     const isActive = (item) => Math.floor((Date.now() - new Date(item.modified)) / 86400000) <= MAX_IDLE_DAYS
-      && !item.categories.some((category) => RETIRED_STATUSES.has(category.toLowerCase()));
+      && !statusBanner(item.categories)?.retired;
 
     const repositoryBasics = (item) => [
       {
@@ -418,7 +418,8 @@
       els.loadMore.classList.toggle('d-none', shown >= visible.length);
       els.loadMore.textContent = `Load more (${visible.length - shown} remaining)`;
 
-      els.showHidden.forEach((button) => button.classList.toggle('d-none', hiddenCount === 0));
+      els.showHidden.classList.toggle('d-none', hiddenCount === 0 || visible.length === 0);
+      els.emptyShowHidden.classList.toggle('d-none', hiddenCount === 0);
       const hidden = hiddenCount === 0 ? ''
         : ` ${hiddenCount} ${hiddenCount === 1 ? 'other is' : 'others are'} hidden.`;
       els.emptyReason.textContent = hidden
@@ -432,7 +433,6 @@
         // The empty-state panel already explains this; a count here would only
         // repeat it as "Showing all 0".
         els.counter.innerHTML = '';
-        els.showHidden[0].classList.add('d-none');
         return;
       }
       const head = shown < visible.length ? `Showing ${shown} of ${visible.length}` : `Showing all ${visible.length}`;
@@ -648,7 +648,7 @@
 
     const setActive = (active) => {
       state.active = active;
-      syncActive();
+      setPressed(els.active, active);
       refresh({ push: true });
     };
 
@@ -656,7 +656,7 @@
 
     // The button that was clicked is hidden by the update, so the focus moves to
     // the control that brings the filter back.
-    els.showHidden.forEach((button) => button.addEventListener('click', () => {
+    [els.showHidden, els.emptyShowHidden].forEach((button) => button.addEventListener('click', () => {
       setActive(false);
       els.active.focus();
     }));
@@ -667,8 +667,7 @@
         const filter = chip.dataset.filter;
         if (state.filters.has(filter)) state.filters.delete(filter);
         else state.filters.add(filter);
-        chip.classList.toggle('active', state.filters.has(filter));
-        chip.setAttribute('aria-pressed', String(state.filters.has(filter)));
+        setPressed(chip, state.filters.has(filter));
         refresh({ push: true });
         return;
       }
@@ -743,13 +742,13 @@
       els.sortDirection.querySelector('i').className = descending ? 'bi bi-sort-down' : 'bi bi-sort-up';
     }
 
-    function syncActive() {
-      els.active.classList.toggle('active', state.active);
-      els.active.setAttribute('aria-pressed', String(state.active));
+    function setPressed(button, pressed) {
+      button.classList.toggle('active', pressed);
+      button.setAttribute('aria-pressed', String(pressed));
     }
 
     function syncControls() {
-      syncActive();
+      setPressed(els.active, state.active);
       els.search.value = state.query;
       els.category.value = state.category;
       els.format.value = state.format;
@@ -761,9 +760,7 @@
       els.gridView.checked = state.view === 'grid';
       els.listView.checked = state.view === 'list';
       root.querySelectorAll('.filter-chip').forEach((chip) => {
-        const active = state.filters.has(chip.dataset.filter);
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
+        setPressed(chip, state.filters.has(chip.dataset.filter));
       });
     }
 

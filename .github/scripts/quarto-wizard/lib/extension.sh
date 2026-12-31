@@ -186,8 +186,7 @@ read_repo_info() {
 # updatedAt alone misses new tags: a push changes pushedAt but not always
 # updatedAt. The latest tag and its release URL are compared too, because a
 # release can be created or flagged as a prerelease on a tag that already
-# exists, with no push. A record stored without the archived state counts as
-# not archived.
+# exists, with no push.
 # Arguments:
 #   $1 - record_file: Stored extension.json
 #   $2 - key: Lower-cased entry the record is stored under

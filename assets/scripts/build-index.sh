@@ -59,7 +59,7 @@ jq -n \
           created: $e.createdAt,
           modified: $e.pushedAt,
           categories: (($e.repositoryTopics // []) as $topics
-            | if $e.isArchived == true and ($topics | index("archived") | not) then $topics + ["archived"] else $topics end),
+            | $topics + (if $e.isArchived == true then ["archived"] - $topics else [] end)),
           hasTopics: ((($e.repositoryTopics // []) - ["template", "example"]) | length > 0),
           contributes: ($e.contributes // []),
           formats: ($e.formats // []),
