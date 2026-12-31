@@ -314,10 +314,12 @@ repo_root="$(cd "${WORKDIR}/repo" && pwd -P)"
 if [[ ! -e _extensions ]] && [[ "$(pwd -P)" == "${repo_root}/"* ]] &&
 	! manages_extensions _quarto.yml _quarto.yaml; then
 	ancestor="$(pwd -P)"
+	up=""
 	while [[ "${ancestor}" != "${repo_root}" ]]; do
 		ancestor="$(dirname "${ancestor}")"
+		up+="../"
 		if [[ -d "${ancestor}/_extensions" ]]; then
-			ln -s "${ancestor}/_extensions" _extensions
+			ln -s "${up}_extensions" _extensions
 			break
 		fi
 	done
@@ -336,7 +338,13 @@ if [[ -d "${root_ext}" ]]; then
 		[[ "${proj_dir}" == "." ]] && continue
 		[[ -e "${proj_dir}/_extensions" ]] && continue
 		manages_extensions "${qy}" && continue
-		ln -s "${root_ext}" "${proj_dir}/_extensions"
+		up=""
+		parent="${proj_dir}"
+		while [[ "${parent}" != "." ]]; do
+			parent="$(dirname "${parent}")"
+			up+="../"
+		done
+		ln -s "${up}_extensions" "${proj_dir}/_extensions"
 	done < <(find . \( -name _quarto.yml -o -name _quarto.yaml \) -not -path './_extensions/*' -not -path './docs/*' -print0)
 fi
 

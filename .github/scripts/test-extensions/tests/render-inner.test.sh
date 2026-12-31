@@ -88,11 +88,18 @@ check 'a project that copies _extensions gets no link' 'no link' "$(link_of exam
 make_repo below templates/site/_quarto.yml
 check 'a project below the root is rendered' 'project' "$(render templates/site)"
 check 'a project below the root gets the extensions of the repository' \
-	"${ENTRY}/repo/_extensions" "$(link_of templates/site)"
+	'../../_extensions' "$(link_of templates/site)"
+mv "${ENTRY}" "${ENTRY}-moved"
+check 'the link still works when the work directory is mounted elsewhere' \
+	'yes' "$([[ -f "${ENTRY}-moved/repo/templates/site/_extensions/demo/_extension.yml" ]] && echo yes || echo no)"
+
+make_repo nested examples/a/_quarto.yml example.qmd
+render >/dev/null
+check 'a nested project gets a relative link to the extensions' '../../_extensions' "$(link_of examples/a)"
 
 make_repo nearest sub/_extensions/other/_extension.yml sub/site/_quarto.yml
 render sub/site >/dev/null
-check 'the nearest _extensions wins' "${ENTRY}/repo/sub/_extensions" "$(link_of sub/site)"
+check 'the nearest _extensions wins' '../_extensions' "$(link_of sub/site)"
 
 make_repo outside site/_quarto.yml
 rm -rf "${ENTRY}/repo/_extensions"
