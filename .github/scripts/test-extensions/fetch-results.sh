@@ -36,8 +36,8 @@ if ! retry 3 2 fetch_results; then
 	exit 1
 fi
 
-# Some versions of jq accept an empty file, so the size has its own check.
-if [[ ! -s "${output}" ]] || ! jq -e 'type == "object"' "${output}" >/dev/null 2>&1; then
+# With -s, an empty file becomes an empty array, so it does not pass the check.
+if ! jq -es 'length == 1 and (.[0] | type == "object")' "${output}" >/dev/null 2>&1; then
 	echo "::error::test-results.json on the quarto-tests branch is empty or is not a JSON object."
 	exit 1
 fi
