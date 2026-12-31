@@ -4,12 +4,28 @@ set -euo pipefail
 # Prepare the local 'render-image' used by clone-extensions.sh and
 # render-extensions.sh: pull the test image and apply a job-level overlay
 # (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID).
-# Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one)
+# With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2.
+# Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one),
+#   Q2_VERSION (optional), Q2_SHA256 (hash of the Linux archive, needed with
+#   Q2_VERSION)
 # Outputs: docker image tagged 'render-image'
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=retry.sh
 source "${SCRIPT_DIR}/retry.sh"
+
+Q2_VERSION="${Q2_VERSION:-}"
+Q2_SHA256="${Q2_SHA256:-}"
+if [[ -n "${Q2_VERSION}" ]]; then
+	if [[ ! "${Q2_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+		echo "::error::Invalid Quarto 2 version '${Q2_VERSION}'."
+		exit 1
+	fi
+	if [[ ! "${Q2_SHA256}" =~ ^[0-9a-f]{64}$ ]]; then
+		echo "::error::Invalid SHA-256 '${Q2_SHA256}' for Quarto 2 ${Q2_VERSION}."
+		exit 1
+	fi
+fi
 
 if ! retry 3 5 docker pull "${IMAGE}"; then
 	echo "::error::Failed to pull image '${IMAGE}'."
@@ -67,5 +83,20 @@ RUN if [ -d /opt/tinytex ] && [ -n "${CTAN_MIRROR}" ] && command -v tlmgr >/dev/
     fi
 RUN if [ -d /opt/tinytex ]; then chown -R "${HOST_UID}:${HOST_GID}" /opt/tinytex; fi
 OVERLAY
+
+if [[ -n "${Q2_VERSION}" ]]; then
+	docker build -t render-image \
+		--build-arg Q2_VERSION="${Q2_VERSION}" \
+		--build-arg Q2_SHA256="${Q2_SHA256}" \
+		- <<'OVERLAY'
+FROM render-image
+ARG Q2_VERSION
+ARG Q2_SHA256
+USER root
+ADD --checksum=sha256:${Q2_SHA256} https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/q2-${Q2_VERSION}-linux_amd64.tar.gz /tmp/q2.tar.gz
+RUN tar -xzf /tmp/q2.tar.gz -C /usr/local/bin q2 && chmod 755 /usr/local/bin/q2 && rm /tmp/q2.tar.gz
+OVERLAY
+	echo "Added Quarto 2 ${Q2_VERSION}."
+fi
 
 echo "Prepared render-image from ${image_ref}."
