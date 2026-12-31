@@ -45,6 +45,9 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      - name: Install PyYAML
+        run: python3 -c 'import yaml' 2>/dev/null || python3 -m pip install PyYAML==6.0.5
+
       - name: Run the script tests
         run: |
           .github/scripts/test-extensions/tests/classify.test.sh
@@ -54,6 +57,7 @@ jobs:
           .github/scripts/test-extensions/tests/resolve-q2.test.sh
           .github/scripts/test-extensions/tests/q2-verdict.test.sh
           .github/scripts/test-extensions/tests/compare-outputs.test.sh
+          .github/scripts/test-extensions/tests/declare-quarto-2.test.sh
           .github/scripts/test-extensions/tests/isolation.test.sh
           .github/scripts/test-extensions/tests/render-inner.test.sh
           .github/scripts/test-extensions/tests/quarto-required.test.sh
