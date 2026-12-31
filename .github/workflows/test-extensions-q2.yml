@@ -94,170 +94,19 @@ jobs:
         working-directory: _data
         run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/build-matrix.sh"
 
-  test-extensions:
-    name: test-extensions (batch ${{ matrix.batch_index }}, ${{ matrix.quarto_channel }})
+  render:
     needs: [build-matrix]
     if: needs.build-matrix.outputs.render_count != '0'
-    runs-on: ubuntu-latest
+    uses: ./.github/workflows/render-and-publish.yml
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix: ${{ fromJSON(needs.build-matrix.outputs.matrix) }}
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: bash
-    env:
-      IMAGE: ${{ matrix.image_ref }}
-      QUARTO_CHANNEL: ${{ matrix.quarto_channel }}
-      RENDER_CONCURRENCY: ${{ inputs.render_concurrency }}
-      Q2_VERSION: ${{ needs.build-matrix.outputs.q2_version }}
-      Q2_SHA256: ${{ needs.build-matrix.outputs.q2_sha256 }}
-    steps:
-      - name: Checkout scripts
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: .github/scripts/test-extensions
-          sparse-checkout-cone-mode: false
-
-      - name: Write extensions batch to file
-        env:
-          EXTENSIONS_JSON: ${{ toJSON(matrix.extensions) }}
-        run: printf '%s\n' "${EXTENSIONS_JSON}" > extensions-batch.json
-
-      - name: Inspect batch
-        id: inspect-batch
-        run: |
-          set -euo pipefail
-          ext_count=$(jq 'length' extensions-batch.json)
-          echo "count=${ext_count}" >> "${GITHUB_OUTPUT}"
-          if [[ "${ext_count}" -eq 0 ]]; then
-            echo "::notice::No extensions in this batch."
-            echo '[]' > results.json
-            mkdir -p logs
-          fi
-
-      - name: Prepare render image
-        if: steps.inspect-batch.outputs.count != '0'
-        run: bash .github/scripts/test-extensions/prepare-image.sh
-
-      - name: Clone extensions
-        if: steps.inspect-batch.outputs.count != '0'
-        run: bash .github/scripts/test-extensions/clone-extensions.sh
-
-      - name: Render extensions
-        if: steps.inspect-batch.outputs.count != '0'
-        run: bash .github/scripts/test-extensions/render-extensions.sh
-
-      - name: Upload results
-        uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: results-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
-          path: results.json
-          retention-days: 7
-
-      - name: Enforce log limits
-        id: enforce-log-limits
-        if: always()
-        env:
-          MAX_LOG_FILE_BYTES: "10485760"
-          MAX_LOG_FILES: "300"
-          MAX_LOG_TOTAL_BYTES: "104857600"
-        run: bash .github/scripts/test-extensions/enforce-log-limits.sh
-
-      - name: Upload logs
-        uses: actions/upload-artifact@v7
-        if: always() && steps.enforce-log-limits.outcome == 'success'
-        with:
-          name: logs-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
-          path: logs/
-          retention-days: 7
-
-  summarise-and-publish:
-    needs: [build-matrix, test-extensions]
-    if: >-
-      always() && needs.build-matrix.result == 'success' &&
-      needs.build-matrix.outputs.render_count != '0'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Get the token
-        id: token
-        uses: mcanouil/release-actions/token@v1
-        with:
-          app-id: ${{ vars.APP_ID }}
-          app-key: ${{ secrets.APP_KEY }}
-          require-app: true
-
-      - name: Setup git and check branch
-        id: setup
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The branch may be initialised with git init below, which has no
-          # checkout credentials, so git pushes through gh.
-          gh auth setup-git
-          if gh api "repos/${GITHUB_REPOSITORY}/branches/quarto-tests" >/dev/null 2>&1; then
-            echo "branch-exists=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "branch-exists=false" >> "${GITHUB_OUTPUT}"
-          fi
-
-      - name: Checkout quarto-tests branch
-        if: steps.setup.outputs.branch-exists == 'true'
-        uses: actions/checkout@v7
-        with:
-          ref: quarto-tests
-          token: ${{ steps.token.outputs.token }}
-
-      - name: Initialise if branch does not exist
-        if: steps.setup.outputs.branch-exists == 'false'
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git checkout --orphan quarto-tests
-          echo '{}' > "${RESULTS_FILE}"
-          git add "${RESULTS_FILE}"
-          git commit -m "ci: initialise quarto-tests branch"
-          if ! git push -u origin quarto-tests; then
-            echo "::warning::Branch initialisation raced with another run. Fetching existing branch."
-            git fetch origin quarto-tests
-            git checkout -B quarto-tests origin/quarto-tests
-          fi
-
-      - name: Download all result artefacts
-        uses: actions/download-artifact@v8
-        with:
-          path: artefacts
-          pattern: results-batch-*
-
-      - name: Download all log artefacts
-        uses: actions/download-artifact@v8
-        with:
-          path: downloaded-logs
-          pattern: logs-batch-*
-          merge-multiple: true
-
-      - name: Checkout scripts
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: .github/scripts/test-extensions
-          sparse-checkout-cone-mode: false
-          path: _scripts
-
-      - name: Publish results
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-          SKIPPED: ${{ needs.build-matrix.outputs.skipped }}
-        shell: bash
-        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/publish-results.sh"
+    with:
+      matrix: ${{ needs.build-matrix.outputs.matrix }}
+      skipped: ${{ needs.build-matrix.outputs.skipped }}
+      channels: q2
+      results_file: q2-results.json
+      render_concurrency: ${{ inputs.render_concurrency }}
+      q2_version: ${{ needs.build-matrix.outputs.q2_version }}
+      q2_sha256: ${{ needs.build-matrix.outputs.q2_sha256 }}
+    secrets:
+      APP_KEY: ${{ secrets.APP_KEY }}
