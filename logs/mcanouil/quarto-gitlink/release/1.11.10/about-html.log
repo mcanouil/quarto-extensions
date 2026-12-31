@@ -5,7 +5,7 @@ pandoc
   to: html
   output-file: about.html
   standalone: true
-  title-prefix: Gitlink Navbar Test
+  title-prefix: Gitlink Widget Without Repository
   section-divs: true
   html-math-method: mathjax
   wrap: none
@@ -20,25 +20,9 @@ metadata
   lang: en
   extensions:
     gitlink:
-      platform: github
-      repository-name: mcanouil/quarto-gitlink
-  theme:
-    light: flatly
-    dark: darkly
-  title: 'About #1'
-  subtitle: 'Follow-up to #1'
-  author: 'Owner of #1'
-  abstract: |
-    An abstract that closes #1.
-  
-    A second paragraph keeps the abstract as blocks.
-  description: 'A description that holds a reference to #1, which Quarto puts in a meta tag.'
-  about:
-    template: jolla
-    links:
-      - icon: github
-        text: Profile
-        href: https://github.com/mcanouil
+      widget:
+        enabled: true
+  title: About
   
 
 

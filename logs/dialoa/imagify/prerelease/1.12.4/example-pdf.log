@@ -51,8 +51,8 @@ No existing .aux file, so I'll make a simple one, and require run of *latex.
 
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
-
 Category 'other':
+
   Rerun of 'pdflatex' forced or previously required:
     Reason or flag: 'Initial setup'
 
@@ -70,7 +70,7 @@ This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded forma
 entering extended mode
 (./source.tex
 
-LaTeX2e <2026-11-01>
+LaTeX2e <2026-11-01> patch level 1
 L3 programming layer <2026-12-08>
 
 ! LaTeX Error: File `standalone.cls' not found.
@@ -112,7 +112,7 @@ Latexmk: Sometimes, the -f option can be used to get latexmk
   latexmk after you've corrected the files.
 
 [ERROR] Imagify: LaTeX compilation failed.
-Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:/tmp/quarto-sessionb032241df111ba8e/2edacee3f068294c//:/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
+Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:/tmp/quarto-session9217f595cfc0540e/bb0d159ed3f5bb89//:/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
 LaTeX source code:
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
@@ -208,13 +208,13 @@ q1 -- q2 -- q3; % make these edges plain
 
 \end{document}
 LaTeX log:
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.30)  30 DEC 2026 21:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 09:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **source.tex
 (./source.tex
-LaTeX2e <2026-11-01>
+LaTeX2e <2026-11-01> patch level 1
 L3 programming layer <2026-12-08>
 
 ! LaTeX Error: File `standalone.cls' not found.
@@ -232,10 +232,10 @@ l.7 \usepackage
 
  
 Here is how much of TeX's memory you used:
- 31 strings out of 468816
- 658 string characters out of 5451570
- 440744 words of memory out of 5000000
- 29444 multiletter control sequences out of 15000+600000
+ 31 strings out of 468814
+ 658 string characters out of 5451495
+ 440758 words of memory out of 5000000
+ 29446 multiletter control sequences out of 15000+600000
  628489 words of font info for 40 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  19i,0n,29p,105b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -269,7 +269,7 @@ This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded forma
 entering extended mode
 (./source.tex
 
-LaTeX2e <2026-11-01>
+LaTeX2e <2026-11-01> patch level 1
 L3 programming layer <2026-12-08>
 
 ! LaTeX Error: File `standalone.cls' not found.
@@ -303,7 +303,6 @@ Collected error summary (may duplicate other messages):
       Refer to 'source.log' and/or above output for details
 
 
-
 Latexmk: Sometimes, the -f option can be used to get latexmk
   to try to force complete processing.
   But normally, you will need to correct the file(s) that caused the
@@ -312,7 +311,7 @@ Latexmk: Sometimes, the -f option can be used to get latexmk
   latexmk after you've corrected the files.
 
 [ERROR] Imagify: LaTeX compilation failed.
-Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:/tmp/quarto-sessionb032241df111ba8e/2edacee3f068294c//:/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
+Command used: export TEXINPUTS=/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:/tmp/quarto-session9217f595cfc0540e/bb0d159ed3f5bb89//:/home/runner/work/quarto-extensions/quarto-extensions/test-14/repo/example-quarto//:; latexmk  -latex --interaction=nonstopmode --output-format=pdf source.tex
 LaTeX source code:
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
@@ -384,13 +383,13 @@ $
 
 \end{document}
 LaTeX log:
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.30)  30 DEC 2026 21:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 09:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **source.tex
 (./source.tex
-LaTeX2e <2026-11-01>
+LaTeX2e <2026-11-01> patch level 1
 L3 programming layer <2026-12-08>
 
 ! LaTeX Error: File `standalone.cls' not found.
@@ -408,10 +407,10 @@ l.7 \usepackage
 
  
 Here is how much of TeX's memory you used:
- 31 strings out of 468816
- 658 string characters out of 5451570
- 440744 words of memory out of 5000000
- 29444 multiletter control sequences out of 15000+600000
+ 31 strings out of 468814
+ 658 string characters out of 5451495
+ 440758 words of memory out of 5000000
+ 29446 multiletter control sequences out of 15000+600000
  628489 words of font info for 40 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  19i,0n,29p,105b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s

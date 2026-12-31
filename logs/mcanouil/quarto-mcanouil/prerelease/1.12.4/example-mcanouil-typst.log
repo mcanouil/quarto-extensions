@@ -1,0 +1,53 @@
+pandoc 
+
+  to: typst
+  output-file: example.typ
+  standalone: true
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  number-sections: true
+  
+
+metadata
+
+  section-numbering: 1.1.a
+  extensions:
+    preview-colour:
+      text: false
+      code: false
+    offset-headings:
+      quarto-shift-warning: false
+    typst-extras:
+      math-alt-fallback: tex
+    mcanouil:
+      preset: gold
+      type: report
+      layout: compact
+  date-format: long
+  crossref:
+    appendix-delim: ':'
+  font-paths: _extensions/mcanouil/fonts
+  mermaid:
+    theme: neutral
+  title: Quarterly review
+  subtitle: A starting point for the mcanouil formats
+  author:
+    - name: Mickaël Canouil
+      orcid: 0000-0002-3396-4549
+  date: '2026-11-16'
+  lang: en-GB
+  abstract: One source file renders to a PDF report, an HTML page and a slide deck, in the same preset.
+  
+
+[typst]: Compiling example.typ to example.pdf...
+DONE
+
+
+(WARN) PDF standard validation requested but verapdf is not installed.
+Install with: quarto install verapdf
+Standards requested: ua-1
+
+Output created: example.pdf
+
+

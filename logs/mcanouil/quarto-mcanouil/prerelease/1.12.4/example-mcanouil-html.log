@@ -1,0 +1,85 @@
+pandoc 
+
+  to: html
+  output-file: example.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+
+metadata
+
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en-GB
+  extensions:
+    preview-colour:
+      text: false
+      code: false
+    remember:
+      enabled: false
+    mcanouil:
+      preset: gold
+      type: report
+      layout: compact
+  respect-user-color-scheme: true
+  title-block-banner: true
+  lightbox: auto
+  theme:
+    light:
+      - _extensions/mcanouil/_vendor/quarto-kit/mixins.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/a11y.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/code.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/content.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/mermaid.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/print.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/title-block.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/workshop.scss
+      - _extensions/mcanouil/html/tokens.scss
+      - _extensions/mcanouil/html/base.scss
+      - _extensions/mcanouil/html/components.scss
+      - _extensions/mcanouil/html/navigation.scss
+      - _extensions/mcanouil/html/presets/_gold.scss
+      - _extensions/mcanouil/html/presets/_mono.scss
+      - _extensions/mcanouil/html/presets/_quarto.scss
+      - _extensions/mcanouil/html/presets/_terminal.scss
+      - _extensions/mcanouil/html/memo.scss
+      - _extensions/mcanouil/html/workshop.scss
+      - _extensions/mcanouil/html/decoration.scss
+    dark:
+      - _extensions/mcanouil/_vendor/quarto-kit/mixins.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/a11y.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/code.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/content.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/mermaid.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/print.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/title-block.scss
+      - _extensions/mcanouil/_vendor/quarto-kit/workshop.scss
+      - _extensions/mcanouil/html/tokens.scss
+      - _extensions/mcanouil/html/base.scss
+      - _extensions/mcanouil/html/components.scss
+      - _extensions/mcanouil/html/navigation.scss
+      - _extensions/mcanouil/html/presets/_gold.scss
+      - _extensions/mcanouil/html/presets/_mono.scss
+      - _extensions/mcanouil/html/presets/_quarto.scss
+      - _extensions/mcanouil/html/presets/_terminal.scss
+      - _extensions/mcanouil/html/memo.scss
+      - _extensions/mcanouil/html/workshop.scss
+      - _extensions/mcanouil/html/decoration.scss
+      - _extensions/mcanouil/html/scheme-dark.scss
+  title: Quarterly review
+  subtitle: A starting point for the mcanouil formats
+  author:
+    - name: Mickaël Canouil
+      orcid: 0000-0002-3396-4549
+  date: '2026-11-16'
+  abstract: One source file renders to a PDF report, an HTML page and a slide deck, in the same preset.
+  
+
+Output created: example.html
+
+

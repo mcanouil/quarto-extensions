@@ -100,7 +100,7 @@ Output created: example-typst.pdf
 
 pandoc 
   to: html
-  output-file: example-continuation.html
+  output-file: example-roman-period.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -112,18 +112,17 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: Continuing from a Previous Document
+  title: Roman Numerals with Period
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
-      start-at: 4
   
-Output created: example-continuation.html
+Output created: example-roman-period.html
 
 pandoc 
   to: latex
-  output-file: example-continuation.tex
+  output-file: example-roman-period.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -140,12 +139,11 @@ metadata
   header-includes:
     - \KOMAoption{captions}{tableheading}
   block-headings: true
-  title: Continuing from a Previous Document
+  title: Roman Numerals with Period
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
-      start-at: 4
   
 
 Rendering PDF
@@ -158,11 +156,11 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example-continuation.pdf
+Output created: example-roman-period.pdf
 
 pandoc 
   to: typst
-  output-file: example-continuation.typ
+  output-file: example-roman-period.typ
   standalone: true
   shift-heading-level-by: -1
   default-image-extension: svg
@@ -170,16 +168,95 @@ pandoc
   citeproc: false
   
 metadata
-  title: Continuing from a Previous Document
+  title: Roman Numerals with Period
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
-      start-at: 4
   
-[typst]: Compiling example-continuation.typ to example-continuation.pdf...DONE
+[typst]: Compiling example-roman-period.typ to example-roman-period.pdf...DONE
 
-Output created: example-continuation-typst.pdf
+Output created: example-roman-period-typst.pdf
+
+pandoc 
+  to: html
+  output-file: example-padded.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Zero-Padded Numbers with Period
+  extensions:
+    footnote-styles:
+      style: numeric-02
+      text-suffix: .
+  
+Output created: example-padded.html
+
+pandoc 
+  to: latex
+  output-file: example-padded.tex
+  standalone: true
+  pdf-engine: lualatex
+  variables:
+    graphics: true
+    tables: true
+  default-image-extension: pdf
+  
+metadata
+  documentclass: scrartcl
+  classoption:
+    - DIV=11
+    - numbers=noendperiod
+  papersize: letter
+  header-includes:
+    - \KOMAoption{captions}{tableheading}
+  block-headings: true
+  title: Zero-Padded Numbers with Period
+  extensions:
+    footnote-styles:
+      style: numeric-02
+      text-suffix: .
+  
+
+Rendering PDF
+running lualatex - 1
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+running lualatex - 2
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+
+Output created: example-padded.pdf
+
+pandoc 
+  to: typst
+  output-file: example-padded.typ
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  
+metadata
+  title: Zero-Padded Numbers with Period
+  extensions:
+    footnote-styles:
+      style: numeric-02
+      text-suffix: .
+  
+[typst]: Compiling example-padded.typ to example-padded.pdf...DONE
+
+Output created: example-padded-typst.pdf
 
 pandoc 
   to: html
@@ -275,7 +352,7 @@ Output created: example-custom-restart-typst.pdf
 
 pandoc 
   to: html
-  output-file: example-padded.html
+  output-file: example-alpha-paren.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -287,17 +364,17 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: Zero-Padded Numbers with Period
+  title: Letters with Parenthesis
   extensions:
     footnote-styles:
-      style: numeric-02
-      text-suffix: .
+      style: alpha-lower
+      text-suffix: )
   
-Output created: example-padded.html
+Output created: example-alpha-paren.html
 
 pandoc 
   to: latex
-  output-file: example-padded.tex
+  output-file: example-alpha-paren.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -314,11 +391,11 @@ metadata
   header-includes:
     - \KOMAoption{captions}{tableheading}
   block-headings: true
-  title: Zero-Padded Numbers with Period
+  title: Letters with Parenthesis
   extensions:
     footnote-styles:
-      style: numeric-02
-      text-suffix: .
+      style: alpha-lower
+      text-suffix: )
   
 
 Rendering PDF
@@ -331,11 +408,11 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example-padded.pdf
+Output created: example-alpha-paren.pdf
 
 pandoc 
   to: typst
-  output-file: example-padded.typ
+  output-file: example-alpha-paren.typ
   standalone: true
   shift-heading-level-by: -1
   default-image-extension: svg
@@ -343,92 +420,15 @@ pandoc
   citeproc: false
   
 metadata
-  title: Zero-Padded Numbers with Period
+  title: Letters with Parenthesis
   extensions:
     footnote-styles:
-      style: numeric-02
-      text-suffix: .
+      style: alpha-lower
+      text-suffix: )
   
-[typst]: Compiling example-padded.typ to example-padded.pdf...DONE
+[typst]: Compiling example-alpha-paren.typ to example-alpha-paren.pdf...DONE
 
-Output created: example-padded-typst.pdf
-
-pandoc 
-  to: html
-  output-file: example-symbols.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: Symbols
-  extensions:
-    footnote-styles:
-      style: symbols
-  
-Output created: example-symbols.html
-
-pandoc 
-  to: latex
-  output-file: example-symbols.tex
-  standalone: true
-  pdf-engine: lualatex
-  variables:
-    graphics: true
-    tables: true
-  default-image-extension: pdf
-  
-metadata
-  documentclass: scrartcl
-  classoption:
-    - DIV=11
-    - numbers=noendperiod
-  papersize: letter
-  header-includes:
-    - \KOMAoption{captions}{tableheading}
-  block-headings: true
-  title: Symbols
-  extensions:
-    footnote-styles:
-      style: symbols
-  
-
-Rendering PDF
-running lualatex - 1
-  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
-   restricted system commands enabled.
-  
-running lualatex - 2
-  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
-   restricted system commands enabled.
-  
-
-Output created: example-symbols.pdf
-
-pandoc 
-  to: typst
-  output-file: example-symbols.typ
-  standalone: true
-  shift-heading-level-by: -1
-  default-image-extension: svg
-  wrap: none
-  citeproc: false
-  
-metadata
-  title: Symbols
-  extensions:
-    footnote-styles:
-      style: symbols
-  
-[typst]: Compiling example-symbols.typ to example-symbols.pdf...DONE
-
-Output created: example-symbols-typst.pdf
+Output created: example-alpha-paren-typst.pdf
 
 pandoc 
   to: html
@@ -521,7 +521,7 @@ Output created: example-parens-typst.pdf
 
 pandoc 
   to: html
-  output-file: example-alpha-paren.html
+  output-file: example-symbols.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -533,17 +533,16 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: Letters with Parenthesis
+  title: Symbols
   extensions:
     footnote-styles:
-      style: alpha-lower
-      text-suffix: )
+      style: symbols
   
-Output created: example-alpha-paren.html
+Output created: example-symbols.html
 
 pandoc 
   to: latex
-  output-file: example-alpha-paren.tex
+  output-file: example-symbols.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -560,11 +559,10 @@ metadata
   header-includes:
     - \KOMAoption{captions}{tableheading}
   block-headings: true
-  title: Letters with Parenthesis
+  title: Symbols
   extensions:
     footnote-styles:
-      style: alpha-lower
-      text-suffix: )
+      style: symbols
   
 
 Rendering PDF
@@ -577,11 +575,11 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example-alpha-paren.pdf
+Output created: example-symbols.pdf
 
 pandoc 
   to: typst
-  output-file: example-alpha-paren.typ
+  output-file: example-symbols.typ
   standalone: true
   shift-heading-level-by: -1
   default-image-extension: svg
@@ -589,19 +587,18 @@ pandoc
   citeproc: false
   
 metadata
-  title: Letters with Parenthesis
+  title: Symbols
   extensions:
     footnote-styles:
-      style: alpha-lower
-      text-suffix: )
+      style: symbols
   
-[typst]: Compiling example-alpha-paren.typ to example-alpha-paren.pdf...DONE
+[typst]: Compiling example-symbols.typ to example-symbols.pdf...DONE
 
-Output created: example-alpha-paren-typst.pdf
+Output created: example-symbols-typst.pdf
 
 pandoc 
   to: html
-  output-file: example-roman-period.html
+  output-file: example-continuation.html
   standalone: true
   section-divs: true
   html-math-method: mathjax
@@ -613,17 +610,18 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  title: Roman Numerals with Period
+  title: Continuing from a Previous Document
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
+      start-at: 4
   
-Output created: example-roman-period.html
+Output created: example-continuation.html
 
 pandoc 
   to: latex
-  output-file: example-roman-period.tex
+  output-file: example-continuation.tex
   standalone: true
   pdf-engine: lualatex
   variables:
@@ -640,11 +638,12 @@ metadata
   header-includes:
     - \KOMAoption{captions}{tableheading}
   block-headings: true
-  title: Roman Numerals with Period
+  title: Continuing from a Previous Document
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
+      start-at: 4
   
 
 Rendering PDF
@@ -657,11 +656,11 @@ running lualatex - 2
    restricted system commands enabled.
   
 
-Output created: example-roman-period.pdf
+Output created: example-continuation.pdf
 
 pandoc 
   to: typst
-  output-file: example-roman-period.typ
+  output-file: example-continuation.typ
   standalone: true
   shift-heading-level-by: -1
   default-image-extension: svg
@@ -669,13 +668,14 @@ pandoc
   citeproc: false
   
 metadata
-  title: Roman Numerals with Period
+  title: Continuing from a Previous Document
   extensions:
     footnote-styles:
       style: roman-lower
       text-suffix: .
+      start-at: 4
   
-[typst]: Compiling example-roman-period.typ to example-roman-period.pdf...DONE
+[typst]: Compiling example-continuation.typ to example-continuation.pdf...DONE
 
-Output created: example-roman-period-typst.pdf
+Output created: example-continuation-typst.pdf
 

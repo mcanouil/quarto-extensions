@@ -5,7 +5,6 @@ pandoc
   to: html
   output-file: index.html
   standalone: true
-  title-prefix: Gitlink Navbar Test
   section-divs: true
   html-math-method: mathjax
   wrap: none
@@ -18,18 +17,24 @@ metadata
   link-citations: true
   date-format: long
   lang: en
+  csl: ../apa.csl
   extensions:
     gitlink:
       platform: github
       repository-name: mcanouil/quarto-gitlink
-  theme:
-    light: flatly
-    dark: darkly
-  title: 'Navbar href test: home'
+      mentions:
+        - jdoe
+  title: Citations and mentions
+  bibliography:
+    - ../refs.bib
   
 
+[WARNING] Citeproc: citation endhyphen- not found
+[WARNING] Citeproc: citation mixeduser not found
+[WARNING] Citeproc: citation smith_unknown_2021 not found
 
 
-Output created: _site/index.html
+
+Output created: index.html
 
 

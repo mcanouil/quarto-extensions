@@ -18,27 +18,31 @@ sh: 1: d2: not found
 Output created: README.md
 
 pandoc 
-  to: >-
-    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math_dollars
-  output-file: gfm.md
+  to: html
+  output-file: test.html
   standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
   default-image-extension: png
   
 metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
   title: D2 Extension For Quarto
   d2:
     layout: elk
   
 sh: 1: d2: not found
 Error running filter '/opt/quarto/share/filters/main.lua':
-string expected, got nil
-	while retrieving function argument contents
-	while retrieving arguments for function insert
+/opt/quarto/share/pandoc/datadir/_base64.lua:81: attempt to get length of a nil value (local 'str')
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:210: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:181>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:210: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:181>
 	[C]: in ?
 	[C]: in method 'walk'
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -49,7 +53,7 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -69,14 +73,12 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: sh: 1: d2: not found
 Error running filter '/opt/quarto/share/filters/main.lua':
-string expected, got nil
-	while retrieving function argument contents
-	while retrieving arguments for function insert
+/opt/quarto/share/pandoc/datadir/_base64.lua:81: attempt to get length of a nil value (local 'str')
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:210: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:181>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:210: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:181>
 	[C]: in ?
 	[C]: in method 'walk'
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -87,7 +89,7 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -108,27 +110,31 @@ stack traceback:
 ERROR: Pandoc conversion failed (exit code 83)
 Render failed, retrying once...
 pandoc 
-  to: >-
-    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math_dollars
-  output-file: gfm.md
+  to: html
+  output-file: test.html
   standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
   default-image-extension: png
   
 metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
   title: D2 Extension For Quarto
   d2:
     layout: elk
   
 sh: 1: d2: not found
 Error running filter '/opt/quarto/share/filters/main.lua':
-string expected, got nil
-	while retrieving function argument contents
-	while retrieving arguments for function insert
+/opt/quarto/share/pandoc/datadir/_base64.lua:81: attempt to get length of a nil value (local 'str')
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:210: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:181>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:210: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:181>
 	[C]: in ?
 	[C]: in method 'walk'
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -139,7 +145,7 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -159,14 +165,12 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 ERROR: sh: 1: d2: not found
 Error running filter '/opt/quarto/share/filters/main.lua':
-string expected, got nil
-	while retrieving function argument contents
-	while retrieving arguments for function insert
+/opt/quarto/share/pandoc/datadir/_base64.lua:81: attempt to get length of a nil value (local 'str')
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:210: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:181>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:210: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:181>
 	[C]: in ?
 	[C]: in method 'walk'
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
@@ -177,7 +181,7 @@ stack traceback:
 	/opt/quarto/share/filters/main.lua:1336: in upvalue 'run_emulated_filter_chain'
 	/opt/quarto/share/filters/main.lua:1374: in function </opt/quarto/share/filters/main.lua:1371>
 stack traceback:
-	...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:366: in function <...uarto-extensions/test-3/repo/tests/_extensions/d2/d2.lua:339>
+	...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:366: in function <...ions/quarto-extensions/test-3/repo/_extensions/d2/d2.lua:339>
 	[C]: in ?
 	[C]: in method 'walk'
 	/opt/quarto/share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'

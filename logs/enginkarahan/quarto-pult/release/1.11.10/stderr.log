@@ -1,44 +1,6 @@
 Cloning into 'repo'...
 pandoc 
   to: revealjs
-  output-file: template.html
-  standalone: true
-  wrap: none
-  default-image-extension: png
-  html-math-method:
-    method: mathjax
-    url: >-
-      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
-  slide-level: 2
-  
-metadata
-  link-citations: true
-  width: 1600
-  height: 900
-  margin: 0.1
-  center: false
-  navigationMode: linear
-  controlsLayout: edges
-  controlsTutorial: false
-  hash: true
-  history: true
-  hashOneBasedIndex: false
-  fragmentInURL: false
-  transition: none
-  backgroundTransition: none
-  pdfSeparateFragments: false
-  lang: en
-  auto-stretch: true
-  title: Run your slides from a tablet
-  subtitle: Example presentation for Pult
-  revealjs-plugins:
-    - pult
-  slideNumber: true
-  
-Output created: template.html
-
-pandoc 
-  to: revealjs
   output-file: beispiel.html
   standalone: true
   wrap: none
@@ -74,4 +36,42 @@ metadata
   slideNumber: true
   
 Output created: beispiel.html
+
+pandoc 
+  to: revealjs
+  output-file: template.html
+  standalone: true
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+metadata
+  link-citations: true
+  width: 1600
+  height: 900
+  margin: 0.1
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en
+  auto-stretch: true
+  title: Run your slides from a tablet
+  subtitle: Example presentation for Pult
+  revealjs-plugins:
+    - pult
+  slideNumber: true
+  
+Output created: template.html
 

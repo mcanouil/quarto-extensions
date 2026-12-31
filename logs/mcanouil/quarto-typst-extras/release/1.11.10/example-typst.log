@@ -1,0 +1,37 @@
+pandoc 
+
+  to: typst
+  output-file: example.typ
+  standalone: true
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  number-sections: true
+  
+
+metadata
+
+  section-numbering: 1.1.a
+  title: Typst Extras
+  subtitle: Quarto Extension
+  author: Mickaël Canouil
+  crossref:
+    chapters: true
+  extensions:
+    typst-extras:
+      list-of:
+        - tbl
+        - lst
+      watermark: DRAFT
+      sections:
+        appendix-delimiter: .
+        supplementary-prefix: S
+  
+
+[typst]: Compiling example.typ to example.pdf...
+DONE
+
+
+Output created: example.pdf
+
+

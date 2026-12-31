@@ -5,12 +5,12 @@ rv is not installed! Install rv, then restart your R session
 
 processing file: template-full.qmd
 
-1
-/15                   
+1/15                   
 
 2/15 [setup]           
 
 3/15                   
+
 4/15 [fig-facet]       
 
 5/15                   
@@ -18,7 +18,6 @@ processing file: template-full.qmd
 6/15 [fig-patchwork]   
 
 7/15                   
-
 8/15 [tbl-sum-penguins]
 
 9/15                   
@@ -45,8 +44,7 @@ downloading @preview/mitex:0.2.7
 
   0 B / 109.3 KiB (  0 %),   1.1 MiB/s, ETA: 0 s
 
-109.3 KiB / 109.3 KiB (100 %),   1.1 MiB/s, ETA: 0
- s
+109.3 KiB / 109.3 KiB (100 %),   1.1 MiB/s, ETA: 0 s
 
 DONE
 
@@ -58,19 +56,39 @@ rv is not installed! Install rv, then restart your R session
 
 processing file: template.qmd
 
-1/7                  
+1
+/
+7
+                  
 
-2/7 [fig-hist-mpg]   
 
-3/7                  
+2
+/
+7
+ [fig-hist-mpg]   
 
+
+3
+/7                  
 4/7 [tbl-mtcars-head]
 
-5/7                  
+5
+/
+7
+                  
 
-6/7 [fig-scatter-car]
 
-7/7                  
+6
+/
+7
+ [fig-scatter-car]
+
+
+7
+/
+7
+                  
+
 
 output file: template.knit.md
 
@@ -79,9 +97,9 @@ output file: template.knit.md
 warning: unknown font family: libertinus sans
     ┌─ template.typ:334:31
     │
-334 │   show 
-heading: set text(font: sansfont, weight: "semibold")
-    │                                ^^^^^^^^
+334 │   show heading: set text(font: sansfont, weight: "semibold")
+ 
+   │                                ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:377:40
@@ -104,53 +122,44 @@ warning: unknown font family: libertinus sans
 warning: unknown font family: libertinus sans
     ┌─ template.typ:425:34
     │
-425 │         #text(size: 0.85em, font: s
-ansfont)[#author.affiliation] \
+425 │         #text(size: 0.85em, font: sansfont)[#author.affiliation] \
     │                                   ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:426:33
     │
-426 │         #text(size: 0.7em, font: sansfont,
- fill: link-color)[
+426 │         #text(size: 0.7em, font: sansfont, fill: link-color)[
     │                                  ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:435:38
     │
-435 │       #text(weight: "semibold", font: sansfont, size: 0.9em)[#abstract-titl
-e] #h(0.5em)
+435 │       #text(weight: "semibold", font: sansfont, size: 0.9em)[#abstract-title] #h(0.5em)
     │                                       ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:436:18
     │
 436 │       #text(font: sansfont)[#abstract]
-    │       
-            ^^^^^^^^
+    │                   ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:438:39
     │
-438 │         text(weight: "semibold", f
-ont: sansfont, size: 0.9em)[\ Keywords:]
-    │                               
-         ^^^^^^^^
+438 │         text(weight: "semibold", font: sansfont, size: 0.9em)[\ Keywords:]
+    │                                        ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:440:19
     │
-440 │         text(font: san
-sfont)[#keywords]
+440 │         text(font: sansfont)[#keywords]
     │                    ^^^^^^^^
 
 warning: unknown font family: libertinus sans
-    ┌─ template.typ:
-337:20
+    ┌─ template.typ:337:20
     │
 337 │     #set text(font: sansfont, size: 0.9em)
-    │       
-              ^^^^^^^^
+    │                     ^^^^^^^^
 
 
 DONE

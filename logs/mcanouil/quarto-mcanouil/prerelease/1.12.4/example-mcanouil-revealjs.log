@@ -1,0 +1,102 @@
+pandoc 
+
+  to: revealjs
+  output-file: >-
+    /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/example-revealjs.html
+  standalone: true
+  wrap: none
+  default-image-extension: png
+  html-math-method:
+    method: mathjax
+    url: >-
+      https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML-full
+  slide-level: 2
+  
+
+metadata
+
+  link-citations: true
+  width: 1280
+  height: 720
+  margin: 0
+  center: false
+  navigationMode: linear
+  controlsLayout: edges
+  controlsTutorial: false
+  hash: true
+  history: true
+  hashOneBasedIndex: false
+  fragmentInURL: false
+  transition: none
+  backgroundTransition: none
+  pdfSeparateFragments: false
+  lang: en-GB
+  auto-stretch: true
+  extensions:
+    preview-colour:
+      text: false
+      code: false
+    remember:
+      enabled: false
+    mcanouil:
+      preset: gold
+      type: report
+      layout: compact
+  revealjs-plugins:
+    - name: RevealjsA11y
+      path: /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/_extensions/mcanouil/_extensions/mcanouil/a11y
+      config:
+        revealjsA11y: {}
+      script:
+        - path: example_files/libs/revealjs/plugin/revealjs-a11y/a11y.js
+      stylesheet:
+        - a11y.css
+    - name: RevealVeil
+      path: /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/_extensions/mcanouil/_extensions/mcanouil/veil
+      script:
+        - path: example_files/libs/revealjs/plugin/reveal-veil/veil-state.js
+        - path: example_files/libs/revealjs/plugin/reveal-veil/veil-ui.js
+        - path: example_files/libs/revealjs/plugin/reveal-veil/veil-html.js
+        - path: example_files/libs/revealjs/plugin/reveal-veil/veil-reveal.js
+        - path: example_files/libs/revealjs/plugin/reveal-veil/veil.js
+      stylesheet:
+        - veil.css
+    - name: RevealJsTabset
+      path: /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/_extensions/mcanouil/_extensions/mcanouil/tabset
+      config:
+        revealjsTabset: {}
+      script:
+        - path: example_files/libs/revealjs/plugin/reveal-js-tabset/tabset.js
+    - name: RevealJsCodefrag
+      path: /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/_extensions/mcanouil/_extensions/mcanouil/codefrag
+      config:
+        revealjsCodefrag: {}
+      script:
+        - path: example_files/libs/revealjs/plugin/reveal-js-codefrag/codefrag.js
+      stylesheet:
+        - codefrag.css
+  code-annotations: select
+  slideNumber: c/t
+  progress: true
+  center-title-slide: false
+  theme:
+    - _extensions/mcanouil/_vendor/quarto-kit/mixins.scss
+    - _extensions/mcanouil/_vendor/quarto-kit/a11y.scss
+    - _extensions/mcanouil/_vendor/quarto-kit/deck.scss
+    - _extensions/mcanouil/_vendor/quarto-kit/mermaid.scss
+    - _extensions/mcanouil/_vendor/quarto-kit/workshop.scss
+    - _extensions/mcanouil/revealjs/theme.scss
+    - _extensions/mcanouil/revealjs/slides.scss
+    - _extensions/mcanouil/revealjs/workshop.scss
+  title: Quarterly review
+  subtitle: A starting point for the mcanouil formats
+  author:
+    - name: Mickaël Canouil
+      orcid: 0000-0002-3396-4549
+  date: '2026-11-16'
+  abstract: One source file renders to a PDF report, an HTML page and a slide deck, in the same preset.
+  
+
+Output created: example-revealjs.html
+
+

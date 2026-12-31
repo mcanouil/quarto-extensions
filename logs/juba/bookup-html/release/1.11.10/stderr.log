@@ -11,72 +11,72 @@ Solving dependencies
 Solved dependencies
 34 of 34 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-24/cache/r-lib)
 Downloading 34 packages
-Downloaded: R6
-Downloaded: otel
-Downloaded: base64enc
-Downloaded: fs
-Downloaded: fastmap
 Downloaded: cachem
-Downloaded: highr
-Downloaded: crosstalk
-Downloaded: htmltools
-Downloaded: memoise
+Downloaded: evaluate
+Downloaded: base64enc
+Downloaded: fastmap
+Downloaded: digest
+Downloaded: mime
+Downloaded: R6
+Downloaded: rappdirs
 Downloaded: lazyeval
+Downloaded: later
+Downloaded: magrittr
+Downloaded: htmltools
+Downloaded: yaml
+Downloaded: highr
+Downloaded: memoise
 Downloaded: tinytex
 Downloaded: lifecycle
-Downloaded: magrittr
-Downloaded: rappdirs
-Downloaded: knitr
-Downloaded: mime
-Downloaded: evaluate
-Downloaded: digest
-Downloaded: later
-Downloaded: xfun
+Downloaded: fs
 Downloaded: htmlwidgets
-Downloaded: jquerylib
-Downloaded: yaml
+Downloaded: otel
+Downloaded: crosstalk
 Downloaded: jsonlite
-Downloaded: rlang
-Downloaded: cli
+Downloaded: xfun
 Downloaded: fontawesome
-Downloaded: promises
-Downloaded: DT
+Downloaded: jquerylib
+Downloaded: cli
 Downloaded: Rcpp
 Downloaded: sass
 Downloaded: rmarkdown
+Downloaded: knitr
+Downloaded: DT
+Downloaded: promises
+Downloaded: rlang
 Downloaded: bslib
 34 packages downloaded, 0 already cached
 Installing 34 packages.
-Installed fastmap 1.2.0
-Installed magrittr 2.0.5
-Installed evaluate 1.0.5
-Installed rappdirs 0.3.4
+Installed jsonlite 2.1.0
 Installed cli 3.6.6
-Installed xfun 0.64
-Installed digest 0.6.39
-Installed R6 2.6.1
-Installed tinytex 0.62
-Installed yaml 2.3.12
-Installed fs 2.1.0
-Installed rlang 1.3.0
-Installed highr 0.12
 Installed otel 0.3.0
-Installed cachem 1.1.0
+Installed evaluate 1.0.5
+Installed digest 0.6.39
+Installed yaml 2.3.12
+Installed base64enc 0.1-6
+Installed rappdirs 0.3.4
+Installed fs 2.1.0
+Installed R6 2.6.1
+Installed xfun 0.64
+Installed magrittr 2.0.5
+Installed rlang 1.3.0
 Installed mime 0.13
+Installed fastmap 1.2.0
+Installed highr 0.12
 Installed lazyeval 0.2.3
 Installed lifecycle 1.0.5
-Installed Rcpp 1.1.2
+Installed cachem 1.1.0
 Installed knitr 1.53
-Installed memoise 2.0.1
-Installed jsonlite 2.1.0
-Installed base64enc 0.1-6
-Installed later 1.4.8
 Installed htmltools 0.5.9
-Installed promises 1.5.0
-Installed crosstalk 1.2.2
+Installed memoise 2.0.1
 Installed sass 0.5.0
-Installed jquerylib 0.1.4
+Installed crosstalk 1.2.2
 Installed fontawesome 0.5.3
+Installed Rcpp 1.1.2
+Installed jquerylib 0.1.4
+Installed tinytex 0.62
+Installed later 1.4.8
+Installed promises 1.5.0
 Installed bslib 0.12.0
 Installed rmarkdown 2.33
 Installed htmlwidgets 1.6.4
@@ -150,52 +150,6 @@ Output created: _sample.html
 
 
 
-processing file: bookup-dark.qmd
-1/15               
-2/15 [setup]       
-3/15               
-4/15 [sh]          
-5/15               
-6/15 [penguins_str]
-7/15               
-8/15 [table]       
-9/15               
-10/15 [dt]          
-11/15               
-12/15 [hist]        
-13/15               
-14/15 [scatter]     
-15/15               
-output file: bookup-dark.knit.md
-
-pandoc 
-  to: html
-  output-file: bookup-dark.html
-  standalone: true
-  self-contained: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  toc: true
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  embed-fonts: true
-  theme:
-    - _extensions/bookup/bookup.scss
-    - _extensions/bookup/bookup_dark.scss
-  title: Bookup quarto format example
-  date: today
-  author: Jane Doe
-  
-Output created: bookup-dark.html
-
-
-
 processing file: bookup.qmd
 1/15               
 2/15 [setup]       
@@ -245,7 +199,7 @@ Output created: bookup.html
 
 
 
-processing file: page.qmd
+processing file: bookup-dark.qmd
 1/15               
 2/15 [setup]       
 3/15               
@@ -261,13 +215,13 @@ processing file: page.qmd
 13/15               
 14/15 [scatter]     
 15/15               
-output file: page.knit.md
+output file: bookup-dark.knit.md
 
 pandoc 
   to: html
-  output-file: page.html
+  output-file: bookup-dark.html
   standalone: true
-  title-prefix: Bookup website
+  self-contained: true
   section-divs: true
   html-math-method: mathjax
   wrap: none
@@ -281,27 +235,51 @@ metadata
   lang: en
   embed-fonts: true
   theme:
-    light:
-      - _extensions/bookup/bookup.scss
-    dark:
-      - _extensions/bookup/bookup.scss
-      - _extensions/bookup/bookup_dark.scss
-  title: Sample page
+    - _extensions/bookup/bookup.scss
+    - _extensions/bookup/bookup_dark.scss
+  title: Bookup quarto format example
+  date: today
+  author: Jane Doe
   
-Output created: _site/page.html
+Output created: bookup-dark.html
+
+
+
+processing file: sample.qmd
+1/15               
+2/15 [setup]       
+3/15               
+4/15 [sh]          
+5/15               
+6/15 [penguins_str]
+7/15               
+8/15 [table]       
+9/15               
+10/15 [dt]          
+11/15               
+12/15 [hist]        
+13/15               
+14/15 [scatter]     
+15/15               
+output file: sample.knit.md
 
 pandoc 
   to: html
-  output-file: about.html
+  output-file: sample.html
   standalone: true
-  title-prefix: Bookup website
+  toc: true
+  number-sections: true
+  title-prefix: Sample bookup-html book project
   section-divs: true
   html-math-method: mathjax
   wrap: none
   default-image-extension: png
-  toc: true
+  number-offset:
+    - 2
   
 metadata
+  crossref:
+    chapters: true
   document-css: false
   link-citations: true
   date-format: long
@@ -313,22 +291,28 @@ metadata
     dark:
       - _extensions/bookup/bookup.scss
       - _extensions/bookup/bookup_dark.scss
-  title: About
+  bibliography:
+    - references.bib
+  hide-description: true
+  title: "[2]{.chapter-number}\_ [Features overview]{.chapter-title}"
   
-Output created: _site/about.html
+Output created: _book/sample.html
 
 pandoc 
   to: html
   output-file: index.html
   standalone: true
-  title-prefix: Bookup website
+  toc: true
+  number-sections: true
+  title-prefix: Sample bookup-html book project
   section-divs: true
   html-math-method: mathjax
   wrap: none
   default-image-extension: png
-  toc: true
   
 metadata
+  crossref:
+    chapters: true
   document-css: false
   link-citations: true
   date-format: long
@@ -340,9 +324,14 @@ metadata
     dark:
       - _extensions/bookup/bookup.scss
       - _extensions/bookup/bookup_dark.scss
-  title: Sample bookup-html website project
+  bibliography:
+    - references.bib
+  title: Sample bookup-html book project
+  author: Jane Doe
+  date: '2026-12-31T00:00:00+00:00'
+  doi: 10.XXX/XXX
   
-Output created: _site/index.html
+Output created: _book/index.html
 
 pandoc 
   to: html
@@ -412,44 +401,9 @@ metadata
   
 Output created: _book/references.html
 
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  toc: true
-  number-sections: true
-  title-prefix: Sample bookup-html book project
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  crossref:
-    chapters: true
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  embed-fonts: true
-  theme:
-    light:
-      - _extensions/bookup/bookup.scss
-    dark:
-      - _extensions/bookup/bookup.scss
-      - _extensions/bookup/bookup_dark.scss
-  bibliography:
-    - references.bib
-  title: Sample bookup-html book project
-  author: Jane Doe
-  date: '2026-12-30T00:00:00+00:00'
-  doi: 10.XXX/XXX
-  
-Output created: _book/index.html
 
 
-
-processing file: sample.qmd
+processing file: page.qmd
 1/15               
 2/15 [setup]       
 3/15               
@@ -465,25 +419,20 @@ processing file: sample.qmd
 13/15               
 14/15 [scatter]     
 15/15               
-output file: sample.knit.md
+output file: page.knit.md
 
 pandoc 
   to: html
-  output-file: sample.html
+  output-file: page.html
   standalone: true
-  toc: true
-  number-sections: true
-  title-prefix: Sample bookup-html book project
+  title-prefix: Bookup website
   section-divs: true
   html-math-method: mathjax
   wrap: none
   default-image-extension: png
-  number-offset:
-    - 2
+  toc: true
   
 metadata
-  crossref:
-    chapters: true
   document-css: false
   link-citations: true
   date-format: long
@@ -495,10 +444,61 @@ metadata
     dark:
       - _extensions/bookup/bookup.scss
       - _extensions/bookup/bookup_dark.scss
-  bibliography:
-    - references.bib
-  hide-description: true
-  title: "[2]{.chapter-number}\_ [Features overview]{.chapter-title}"
+  title: Sample page
   
-Output created: _book/sample.html
+Output created: _site/page.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  title-prefix: Bookup website
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  embed-fonts: true
+  theme:
+    light:
+      - _extensions/bookup/bookup.scss
+    dark:
+      - _extensions/bookup/bookup.scss
+      - _extensions/bookup/bookup_dark.scss
+  title: Sample bookup-html website project
+  
+Output created: _site/index.html
+
+pandoc 
+  to: html
+  output-file: about.html
+  standalone: true
+  title-prefix: Bookup website
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  embed-fonts: true
+  theme:
+    light:
+      - _extensions/bookup/bookup.scss
+    dark:
+      - _extensions/bookup/bookup.scss
+      - _extensions/bookup/bookup_dark.scss
+  title: About
+  
+Output created: _site/about.html
 

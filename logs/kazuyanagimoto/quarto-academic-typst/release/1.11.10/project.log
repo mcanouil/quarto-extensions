@@ -61,8 +61,8 @@ processing file: template.qmd
 
 2/7 [fig-hist-mpg]   
 
-3/7                  
-
+3
+/7                  
 4/7 [tbl-mtcars-head]
 
 5/7                  
@@ -114,7 +114,8 @@ warning: unknown font family: libertinus sans
 warning: unknown font family: libertinus sans
     ┌─ template.typ:429:38
     │
-429 │       #text(weight: "semibold", font: sansfont, size: 0.9em)[#abstract-title] #h(0.5em)
+429 │       #text(weight: "semibold", font: sansfont, size:
+ 0.9em)[#abstract-title] #h(0.5em)
     │                                       ^^^^^^^^
 
 warning: unknown font family: libertinus sans
@@ -123,12 +124,12 @@ warning: unknown font family: libertinus sans
 430 │       #text(font: sansfont)[#abstract]
     │                   ^^^^^^^^
 
-
 warning: unknown font family: libertinus sans
     ┌─ template.typ:432:39
     │
 432 │         text(weight: "semibold", font: sansfont, size: 0.9em)[\ Keywords:]
-    │                                        ^^^^^^^^
+    │                              
+          ^^^^^^^^
 
 warning: unknown font family: libertinus sans
     ┌─ template.typ:434:19
@@ -140,7 +141,8 @@ warning: unknown font family: libertinus sans
     ┌─ template.typ:331:20
     │
 331 │     #set text(font: sansfont, size: 0.9em)
-    │                     ^^^^^^^^
+    │                  
+   ^^^^^^^^
 
 
 DONE

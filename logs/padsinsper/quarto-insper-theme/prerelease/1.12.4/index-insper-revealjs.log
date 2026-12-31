@@ -14,7 +14,7 @@ Downloading cpython-3.13.16-linux-x86_64-gnu (download) (33.5MiB)
 
  Downloaded cpython-3.13.16-linux-x86_64-gnu (download)
 
-Installed 1 package in 464ms
+Installed 1 package in 196ms
 
 5/9                  
 
@@ -29,12 +29,13 @@ Error in `loadNamespace()`:
 Backtrace:
     x
  1. \-base::loadNamespace(x)
- 2.   \-bas
-e::withRestarts(stop(cond), retry_loadNamespace = function() NULL)
+ 2.   \-base::withRestarts(stop(cond), retry_loadNamespace = function() NULL)
  3.     \-base (local) withOneRestart(expr, restarts[[1L]])
  4.       \-base (local) doWithOneRestart(return(expr), restart)
 
+
 Quitting from index.qmd:71-104 [unnamed-chunk-4]
+
 Execution halted
 
 (WARN) Error encountered when rendering files

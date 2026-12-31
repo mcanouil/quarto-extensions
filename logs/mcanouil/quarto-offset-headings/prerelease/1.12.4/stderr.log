@@ -1,107 +1,6 @@
 Cloning into 'repo'...
 pandoc 
   to: html
-  output-file: _disabled-fixture.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: disabled fixture
-  extensions:
-    offset-headings:
-      enabled: false
-      by: 1
-  
-Output created: _disabled-fixture.html
-
-pandoc 
-  to: html
-  output-file: _enabled-fixture.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: enabled fixture
-  extensions:
-    offset-headings:
-      by: 1
-  
-Output created: _enabled-fixture.html
-
-pandoc 
-  to: html
-  output-file: example.html
-  standalone: true
-  embed-resources: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  number-sections: true
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  title: Offset Headings
-  subtitle: Quarto Extension
-  author:
-    - name: Mickaël CANOUIL, _Ph.D._
-      orcid: 0000-0002-3396-4549
-      url: https://mickael.canouil.fr
-  extensions:
-    offset-headings:
-      quarto-shift-warning: false
-  
-Output created: example.html
-
-pandoc 
-  to: typst
-  output-file: example.typ
-  standalone: true
-  default-image-extension: svg
-  wrap: none
-  citeproc: false
-  number-sections: true
-  shift-heading-level-by: 0
-  
-metadata
-  section-numbering: 1.1.a
-  title: Offset Headings
-  subtitle: Quarto Extension
-  author:
-    - name: Mickaël CANOUIL, _Ph.D._
-      orcid: 0000-0002-3396-4549
-      url: https://mickael.canouil.fr
-  extensions:
-    offset-headings:
-      quarto-shift-warning: false
-  papersize: a4
-  margin:
-    x: 2.5cm
-    'y': 2.5cm
-  
-[typst]: Compiling example.typ to example.pdf...DONE
-
-Output created: example-typst.pdf
-
-pandoc 
-  to: html
   output-file: >-
     /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/example-combine.html
   standalone: true
@@ -202,4 +101,62 @@ warning: the numeral system `latin` cannot represent zero
 DONE
 
 Output created: example-combine-typst.pdf
+
+pandoc 
+  to: html
+  output-file: example.html
+  standalone: true
+  embed-resources: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  number-sections: true
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Offset Headings
+  subtitle: Quarto Extension
+  author:
+    - name: Mickaël CANOUIL, _Ph.D._
+      orcid: 0000-0002-3396-4549
+      url: https://mickael.canouil.fr
+  extensions:
+    offset-headings:
+      quarto-shift-warning: false
+  
+Output created: example.html
+
+pandoc 
+  to: typst
+  output-file: example.typ
+  standalone: true
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  number-sections: true
+  shift-heading-level-by: 0
+  
+metadata
+  section-numbering: 1.1.a
+  title: Offset Headings
+  subtitle: Quarto Extension
+  author:
+    - name: Mickaël CANOUIL, _Ph.D._
+      orcid: 0000-0002-3396-4549
+      url: https://mickael.canouil.fr
+  extensions:
+    offset-headings:
+      quarto-shift-warning: false
+  papersize: a4
+  margin:
+    x: 2.5cm
+    'y': 2.5cm
+  
+[typst]: Compiling example.typ to example.pdf...DONE
+
+Output created: example-typst.pdf
 

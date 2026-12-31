@@ -3,19 +3,16 @@ pandoc
   to: html
   output-file: index.html
   standalone: true
-  toc: true
-  number-sections: true
-  title-prefix: Sample bookup-html book project
+  title-prefix: Bookup website
   section-divs: true
   html-math-method: mathjax
   wrap: none
   default-image-extension: png
+  toc: true
   
 
 metadata
 
-  crossref:
-    chapters: true
   document-css: false
   link-citations: true
   date-format: long
@@ -27,14 +24,9 @@ metadata
     dark:
       - _extensions/bookup/bookup.scss
       - _extensions/bookup/bookup_dark.scss
-  bibliography:
-    - references.bib
-  title: Sample bookup-html book project
-  author: Jane Doe
-  date: '2026-12-30T00:00:00+00:00'
-  doi: 10.XXX/XXX
+  title: Sample bookup-html website project
   
 
-Output created: _book/index.html
+Output created: _site/index.html
 
 

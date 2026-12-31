@@ -11,71 +11,71 @@ Solving dependencies
 Solved dependencies
 34 of 34 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-24/cache/r-lib)
 Downloading 34 packages
-Downloaded: digest
-Downloaded: jsonlite
+Downloaded: evaluate
 Downloaded: base64enc
 Downloaded: cachem
+Downloaded: digest
 Downloaded: htmltools
-Downloaded: evaluate
+Downloaded: crosstalk
 Downloaded: highr
 Downloaded: fastmap
-Downloaded: fontawesome
-Downloaded: cli
-Downloaded: crosstalk
-Downloaded: fs
-Downloaded: jquerylib
 Downloaded: rappdirs
-Downloaded: htmlwidgets
-Downloaded: yaml
+Downloaded: lazyeval
+Downloaded: fs
 Downloaded: magrittr
 Downloaded: lifecycle
-Downloaded: mime
-Downloaded: otel
-Downloaded: tinytex
-Downloaded: R6
-Downloaded: xfun
 Downloaded: later
+Downloaded: tinytex
+Downloaded: yaml
+Downloaded: R6
+Downloaded: htmlwidgets
+Downloaded: jsonlite
+Downloaded: mime
+Downloaded: xfun
+Downloaded: jquerylib
 Downloaded: memoise
-Downloaded: rlang
-Downloaded: knitr
-Downloaded: promises
-Downloaded: sass
-Downloaded: lazyeval
+Downloaded: otel
+Downloaded: fontawesome
 Downloaded: Rcpp
+Downloaded: sass
+Downloaded: cli
+Downloaded: knitr
 Downloaded: bslib
 Downloaded: DT
+Downloaded: rlang
+Downloaded: promises
 Downloaded: rmarkdown
 34 packages downloaded, 0 already cached
 Installing 34 packages.
-Installed yaml 2.3.12
-Installed digest 0.6.39
-Installed R6 2.6.1
-Installed jsonlite 2.1.0
-Installed mime 0.13
-Installed cli 3.6.6
-Installed xfun 0.64
-Installed otel 0.3.0
-Installed rappdirs 0.3.4
 Installed fastmap 1.2.0
-Installed magrittr 2.0.5
-Installed base64enc 0.1-6
-Installed tinytex 0.62
-Installed highr 0.12
-Installed fs 2.1.0
-Installed evaluate 1.0.5
+Installed jsonlite 2.1.0
 Installed rlang 1.3.0
-Installed knitr 1.53
-Installed Rcpp 1.1.2
-Installed lifecycle 1.0.5
-Installed htmltools 0.5.9
-Installed cachem 1.1.0
-Installed later 1.4.8
-Installed jquerylib 0.1.4
-Installed fontawesome 0.5.3
-Installed sass 0.5.0
-Installed memoise 2.0.1
+Installed rappdirs 0.3.4
+Installed cli 3.6.6
+Installed R6 2.6.1
+Installed otel 0.3.0
+Installed xfun 0.64
 Installed lazyeval 0.2.3
+Installed cachem 1.1.0
+Installed lifecycle 1.0.5
+Installed digest 0.6.39
+Installed fs 2.1.0
+Installed tinytex 0.62
+Installed evaluate 1.0.5
+Installed magrittr 2.0.5
+Installed memoise 2.0.1
+Installed yaml 2.3.12
+Installed Rcpp 1.1.2
+Installed highr 0.12
+Installed base64enc 0.1-6
+Installed later 1.4.8
+Installed mime 0.13
 Installed promises 1.5.0
+Installed htmltools 0.5.9
+Installed knitr 1.53
+Installed fontawesome 0.5.3
+Installed jquerylib 0.1.4
+Installed sass 0.5.0
 Installed crosstalk 1.2.2
 Installed bslib 0.12.0
 Installed rmarkdown 2.33
@@ -110,6 +110,43 @@ metadata
   date: today
   
 Output created: template.html
+
+
+
+processing file: _sample.qmd
+1/15               
+2/15 [setup]       
+3/15               
+4/15 [sh]          
+5/15               
+6/15 [penguins_str]
+7/15               
+8/15 [table]       
+9/15               
+10/15 [dt]          
+11/15               
+12/15 [hist]        
+13/15               
+14/15 [scatter]     
+15/15               
+output file: _sample.knit.md
+
+pandoc 
+  to: html
+  output-file: _sample.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  
+Output created: _sample.html
 
 
 
@@ -307,133 +344,6 @@ metadata
   
 Output created: _site/index.html
 
-
-
-processing file: _sample.qmd
-1/15               
-2/15 [setup]       
-3/15               
-4/15 [sh]          
-5/15               
-6/15 [penguins_str]
-7/15               
-8/15 [table]       
-9/15               
-10/15 [dt]          
-11/15               
-12/15 [hist]        
-13/15               
-14/15 [scatter]     
-15/15               
-output file: _sample.knit.md
-
-pandoc 
-  to: html
-  output-file: _sample.html
-  standalone: true
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  
-Output created: _sample.html
-
-
-
-processing file: sample.qmd
-1/15               
-2/15 [setup]       
-3/15               
-4/15 [sh]          
-5/15               
-6/15 [penguins_str]
-7/15               
-8/15 [table]       
-9/15               
-10/15 [dt]          
-11/15               
-12/15 [hist]        
-13/15               
-14/15 [scatter]     
-15/15               
-output file: sample.knit.md
-
-pandoc 
-  to: html
-  output-file: sample.html
-  standalone: true
-  toc: true
-  number-sections: true
-  title-prefix: Sample bookup-html book project
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  number-offset:
-    - 2
-  
-metadata
-  crossref:
-    chapters: true
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  embed-fonts: true
-  theme:
-    light:
-      - _extensions/bookup/bookup.scss
-    dark:
-      - _extensions/bookup/bookup.scss
-      - _extensions/bookup/bookup_dark.scss
-  bibliography:
-    - references.bib
-  hide-description: true
-  title: "[2]{.chapter-number}\_ [Features overview]{.chapter-title}"
-  
-Output created: _book/sample.html
-
-pandoc 
-  to: html
-  output-file: index.html
-  standalone: true
-  toc: true
-  number-sections: true
-  title-prefix: Sample bookup-html book project
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  
-metadata
-  crossref:
-    chapters: true
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  embed-fonts: true
-  theme:
-    light:
-      - _extensions/bookup/bookup.scss
-    dark:
-      - _extensions/bookup/bookup.scss
-      - _extensions/bookup/bookup_dark.scss
-  bibliography:
-    - references.bib
-  title: Sample bookup-html book project
-  author: Jane Doe
-  date: '2026-12-30T00:00:00+00:00'
-  doi: 10.XXX/XXX
-  
-Output created: _book/index.html
-
 pandoc 
   to: html
   output-file: summary.html
@@ -501,4 +411,94 @@ metadata
   title: References
   
 Output created: _book/references.html
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  toc: true
+  number-sections: true
+  title-prefix: Sample bookup-html book project
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  crossref:
+    chapters: true
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  embed-fonts: true
+  theme:
+    light:
+      - _extensions/bookup/bookup.scss
+    dark:
+      - _extensions/bookup/bookup.scss
+      - _extensions/bookup/bookup_dark.scss
+  bibliography:
+    - references.bib
+  title: Sample bookup-html book project
+  author: Jane Doe
+  date: '2026-12-31T00:00:00+00:00'
+  doi: 10.XXX/XXX
+  
+Output created: _book/index.html
+
+
+
+processing file: sample.qmd
+1/15               
+2/15 [setup]       
+3/15               
+4/15 [sh]          
+5/15               
+6/15 [penguins_str]
+7/15               
+8/15 [table]       
+9/15               
+10/15 [dt]          
+11/15               
+12/15 [hist]        
+13/15               
+14/15 [scatter]     
+15/15               
+output file: sample.knit.md
+
+pandoc 
+  to: html
+  output-file: sample.html
+  standalone: true
+  toc: true
+  number-sections: true
+  title-prefix: Sample bookup-html book project
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  number-offset:
+    - 2
+  
+metadata
+  crossref:
+    chapters: true
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  embed-fonts: true
+  theme:
+    light:
+      - _extensions/bookup/bookup.scss
+    dark:
+      - _extensions/bookup/bookup.scss
+      - _extensions/bookup/bookup_dark.scss
+  bibliography:
+    - references.bib
+  hide-description: true
+  title: "[2]{.chapter-number}\_ [Features overview]{.chapter-title}"
+  
+Output created: _book/sample.html
 
