@@ -46,8 +46,6 @@ jobs:
   test-extensions:
     name: test-extensions (batch ${{ matrix.batch_index }}, ${{ matrix.quarto_channel }})
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -77,7 +75,7 @@ jobs:
       # container runs is digest pinned for the same reason.
       # Quarto 2 only renders, so its runs do not need the framework.
       - name: Checkout the test framework
-        if: inputs.q2_version == ''
+        if: matrix.quarto_channel != 'q2'
         uses: actions/checkout@v7
         with:
           repository: mcanouil/quarto-extension-test
@@ -145,8 +143,6 @@ jobs:
     # A failed batch must not stop the publication of the others.
     if: always()
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     env:
       CHANNELS: ${{ inputs.channels }}
       RESULTS_FILE: ${{ inputs.results_file }}

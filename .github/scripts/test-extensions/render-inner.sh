@@ -4,7 +4,7 @@ set -euo pipefail
 # Render an extension inside the render container.
 # Executed via stdin by render-extensions.sh (docker run ... bash < render-inner.sh).
 # Inputs (env): EXT_TYPE, EXT_ID, WORKDIR, LOG_DIR, QUARTO_CHANNEL,
-# RENDER_TIMEOUT (q2 channel only, time limit of the container in seconds)
+# RUN_TIMEOUT (time limit of the container in seconds)
 # Inputs (cwd): render_dir contents; ${WORKDIR}/ext-meta.json
 # Outputs (q2 channel only): ${LOG_DIR}/q2-diagnostics.jsonl, and exit code 66
 # when nothing was rendered
@@ -85,7 +85,7 @@ q2_render() {
 			>>"${LOG_DIR}/stdout.log" 2>"${diagnostics}" || status=$?
 		[[ "${status}" -ne 0 ]] || break
 		# The second run probably takes as long as the first.
-		((SECONDS + SECONDS - start < RENDER_TIMEOUT)) || break
+		((SECONDS + SECONDS - start < RUN_TIMEOUT)) || break
 	done
 	q2_rendered=true
 
@@ -140,8 +140,8 @@ q2_render_formats() {
 # to each of them.
 #
 # Quarto 1 takes the formats of a document from its front matter, its directory
-# and the project. Documents with the same directory and the same "format" thus
-# have the same formats, and one inspection is enough for all of them.
+# and the project. Documents with the same directory and the same names in
+# "format" thus have the same formats, and one inspection is enough for all of them.
 q2_render_project() {
 	local root documents document group formats
 	local -A formats_of=()
@@ -154,7 +154,9 @@ q2_render_project() {
 		| .files.input[]
 		| ltrimstr($root) as $document
 		| $information[$document].metadata as $metadata
-		| [(if $metadata then [($document | split("/")[:-1]), $metadata.format] else $document end | tojson),
+		# A null or false value turns a format off, so it is not an option.
+		| ($metadata.format | if type == "object" then map_values(. != null and . != false) else . end) as $names
+		| [(if $metadata then [($document | split("/")[:-1]), $names] else $document end | tojson),
 			$document]
 		| join("\u001f")
 	' 2>/dev/null) || documents=""

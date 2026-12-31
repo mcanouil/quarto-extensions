@@ -333,7 +333,7 @@ check 'a time limit can stop each render of Quarto 2' '2 0' \
 	"$(jq -rs '[.[] | select(index("EXT_TYPE=document"))]
 		| "\(length) \(map(select(index("--init") | not)) | length)"' "${RUN}/calls")"
 check 'each render knows its time limit' '2' \
-	"$(jq -s '[.[] | select(index("EXT_TYPE=document") and index("RENDER_TIMEOUT=300"))] | length' "${RUN}/calls")"
+	"$(jq -s '[.[] | select(index("EXT_TYPE=document") and index("RUN_TIMEOUT=300"))] | length' "${RUN}/calls")"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 CHANNEL=q2 run_batch q2-exit "${BATCH}" '

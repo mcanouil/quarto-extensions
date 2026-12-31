@@ -161,7 +161,7 @@ render_q2() {
 		cd "${ENTRY}/repo/${1:-.}"
 		PATH="${WORK}/q2-bin:${PATH}" EXT_TYPE=example EXT_ID=o/a WORKDIR="${ENTRY}" \
 			LOG_DIR="${ENTRY}/logs" IMAGE_VENV="${WORK}/none" QUARTO_CHANNEL="${2-q2}" \
-			RENDER_TIMEOUT="${STUB_TIMEOUT:-300}" bash <"${HERE}/../render-inner.sh"
+			RUN_TIMEOUT="${STUB_TIMEOUT:-300}" bash <"${HERE}/../render-inner.sh"
 	) >&2 || STATUS=$?
 	CALLS="$(paste -sd '|' - <"${ENTRY}/calls" 2>/dev/null)" || CALLS=""
 }
@@ -185,14 +185,15 @@ inspected() {
 	paste -sd ' ' - <"${ENTRY}/inspected"
 }
 
-make_repo q2-project-shared _quarto.yml a.qmd b.qmd c.qmd sub/d.qmd
-printf '%s\n' 'a.qmd null' 'b.qmd null' 'c.qmd {"html":{},"pdf":{}}' 'sub/d.qmd null' >"${ENTRY}/INPUTS"
-printf '%s\n' 'a.qmd html typst' 'b.qmd html typst' 'c.qmd html pdf' 'sub/d.qmd docx' >"${ENTRY}/FORMATS"
+make_repo q2-project-shared _quarto.yml a.qmd b.qmd c.qmd e.qmd f.qmd sub/d.qmd
+printf '%s\n' 'a.qmd null' 'b.qmd null' 'c.qmd {"html":{},"pdf":{}}' \
+	'e.qmd {"html":{"toc":true},"pdf":{}}' 'f.qmd {"html":{},"pdf":false}' 'sub/d.qmd null' >"${ENTRY}/INPUTS"
+printf '%s\n' 'a.qmd html typst' 'b.qmd html typst' 'c.qmd html pdf' 'e.qmd html pdf' 'f.qmd html' 'sub/d.qmd docx' >"${ENTRY}/FORMATS"
 render_q2
 check 'documents with the same directory and format share one inspection' \
-	'a.qmd c.qmd sub/d.qmd' "$(inspected)"
+	'a.qmd c.qmd f.qmd sub/d.qmd' "$(inspected)"
 check 'a document that shares an inspection renders to each format' \
-	'a.qmd html a.qmd typst b.qmd html b.qmd typst c.qmd html c.qmd pdf' \
+	'a.qmd html a.qmd typst b.qmd html b.qmd typst c.qmd html c.qmd pdf e.qmd html e.qmd pdf' \
 	"$(sed -n 's/^render \([^ ]*\) --to \([^ ]*\) .*/\1 \2/p' "${ENTRY}/calls" | paste -sd ' ' -)"
 
 make_repo q2-project-no-metadata _quarto.yml a.qmd b.qmd
