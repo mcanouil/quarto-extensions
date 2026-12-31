@@ -2,7 +2,15 @@
 set -euo pipefail
 
 # Merge test results, generate summary, and publish to quarto-tests branch.
-# Inputs (env): SKIPPED, GITHUB_STEP_SUMMARY, GITHUB_REPOSITORY
+# Inputs (env): SKIPPED, GITHUB_STEP_SUMMARY, GITHUB_REPOSITORY,
+# CHANNELS (default "release prerelease"), RESULTS_FILE (default
+# test-results.json)
+
+# shellcheck source=SCRIPTDIR/retry.sh
+source "$(dirname "${BASH_SOURCE[0]}")/retry.sh"
+
+read -r -a channels <<<"${CHANNELS:-release prerelease}"
+channels_json=$(printf '%s\n' "${channels[@]}" | jq -R . | jq -sc .)
 
 # --- Merge results ---
 
@@ -14,12 +22,12 @@ fi
 
 today=$(date -u +%Y-%m-%d)
 
-existing_file="test-results.json"
+existing_file="${RESULTS_FILE:-test-results.json}"
 if [[ ! -f "${existing_file}" ]]; then
   echo '{}' >"${existing_file}"
 fi
 if ! jq -e 'type == "object"' "${existing_file}" >/dev/null 2>&1; then
-  echo "::warning::Invalid existing test-results.json payload. Reinitialising to empty object."
+  echo "::warning::Invalid existing ${existing_file} payload. Reinitialising to empty object."
   echo '{}' >"${existing_file}"
 fi
 
@@ -79,7 +87,7 @@ jq -c --arg d "${today}" --slurpfile cur "${current_run_file}" '
         )
     )
   )
-' "${existing_file}" > test-results.tmp && mv test-results.tmp test-results.json
+' "${existing_file}" >"${existing_file}.tmp" && mv "${existing_file}.tmp" "${existing_file}"
 
 skipped_count=$(echo "${skipped_json}" | jq 'length')
 
@@ -113,10 +121,8 @@ fi
 
 # --- Generate summary ---
 
-release_version=$(jq -r '[.[] | select(.quarto_channel == "release") | .quarto_version] | first // "n/a"' "${current_run_file}")
-prerelease_version=$(jq -r '[.[] | select(.quarto_channel == "prerelease") | .quarto_version] | first // "n/a"' "${current_run_file}")
 repo_url="https://github.com/${GITHUB_REPOSITORY}/tree/quarto-tests"
-results_table=$(jq -r --arg repo_url "${repo_url}" '
+results_table=$(jq -r --arg repo_url "${repo_url}" --argjson channels "${channels_json}" '
   def note: if . != null and . != "" then " (\(.))" else "" end;
   def cell($channel):
     [.[] | select(.quarto_channel == $channel)] | first
@@ -127,7 +133,23 @@ results_table=$(jq -r --arg repo_url "${repo_url}" '
         | if .status == "pass" then "[✅](\($log))" else "[❌](\($log))\(.stage | note)" end
       else "—" end;
   sort_by(.id) | group_by(.id) | .[]
-  | "| \(.[0].id) | \(cell("release")) | \(cell("prerelease")) |"
+  | . as $results
+  | "| \(.[0].id) | \([$channels[] as $channel | $results | cell($channel)] | join(" | ")) |"
+' "${current_run_file}")
+table_header=$(jq -r --argjson channels "${channels_json}" '
+  . as $results
+  | {release: "Release", prerelease: "Pre-release", q2: "Quarto 2"} as $titles
+  | [$channels[] as $channel
+      | ([$results[] | select(.quarto_channel == $channel) | .quarto_version] | first // "n/a") as $version
+      | "\($titles[$channel] // $channel) (\($version))"] as $columns
+  | "| Extension | \($columns | join(" | ")) |",
+    "|-----------|\($columns | map(":---:|") | add)"
+' "${current_run_file}")
+# The codes come from a container, so only the shape of a code gets through.
+codes_list=$(jq -r '
+  [ .[] | .codes | arrays | .[] | strings | select(test("\\AQ-[0-9]+-[0-9]+\\z")) ]
+  | group_by(.) | .[]
+  | "- `\(.[0])`: \(length)"
 ' "${current_run_file}")
 skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
 
@@ -147,11 +169,17 @@ skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
     echo ""
     echo "<details><summary>Show results</summary>"
     echo ""
-    echo "| Extension | Release (${release_version}) | Pre-release (${prerelease_version}) |"
-    echo "|-----------|:---:|:---:|"
+    echo "${table_header}"
     echo "${results_table}"
     echo ""
     echo "</details>"
+    echo ""
+  fi
+
+  if [[ -n "${codes_list}" ]]; then
+    echo "### Quarto 2 codes that do not block"
+    echo ""
+    echo "${codes_list}"
     echo ""
   fi
 
@@ -172,7 +200,7 @@ skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
 while IFS= read -r log_entry; do
   log_channel=$(echo "${log_entry}" | jq -r '.channel')
   log_version=$(echo "${log_entry}" | jq -r '.version')
-  if [[ ! "${log_channel}" =~ ^(release|prerelease)$ ]]; then
+  if [[ " ${channels[*]} " != *" ${log_channel} "* ]]; then
     echo "::warning::Skipping invalid log channel '${log_channel}'."
     continue
   fi
@@ -191,13 +219,21 @@ fi
 if [[ -d logs ]]; then
   git add logs/
 fi
-git add test-results.json
+git add "${existing_file}"
 
 # --- Commit and push ---
+
+# Another workflow publishes to the same branch, so a refused push takes the
+# new commits and reports a failure for the retry.
+push_results() {
+  git push origin quarto-tests && return 0
+  git pull --rebase origin quarto-tests
+  return 1
+}
 
 if git diff --cached --quiet; then
   echo "No changes to commit."
 else
   git commit -m "ci: update test results (${today})"
-  git push origin quarto-tests
+  retry 3 5 push_results
 fi
