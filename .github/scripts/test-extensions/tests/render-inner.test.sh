@@ -163,14 +163,14 @@ make_repo q2-document a.qmd
 echo 'a.qmd html typst' >"${ENTRY}/FORMATS"
 render_q2
 check 'Quarto 2 renders each format of a document' \
-	'0 render ./a.qmd --to html --json-errors|render ./a.qmd --to typst --json-errors' "${STATUS} ${CALLS}"
+	'0 render ./a.qmd --to html -M latex-auto-install:true --json-errors|render ./a.qmd --to typst -M latex-auto-install:true --json-errors' "${STATUS} ${CALLS}"
 
 make_repo q2-project _quarto.yml a.qmd b.qmd
 printf '%s\n' a.qmd b.qmd >"${ENTRY}/INPUTS"
 printf '%s\n' 'a.qmd html typst' 'b.qmd revealjs' >"${ENTRY}/FORMATS"
 render_q2
 check 'Quarto 2 renders a project, then the documents with several formats' \
-	'0 render --json-errors|render a.qmd --to html --json-errors|render a.qmd --to typst --json-errors' \
+	'0 render -M latex-auto-install:true --json-errors|render a.qmd --to html -M latex-auto-install:true --json-errors|render a.qmd --to typst -M latex-auto-install:true --json-errors' \
 	"${STATUS} ${CALLS}"
 
 make_repo q2-empty-project _quarto.yml

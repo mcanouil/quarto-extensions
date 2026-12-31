@@ -51,6 +51,7 @@ q2_reason() {
 		| first($blocking[] | select(IN($codes[])))
 			// (if any($titles[]; . == "Shortcode error") then "shortcode-error"
 				elif any($titles[]; startswith("Engine ") and contains("is registered but its runtime is not available"))
+					or any($codes[]; IN("Q-20-1", "Q-20-2"))
 				then "engine-unavailable"
 				else "" end)')
 	if [[ -z "${reason}" ]] && [[ "${exit_code}" -ne 0 ]]; then

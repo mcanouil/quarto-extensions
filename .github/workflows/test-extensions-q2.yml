@@ -1,0 +1,263 @@
+name: Test Extensions with Quarto 2
+
+# deploy.yml starts on 'Test Extensions', so this name must differ from it.
+on:
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: "If 'true', test a small sample (up to 5 per extension type)"
+        default: "false"
+      failing_only:
+        description: "If 'true', test only the channels currently failing or never tested"
+        default: "false"
+      batch_size:
+        description: "Number of extensions per batch"
+        default: "25"
+      render_concurrency:
+        description: "Number of concurrent renders per batch"
+        default: "2"
+  schedule:
+    - cron: "0 14 1 * *"
+
+concurrency:
+  group: test-extensions-q2
+  cancel-in-progress: false
+
+env:
+  CHANNELS: q2
+  RESULTS_FILE: q2-results.json
+
+jobs:
+  build-matrix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      skipped: ${{ steps.matrix.outputs.skipped }}
+      render_count: ${{ steps.matrix.outputs.render_count }}
+      q2_version: ${{ steps.q2.outputs.version }}
+      q2_sha256: ${{ steps.q2.outputs.sha256 }}
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts/test-extensions
+          sparse-checkout-cone-mode: false
+          path: _scripts
+
+      - name: Checkout quarto-wizard branch
+        uses: actions/checkout@v7
+        with:
+          ref: quarto-wizard
+          path: _data
+
+      - name: Get the token
+        id: token
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+          require-app: true
+
+      - name: Install minisign
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends minisign
+
+      - name: Resolve the Quarto 2 release
+        id: q2
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/resolve-q2.sh"
+
+      - name: Fetch stored test results
+        working-directory: _data
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/fetch-results.sh" "${RESULTS_FILE}"
+
+      - name: Build test matrix
+        id: matrix
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          DEBUG: ${{ inputs.debug || 'false' }}
+          FAILING_ONLY: ${{ inputs.failing_only || 'false' }}
+          UNTESTED_ONLY: "false"
+          BATCH_SIZE: ${{ inputs.batch_size || '25' }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        shell: bash
+        working-directory: _data
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/build-matrix.sh"
+
+  test-extensions:
+    name: test-extensions (batch ${{ matrix.batch_index }}, ${{ matrix.quarto_channel }})
+    needs: [build-matrix]
+    if: needs.build-matrix.outputs.render_count != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.build-matrix.outputs.matrix) }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      IMAGE: ${{ matrix.image_ref }}
+      QUARTO_CHANNEL: ${{ matrix.quarto_channel }}
+      RENDER_CONCURRENCY: ${{ inputs.render_concurrency }}
+      Q2_VERSION: ${{ needs.build-matrix.outputs.q2_version }}
+      Q2_SHA256: ${{ needs.build-matrix.outputs.q2_sha256 }}
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts/test-extensions
+          sparse-checkout-cone-mode: false
+
+      - name: Write extensions batch to file
+        env:
+          EXTENSIONS_JSON: ${{ toJSON(matrix.extensions) }}
+        run: printf '%s\n' "${EXTENSIONS_JSON}" > extensions-batch.json
+
+      - name: Inspect batch
+        id: inspect-batch
+        run: |
+          set -euo pipefail
+          ext_count=$(jq 'length' extensions-batch.json)
+          echo "count=${ext_count}" >> "${GITHUB_OUTPUT}"
+          if [[ "${ext_count}" -eq 0 ]]; then
+            echo "::notice::No extensions in this batch."
+            echo '[]' > results.json
+            mkdir -p logs
+          fi
+
+      - name: Prepare render image
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/prepare-image.sh
+
+      - name: Clone extensions
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/clone-extensions.sh
+
+      - name: Render extensions
+        if: steps.inspect-batch.outputs.count != '0'
+        run: bash .github/scripts/test-extensions/render-extensions.sh
+
+      - name: Upload results
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
+          path: results.json
+          retention-days: 7
+
+      - name: Enforce log limits
+        id: enforce-log-limits
+        if: always()
+        env:
+          MAX_LOG_FILE_BYTES: "10485760"
+          MAX_LOG_FILES: "300"
+          MAX_LOG_TOTAL_BYTES: "104857600"
+        run: bash .github/scripts/test-extensions/enforce-log-limits.sh
+
+      - name: Upload logs
+        uses: actions/upload-artifact@v7
+        if: always() && steps.enforce-log-limits.outcome == 'success'
+        with:
+          name: logs-batch-${{ matrix.batch_index }}-${{ matrix.quarto_channel }}
+          path: logs/
+          retention-days: 7
+
+  summarise-and-publish:
+    needs: [build-matrix, test-extensions]
+    if: >-
+      always() && needs.build-matrix.result == 'success' &&
+      needs.build-matrix.outputs.render_count != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Get the token
+        id: token
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+          require-app: true
+
+      - name: Setup git and check branch
+        id: setup
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The branch may be initialised with git init below, which has no
+          # checkout credentials, so git pushes through gh.
+          gh auth setup-git
+          if gh api "repos/${GITHUB_REPOSITORY}/branches/quarto-tests" >/dev/null 2>&1; then
+            echo "branch-exists=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "branch-exists=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Checkout quarto-tests branch
+        if: steps.setup.outputs.branch-exists == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: quarto-tests
+          token: ${{ steps.token.outputs.token }}
+
+      - name: Initialise if branch does not exist
+        if: steps.setup.outputs.branch-exists == 'false'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git checkout --orphan quarto-tests
+          echo '{}' > "${RESULTS_FILE}"
+          git add "${RESULTS_FILE}"
+          git commit -m "ci: initialise quarto-tests branch"
+          if ! git push -u origin quarto-tests; then
+            echo "::warning::Branch initialisation raced with another run. Fetching existing branch."
+            git fetch origin quarto-tests
+            git checkout -B quarto-tests origin/quarto-tests
+          fi
+
+      - name: Download all result artefacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artefacts
+          pattern: results-batch-*
+
+      - name: Download all log artefacts
+        uses: actions/download-artifact@v8
+        with:
+          path: downloaded-logs
+          pattern: logs-batch-*
+          merge-multiple: true
+
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts/test-extensions
+          sparse-checkout-cone-mode: false
+          path: _scripts
+
+      - name: Publish results
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SKIPPED: ${{ needs.build-matrix.outputs.skipped }}
+        shell: bash
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/publish-results.sh"

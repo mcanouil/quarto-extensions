@@ -4,7 +4,8 @@ set -euo pipefail
 # Prepare the local 'render-image' used by clone-extensions.sh and
 # render-extensions.sh: pull the test image and apply a job-level overlay
 # (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID).
-# With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2.
+# With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2, and the
+# Pandoc that it needs. Its Typst is the one of Quarto 1.
 # Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one),
 #   Q2_VERSION (optional), Q2_SHA256 (hash of the Linux archive, needed with
 #   Q2_VERSION)
@@ -13,6 +14,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=retry.sh
 source "${SCRIPT_DIR}/retry.sh"
+
+# Quarto 2 takes pandoc from PATH and refuses one older than 3.13, which the
+# image of the release channel does not have.
+PANDOC_VERSION="3.15"
+PANDOC_SHA256="b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac"
 
 Q2_VERSION="${Q2_VERSION:-}"
 Q2_SHA256="${Q2_SHA256:-}"
@@ -88,13 +94,20 @@ if [[ -n "${Q2_VERSION}" ]]; then
 	docker build -t render-image \
 		--build-arg Q2_VERSION="${Q2_VERSION}" \
 		--build-arg Q2_SHA256="${Q2_SHA256}" \
+		--build-arg PANDOC_VERSION="${PANDOC_VERSION}" \
+		--build-arg PANDOC_SHA256="${PANDOC_SHA256}" \
 		- <<'OVERLAY'
 FROM render-image
 ARG Q2_VERSION
 ARG Q2_SHA256
+ARG PANDOC_VERSION
+ARG PANDOC_SHA256
 USER root
 ADD --checksum=sha256:${Q2_SHA256} https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/q2-${Q2_VERSION}-linux_amd64.tar.gz /tmp/q2.tar.gz
 RUN tar -xzf /tmp/q2.tar.gz -C /usr/local/bin q2 && chmod 755 /usr/local/bin/q2 && rm /tmp/q2.tar.gz
+ADD --checksum=sha256:${PANDOC_SHA256} https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz /tmp/pandoc.tar.gz
+RUN tar -xzf /tmp/pandoc.tar.gz -C /usr/local --strip-components=1 pandoc-${PANDOC_VERSION}/bin/pandoc && rm /tmp/pandoc.tar.gz
+RUN ln -s /opt/quarto/bin/tools/x86_64/typst /usr/local/bin/typst
 OVERLAY
 	echo "Added Quarto 2 ${Q2_VERSION}."
 fi

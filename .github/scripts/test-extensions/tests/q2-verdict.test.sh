@@ -48,6 +48,10 @@ check 'another warning passes' '' "$(reason 0 '{"kind":"warning","code":"Q-5-53"
 check 'a blocking code fails with exit 0' 'Q-16-3' "$(reason 0 "${shortcode_line}")"
 check 'a shortcode crash fails' 'shortcode-error' "$(reason 0 '{"kind":"warning","title":"Shortcode error"}')"
 check 'a missing engine is not the extension' 'engine-unavailable' "$(reason 1 "${engine_line}")"
+check 'a Pandoc that is too old is not the extension' 'engine-unavailable' \
+	"$(reason 1 '{"kind":"error","code":"Q-20-2","title":"Pandoc Version Too Old"}')"
+check 'a missing Pandoc is not the extension' 'engine-unavailable' \
+	"$(reason 1 '{"kind":"error","code":"Q-20-1"}')"
 check 'a blocking code comes before a missing engine' 'Q-16-3' "$(reason 1 "${engine_line}" "${shortcode_line}")"
 check 'a failure with no known code' 'exit 1' "$(reason 1 '{"kind":"error","code":"Q-99-99","title":"<b>forged</b>"}')"
 check 'a timeout' 'timeout' "$(reason 124 "${shortcode_line}")"

@@ -77,7 +77,7 @@ q2_render() {
 		status=0
 		touch "${marker}"
 		# This script comes from stdin, so the command must not read it.
-		q2 render "$@" --json-errors </dev/null \
+		q2 render "$@" -M latex-auto-install:true --json-errors </dev/null \
 			>>"${LOG_DIR}/stdout.log" 2>"${diagnostics}" || status=$?
 		[[ "${status}" -ne 0 ]] || break
 	done
