@@ -76,23 +76,18 @@ render_single_qmd() {
 # Whether a project puts _extensions in place itself, for example with a
 # pre-render copy. A link would collide with that copy. A comment does not count.
 # Arguments:
-#   $1 - Project file
+#   $@ - Project files, which can be missing
 manages_extensions() {
-	[[ "$(sed -E 's/(^|[[:space:]])#.*$//' "$1")" == *_extensions* ]]
+	[[ "$(sed -E 's/(^|[[:space:]])#.*$//' "$@" 2>/dev/null)" == *_extensions* ]]
 }
 
 # A project below the root of the repository does not see the _extensions of the
 # repository. Link the nearest one above it.
 repo_root="$(cd "${WORKDIR}/repo" && pwd -P)"
-if [[ ! -e _extensions ]] && [[ "$(pwd -P)" == "${repo_root}/"* ]]; then
-	managed=false
-	for project_file in _quarto.yml _quarto.yaml; do
-		if [[ -f "${project_file}" ]] && manages_extensions "${project_file}"; then
-			managed=true
-		fi
-	done
+if [[ ! -e _extensions ]] && [[ "$(pwd -P)" == "${repo_root}/"* ]] &&
+	! manages_extensions _quarto.yml _quarto.yaml; then
 	ancestor="$(pwd -P)"
-	while [[ "${managed}" == false ]] && [[ "${ancestor}" != "${repo_root}" ]]; do
+	while [[ "${ancestor}" != "${repo_root}" ]]; do
 		ancestor="$(dirname "${ancestor}")"
 		if [[ -d "${ancestor}/_extensions" ]]; then
 			ln -s "${ancestor}/_extensions" _extensions
@@ -118,6 +113,13 @@ if [[ -d "${root_ext}" ]]; then
 	done < <(find . \( -name _quarto.yml -o -name _quarto.yaml \) -not -path './_extensions/*' -not -path './docs/*' -print0)
 fi
 
+# List the documents outside the extension, separated by a null character.
+# Arguments:
+#   $@ - Extra conditions for find
+find_documents() {
+	find . -name '*.qmd' -not -path './_extensions/*' "$@" -print0
+}
+
 if [[ -f _quarto.yml ]] || [[ -f _quarto.yaml ]]; then
 	quarto_render "project" || exit 1
 elif [[ "${EXT_TYPE}" == "document" ]]; then
@@ -138,12 +140,12 @@ else
 	#
 	# tests/ at the root is left out too. Its documents are written for a test
 	# runner: some must fail, and others need files that the runner puts in place.
-	mapfile -d '' qmd_found < <(find . -name '*.qmd' -not -path './_extensions/*' -not -path './docs/*' -not -path './tests/*' -print0)
+	mapfile -d '' qmd_found < <(find_documents -not -path './docs/*' -not -path './tests/*')
 	if [[ "${#qmd_found[@]}" -eq 0 ]]; then
-		mapfile -d '' qmd_found < <(find . -name '*.qmd' -not -path './_extensions/*' -not -path './docs/*' -print0)
+		mapfile -d '' qmd_found < <(find_documents -not -path './docs/*')
 	fi
 	if [[ "${#qmd_found[@]}" -eq 0 ]]; then
-		mapfile -d '' qmd_found < <(find . -name '*.qmd' -not -path './_extensions/*' -print0)
+		mapfile -d '' qmd_found < <(find_documents)
 	fi
 	for qmd in "${qmd_found[@]}"; do
 		render_single_qmd "${qmd}"

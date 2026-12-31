@@ -117,21 +117,17 @@ release_version=$(jq -r '[.[] | select(.quarto_channel == "release") | .quarto_v
 prerelease_version=$(jq -r '[.[] | select(.quarto_channel == "prerelease") | .quarto_version] | first // "n/a"' "${current_run_file}")
 repo_url="https://github.com/${GITHUB_REPOSITORY}/tree/quarto-tests"
 results_table=$(jq -r --arg repo_url "${repo_url}" '
-  def stage_note: if . != null and . != "" then " (\(.))" else "" end;
-  def skip_note: [.[] | select(.stage == "quarto-version") | .failure_reason] | first | stage_note;
-  sort_by(.id) | group_by(.id) | .[] |
-  {
-    id: .[0].id,
-    release_status: ([.[] | select(.quarto_channel == "release") | .status] | first // "n/a"),
-    release_version: ([.[] | select(.quarto_channel == "release") | .quarto_version] | first // ""),
-    release_stage: ([.[] | select(.quarto_channel == "release") | .stage] | first // ""),
-    release_skip: (map(select(.quarto_channel == "release")) | skip_note),
-    prerelease_status: ([.[] | select(.quarto_channel == "prerelease") | .status] | first // "n/a"),
-    prerelease_version: ([.[] | select(.quarto_channel == "prerelease") | .quarto_version] | first // ""),
-    prerelease_stage: ([.[] | select(.quarto_channel == "prerelease") | .stage] | first // ""),
-    prerelease_skip: (map(select(.quarto_channel == "prerelease")) | skip_note)
-  } |
-  "| \(.id) | \(if .release_status == "pass" then "[✅](\($repo_url)/logs/\(.id)/release/\(.release_version))" elif .release_status == "fail" then "[❌](\($repo_url)/logs/\(.id)/release/\(.release_version))\(.release_stage | stage_note)" elif .release_status == "skip" then "⏭️\(.release_skip)" else "—" end) | \(if .prerelease_status == "pass" then "[✅](\($repo_url)/logs/\(.id)/prerelease/\(.prerelease_version))" elif .prerelease_status == "fail" then "[❌](\($repo_url)/logs/\(.id)/prerelease/\(.prerelease_version))\(.prerelease_stage | stage_note)" elif .prerelease_status == "skip" then "⏭️\(.prerelease_skip)" else "—" end) |"
+  def note: if . != null and . != "" then " (\(.))" else "" end;
+  def cell($channel):
+    [.[] | select(.quarto_channel == $channel)] | first
+    | if . == null then "—"
+      elif .status == "skip" then "⏭️\(if .stage == "quarto-version" then .failure_reason | note else "" end)"
+      elif .status == "pass" or .status == "fail" then
+        "\($repo_url)/logs/\(.id)/\($channel)/\(.quarto_version)" as $log
+        | if .status == "pass" then "[✅](\($log))" else "[❌](\($log))\(.stage | note)" end
+      else "—" end;
+  sort_by(.id) | group_by(.id) | .[]
+  | "| \(.[0].id) | \(cell("release")) | \(cell("prerelease")) |"
 ' "${current_run_file}")
 skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
 
