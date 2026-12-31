@@ -3,8 +3,10 @@ set -euo pipefail
 
 # Render an extension inside the render container.
 # Executed via stdin by render-extensions.sh (docker run ... bash < render-inner.sh).
-# Inputs (env): EXT_TYPE, EXT_ID, WORKDIR, LOG_DIR
+# Inputs (env): EXT_TYPE, EXT_ID, WORKDIR, LOG_DIR, QUARTO_CHANNEL
 # Inputs (cwd): render_dir contents; ${WORKDIR}/ext-meta.json
+# Outputs (q2 channel only): ${LOG_DIR}/q2-diagnostics.jsonl, and exit code 66
+# when nothing was rendered
 
 # Activate local venv if created during dependency install.
 # Preserve access to the image-level venv site-packages so pre-installed
@@ -58,12 +60,107 @@ quarto_render() {
 	fi
 }
 
+readonly NOTHING_RENDERED=66
+q2_rendered=false
+
+# Render with Quarto 2, and try a failure one more time. Only the diagnostics
+# of the last run count. Exits when the render fails or writes no file.
+# Arguments:
+#   $@ - Arguments of q2 render
+q2_render() {
+	local diagnostics="${WORKDIR}/q2-stderr" marker="${WORKDIR}/q2-marker"
+	local attempt status
+	for attempt in 1 2; do
+		if [[ "${attempt}" -eq 2 ]]; then
+			echo "Render failed, retrying once..." >>"${LOG_DIR}/stderr.log"
+		fi
+		status=0
+		touch "${marker}"
+		# This script comes from stdin, so the command must not read it.
+		q2 render "$@" --json-errors </dev/null \
+			>>"${LOG_DIR}/stdout.log" 2>"${diagnostics}" || status=$?
+		[[ "${status}" -ne 0 ]] || break
+	done
+	q2_rendered=true
+
+	# awk ends the last line, so that the next render starts on a new one.
+	awk 1 "${diagnostics}" >>"${LOG_DIR}/q2-diagnostics.jsonl"
+	jq -Rr '. as $line
+		| [fromjson? | objects | .rendered, .title | strings][0] // $line
+	' "${diagnostics}" >>"${LOG_DIR}/stderr.log"
+
+	[[ "${status}" -eq 0 ]] || exit 1
+	# An output directory can be above the project, so search the repository.
+	if [[ -z "$(find "${repo_root}" -newer "${marker}" -type f -not -path '*/.quarto/*' -print -quit)" ]]; then
+		echo "Quarto 2 wrote no output file: q2 render $*" >>"${LOG_DIR}/stderr.log"
+		exit "${NOTHING_RENDERED}"
+	fi
+}
+
+# Print the formats of a document, one for each line. Quarto 2 has no inspect
+# command, so Quarto 1 answers for both.
+# Arguments:
+#   $1 - Document
+document_formats() {
+	quarto inspect "$1" 2>/dev/null </dev/null | jq -r '.formats | keys[]' 2>/dev/null
+}
+
+# Print the formats of a document for Quarto 2. Exits when there is none.
+# Arguments:
+#   $1 - Document
+q2_document_formats() {
+	local formats
+	formats=$(document_formats "$1") || formats=""
+	if [[ -z "${formats}" ]]; then
+		echo "Quarto 1 reports no format for $1." >>"${LOG_DIR}/stderr.log"
+		return "${NOTHING_RENDERED}"
+	fi
+	printf '%s\n' "${formats}"
+}
+
+# Render a document with Quarto 2, one time for each format.
+# Arguments:
+#   $1 - Document
+#   $2 - Formats, one for each line
+q2_render_formats() {
+	local document="$1" fmt
+	while IFS= read -r fmt; do
+		q2_render "${document}" --to "${fmt}"
+	done <<<"$2"
+}
+
+# Render a project with Quarto 2. This takes one format for each document, and
+# nothing tells which one, so a document with several formats is then rendered
+# to each of them.
+q2_render_project() {
+	local root documents document formats
+	root="$(pwd)"
+	q2_render
+	documents=$(quarto inspect . 2>/dev/null </dev/null | jq -r '.files.input[]' 2>/dev/null) || documents=""
+	if [[ -z "${documents}" ]]; then
+		echo "Quarto 1 reports no document for the project." >>"${LOG_DIR}/stderr.log"
+		exit "${NOTHING_RENDERED}"
+	fi
+	while IFS= read -r document; do
+		document="${document#"${root}/"}"
+		formats=$(q2_document_formats "${document}") || exit "${NOTHING_RENDERED}"
+		if [[ "${formats}" == *$'\n'* ]]; then
+			q2_render_formats "${document}" "${formats}"
+		fi
+	done <<<"${documents}"
+}
+
 render_single_qmd() {
 	local qmd="$1"
 	local base
 	base="$(basename "${qmd}" .qmd)"
 	local formats
-	formats=$(quarto inspect "${qmd}" 2>/dev/null | jq -r '.formats | keys[]' 2>/dev/null) || formats=""
+	if [[ "${QUARTO_CHANNEL:-}" == "q2" ]]; then
+		formats=$(q2_document_formats "${qmd}") || exit "${NOTHING_RENDERED}"
+		q2_render_formats "${qmd}" "${formats}"
+		return 0
+	fi
+	formats=$(document_formats "${qmd}") || formats=""
 	if [[ -z "${formats}" ]]; then
 		quarto_render "${base}" "${qmd}" || exit 1
 	else
@@ -122,7 +219,11 @@ find_documents() {
 }
 
 if [[ -f _quarto.yml ]] || [[ -f _quarto.yaml ]]; then
-	quarto_render "project" || exit 1
+	if [[ "${QUARTO_CHANNEL:-}" == "q2" ]]; then
+		q2_render_project
+	else
+		quarto_render "project" || exit 1
+	fi
 elif [[ "${EXT_TYPE}" == "document" ]]; then
 	qmd_files=$(jq -r '.qmd_files[]?' "${WORKDIR}/ext-meta.json")
 	while IFS= read -r qmd; do
@@ -151,4 +252,9 @@ else
 	for qmd in "${qmd_found[@]}"; do
 		render_single_qmd "${qmd}"
 	done
+fi
+
+if [[ "${QUARTO_CHANNEL:-}" == "q2" ]] && [[ "${q2_rendered}" == false ]]; then
+	echo "No document to render." >>"${LOG_DIR}/stderr.log"
+	exit "${NOTHING_RENDERED}"
 fi

@@ -59,6 +59,7 @@ chmod +x "${WORK}/bin/docker" "${WORK}/bin/timeout" "${WORK}/bin/git"
 # Run the clone and render scripts on one batch in a new workspace.
 # Sets RUN to the workspace and RUN_STATUS to the exit status.
 # The file "keep" of the workspace stands for a file that no entry owns.
+# The channel is CHANNEL (default: release).
 # Arguments:
 #   $1 - Name of the workspace
 #   $2 - Content of extensions-batch.json
@@ -74,7 +75,8 @@ run_batch() {
 	printf 'keep' >"${RUN}/keep"
 	(
 		cd "${RUN}"
-		export PATH="${WORK}/bin:${PATH}" QUARTO_CHANNEL=release GITHUB_WORKSPACE="${RUN}" \
+		export PATH="${WORK}/bin:${PATH}" QUARTO_CHANNEL="${CHANNEL:-release}" Q2_VERSION=2.0.56 \
+			GITHUB_WORKSPACE="${RUN}" \
 			RENDER_CONCURRENCY=1 STUB_PAYLOAD="$3"
 		bash "${HERE}/../clone-extensions.sh" && bash "${HERE}/../render-extensions.sh"
 	) >"${RUN}/log" 2>&1 || RUN_STATUS=$?
@@ -314,5 +316,48 @@ run_batch all-newer "${BATCH}" "${NEEDS_NEWER}"
 check 'a batch of version skips does not fail the job' '0' "${RUN_STATUS}"
 SECOND_FAILS=1 run_batch newer-and-failed "${BATCH}" "${NEEDS_NEWER}"
 check 'a version skip does not hide a batch without a render' '1' "${RUN_STATUS}"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+CHANNEL=q2 run_batch q2-blocking "${BATCH}" '
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		[[ "${QUARTO_CHANNEL:-}" == "q2" ]] || exit 9
+		printf "%s\n" "{\"code\":\"Q-16-3\",\"title\":\"<b>forged</b>\"}" \
+			"{\"code\":\"<b>forged</b>\"}" "{\"code\":\"Q-13-4\"}" "<b>forged</b>" \
+			>"${LOG_DIR}/q2-diagnostics.jsonl"
+	fi'
+check 'a blocking code of Quarto 2 fails an entry with exit 0' \
+	'o/first|fail|render|Q-16-3 o/second|pass||' "$(results)"
+check 'the other codes are in the result' '[["Q-13-4"],[]]' "$(jq -c 'map(.codes)' "${RUN}/results.json")"
+check 'no text of a container is in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+CHANNEL=q2 run_batch q2-exit "${BATCH}" '
+	[[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]] && exit 66
+	[[ "${PHASE}|${EXT_ID:-}" == "render|o/second" ]] && exit 124
+	exit 0'
+check 'the exit code of the container gives the reason' \
+	'o/first|fail|render|nothing-rendered o/second|fail|render|timeout' "$(results)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+CHANNEL=q2 run_batch q2-links "${BATCH}" '
+	secret="{\"code\":\"Q-16-3\",\"title\":\"secret\"}"
+	if [[ "${PHASE}|${EXT_ID:-}" == "render|o/first" ]]; then
+		echo "${secret}" >"${GITHUB_WORKSPACE}/secret"
+		ln -s "${GITHUB_WORKSPACE}/secret" "${LOG_DIR}/q2-diagnostics.jsonl"
+	elif [[ "${PHASE}|${EXT_ID:-}" == "render|o/second" ]]; then
+		mkdir "${GITHUB_WORKSPACE}/other"
+		echo "${secret}" >"${GITHUB_WORKSPACE}/other/q2-diagnostics.jsonl"
+		rm -rf "${STUB_WORKDIR}/logs"
+		ln -s "${GITHUB_WORKSPACE}/other" "${STUB_WORKDIR}/logs"
+	fi'
+check 'linked diagnostics are not read, and give a result' 'o/first|pass|| o/second|pass||' "$(results)"
+check 'the target of linked diagnostics is not published' '' "$(grep -rl secret "${RUN}/logs" || true)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_batch q1-diagnostics "${BATCH}" '
+	[[ "${PHASE}" == "render" ]] && echo "{\"code\":\"Q-16-3\"}" >"${LOG_DIR}/q2-diagnostics.jsonl"
+	exit 0'
+check 'the diagnostics do not count for Quarto 1' 'o/first|pass|| o/second|pass||' "$(results)"
+check 'a Quarto 1 result has no codes' 'false' "$(jq 'any(has("codes"))' "${RUN}/results.json")"
 
 finish

@@ -11,6 +11,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/docker-config.sh"
 # shellcheck source=quarto-required.sh
 source "${SCRIPT_DIR}/quarto-required.sh"
+# shellcheck source=q2-verdict.sh
+source "${SCRIPT_DIR}/q2-verdict.sh"
 
 RENDER_CONCURRENCY="${RENDER_CONCURRENCY:-2}"
 if [[ ! "${RENDER_CONCURRENCY}" =~ ^[1-9][0-9]*$ ]]; then
@@ -304,7 +306,7 @@ render_extension() {
 
 	# Stage of a failure or a skip: clone|quarto-version|policy|deps|render|
 	# extension-test (empty on pass)
-	local stage="" failure_reason=""
+	local stage="" failure_reason="" q2_other_codes="[]"
 	if [[ "${status}" == "fail" ]]; then
 		stage="clone"
 		failure_reason="clone failed"
@@ -390,8 +392,21 @@ render_extension() {
 				-e EXT_TYPE="${ext_type}" \
 				-e EXT_ID="${id}" \
 				-e WORKDIR="${workdir}" \
+				-e QUARTO_CHANNEL="${QUARTO_CHANNEL}" \
 				<"${SCRIPT_DIR}/render-inner.sh" || render_rc=$?
-			if [[ "${render_rc}" -ne 0 ]]; then
+			if [[ "${QUARTO_CHANNEL}" == "q2" ]]; then
+				# Quarto 2 exits with 0 when an extension does not load, so its
+				# diagnostics decide too. The container can replace the log
+				# directory with a link, which must not be followed.
+				local diagnostics="${workdir}/logs/q2-diagnostics.jsonl"
+				[[ ! -L "${workdir}/logs" ]] || diagnostics=""
+				failure_reason=$(q2_reason "${diagnostics}" "${render_rc}")
+				q2_other_codes=$(q2_codes "${diagnostics}")
+				if [[ -n "${failure_reason}" ]]; then
+					status="fail"
+					stage="render"
+				fi
+			elif [[ "${render_rc}" -ne 0 ]]; then
 				status="fail"
 				stage="render"
 				if [[ "${render_rc}" -eq 124 ]]; then
@@ -462,7 +477,9 @@ render_extension() {
 		--argjson fw_pass "${fw_pass}" \
 		--argjson fw_fail "${fw_fail}" \
 		--argjson fw_skip "${fw_skip}" \
-		'{id: $id, type: $t, status: $s, log: $l, quarto_version: $qv, quarto_channel: $qc, stage: $st, failure_reason: $fr, test_mode: $test_mode, cases: {total: $fw_total, pass: $fw_pass, fail: $fw_fail, skip: $fw_skip}}' \
+		--argjson codes "${q2_other_codes}" \
+		'{id: $id, type: $t, status: $s, log: $l, quarto_version: $qv, quarto_channel: $qc, stage: $st, failure_reason: $fr, test_mode: $test_mode, cases: {total: $fw_total, pass: $fw_pass, fail: $fw_fail, skip: $fw_skip}}
+			+ (if $qc == "q2" then {codes: $codes} else {} end)' \
 		>"${results_dir}/${i}.json"
 
 	echo "Package cache for ${id}: $(du -sh "${workdir}/cache" 2>/dev/null | awk '{print $1}')"
