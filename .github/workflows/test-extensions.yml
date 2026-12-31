@@ -96,14 +96,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
         shell: bash
-        run: |
-          set -euo pipefail
-          if gh api "repos/${GITHUB_REPOSITORY}/branches/quarto-tests" >/dev/null 2>&1; then
-            gh api "repos/${GITHUB_REPOSITORY}/contents/test-results.json?ref=quarto-tests" \
-              --jq '.content' | base64 -d > test-results.json
-          else
-            echo '{}' > test-results.json
-          fi
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/fetch-results.sh" test-results.json
 
       - name: Build test matrix
         id: matrix
