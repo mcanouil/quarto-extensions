@@ -7,8 +7,8 @@ set -euo pipefail
 #               UNTESTED_WINDOW_DAYS (how recently the extension was listed,
 #               default 7, 0 for no window), GITHUB_REPOSITORY
 # Inputs (env, debug only): REPO_OWNER (filters to same-owner extensions)
-# Inputs (files, failing-only and untested-only): test-results.json (from quarto-tests
-#               branch); rewritten in place when missing or malformed
+# Inputs (files, failing-only and untested-only): test-results.json, written and
+#               checked by fetch-results.sh
 # Outputs (to GITHUB_OUTPUT): matrix, skipped, render_count
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -79,15 +79,6 @@ recent_csv_entries() {
   rm -f "${commit_file}"
 }
 
-# Both selection modes read the stored results, so normalise the document once.
-# A missing or malformed file means nothing has been tested yet.
-if [[ "${UNTESTED_ONLY}" == "true" ]] || [[ "${FAILING_ONLY}" == "true" ]]; then
-  if [[ ! -f test-results.json ]] || ! jq -e 'type == "object"' test-results.json >/dev/null 2>&1; then
-    echo "::warning::Missing or invalid test-results.json. Treating every extension as never tested."
-    echo '{}' >test-results.json
-  fi
-fi
-
 extensions_json=$(cat quarto-extensions.json)
 if [[ "${UNTESTED_ONLY}" == "true" ]]; then
   # Filtering here, before the repository trees are fetched, keeps the tree
@@ -115,9 +106,9 @@ if [[ "${UNTESTED_ONLY}" == "true" ]]; then
     untested_total=$(jq 'length' <<<"${extensions_json}")
   fi
 
-  # A reset or malformed test-results.json makes every extension untested. The
-  # cap keeps that from launching a full run on a path that reuses the images
-  # as they stand; the rest are taken by the following runs.
+  # A reset test-results.json makes every extension untested. The cap keeps that
+  # from launching a full run on a path that reuses the images as they stand; the
+  # rest are taken by the following runs.
   if [[ "${untested_total}" -gt "${MAX_UNTESTED}" ]]; then
     echo "::warning::Testing ${MAX_UNTESTED} of ${untested_total} untested extensions. The rest are deferred to the next run."
     extensions_json=$(jq -c --argjson n "${MAX_UNTESTED}" '
