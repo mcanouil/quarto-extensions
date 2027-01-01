@@ -12,19 +12,22 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "${WORK}"' EXIT
 
 # The script commits and pushes. The stubs take the place of git and sleep, so
-# nothing leaves the work directory. The push fails as many times as
-# STUB_PUSH_FAILURES says.
+# nothing leaves the work directory. Only the removal of files reaches the real
+# git. The push fails as many times as STUB_PUSH_FAILURES says.
 mkdir -p "${WORK}/bin"
 cat >"${WORK}/bin/git" <<'STUB'
 #!/usr/bin/env bash
 echo "$*" >>"${STUB_CALLS}"
 case "$1" in
+rm) exec "${REAL_GIT}" "$@" ;;
 diff) exit 1 ;;
 push) (($(grep -c '^push ' "${STUB_CALLS}") > ${STUB_PUSH_FAILURES:-0})) ;;
 esac
 STUB
 printf '#!/usr/bin/env bash\nexit 0\n' >"${WORK}/bin/sleep"
 chmod +x "${WORK}/bin/git" "${WORK}/bin/sleep"
+
+real_git="$(command -v git)"
 
 # publish <name> <channels> <results file> <artefact JSON> [<artefact folder>]
 # An empty value for the channels or the results file gives the default.
@@ -36,10 +39,12 @@ publish() {
 	mkdir -p "${folder}"
 	echo '{}' >"${RUN}/test-results.json"
 	printf '%s' "$4" >"${folder}/results.json"
+	git -C "${RUN}" init -q
 	status=0
 	(
 		cd "${RUN}"
-		PATH="${WORK}/bin:${PATH}" STUB_CALLS="${CALLS}" CHANNELS="$2" RESULTS_FILE="$3" \
+		PATH="${WORK}/bin:${PATH}" STUB_CALLS="${CALLS}" REAL_GIT="${real_git}" \
+			GIT_CEILING_DIRECTORIES="${WORK}" CHANNELS="$2" RESULTS_FILE="$3" \
 			GITHUB_REPOSITORY=o/r GITHUB_STEP_SUMMARY="${SUMMARY}" \
 			bash "${HERE}/../publish-results.sh" >"${RUN}/log" 2>&1
 	) || status=$?
@@ -55,7 +60,7 @@ count_of() {
 
 default_results=$(jq -n '
 	def result(id; channel; version; status; stage; reason): {
-		id: id, type: "example", status: status, log: "logs/\(id)",
+		id: id, type: "example", status: status, log: "logs/\(id)/\(channel)/\(version)",
 		quarto_version: version, quarto_channel: channel, stage: stage, failure_reason: reason
 	};
 	def release(id; status; stage; reason): result(id; "release"; "1.11.10"; status; stage; reason);
@@ -92,7 +97,7 @@ check 'the default summary has no comparison section' 'no line' "$(line 'Compari
 
 q2_results=$(jq -n '
 	def result(id; status): {
-		id: id, type: "example", status: status, log: "logs/\(id)",
+		id: id, type: "example", status: status, log: "logs/\(id)/q2/2.0.56",
 		quarto_version: "2.0.56", quarto_channel: "q2"
 	};
 	[
@@ -107,7 +112,6 @@ publish q2 q2 q2-results.json "${q2_results}"
 check 'q2 results go to their own file' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
 check 'the Quarto 1 results do not change' '{}' "$(cat "${RUN}/test-results.json")"
 check 'the q2 results file is staged' 'add q2-results.json' "$(grep '^add .*json' "${CALLS}")"
-check 'the old q2 logs are removed' 'ls-files logs/*/*/q2/2.0.56/*' "$(grep '^ls-files' "${CALLS}")"
 check 'the summary has one column for q2' '| Extension | Quarto 2 (2.0.56) |' "$(line '| Extension |')"
 check 'the q2 row links to the q2 log' \
 	'| o/good | [✅](https://github.com/o/r/tree/quarto-tests/logs/o/good/q2/2.0.56) |' "$(line '| o/good |')"
@@ -132,6 +136,55 @@ check 'the summary counts the states' '- `done`: 2 - `not-comparable`: 1' \
 publish one-batch q2 q2-results.json "${q2_results}" ''
 check 'the results of a single batch are published' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
 check 'the summary counts the results of a single batch' '- **Extensions tested:** 5' "$(line 'Extensions tested')"
+
+# seed <name> <log file>...
+seed() {
+	local run="${WORK}/$1" file
+	shift
+	for file; do
+		mkdir -p "${run}/$(dirname "${file}")"
+		echo old >"${run}/${file}"
+	done
+	git -C "${run}" init -q
+	git -C "${run}" add logs
+}
+
+kept() {
+	(cd "${RUN}" && find logs -type f | LC_ALL=C sort | paste -sd ' ' -)
+}
+
+partial_results=$(jq -n '
+	def result(id; log): {
+		id: id, type: "example", status: "pass", log: log,
+		quarto_version: "2.0.56", quarto_channel: "q2"
+	};
+	[
+		result("o/tested"; "logs/o/tested/q2/2.0.56"),
+		result("o/slash/"; "logs/invalid-id-8/q2/2.0.56")
+	]')
+seed partial \
+	logs/o/tested/q2/2.0.56/old.log logs/o/tested/q2/2.0.55/old.log logs/o/tested/release/1.11.10/old.log \
+	logs/invalid-id-8/q2/2.0.56/old.log logs/o/untested/q2/2.0.56/old.log
+publish partial q2 q2-results.json "${partial_results}"
+check 'a run removes only the old logs of its own results' \
+	'logs/o/tested/q2/2.0.55/old.log logs/o/tested/release/1.11.10/old.log logs/o/untested/q2/2.0.56/old.log' \
+	"$(kept)"
+
+forged_results=$(jq -n '
+	def result(log): {
+		id: "o/forged", type: "example", status: "pass", log: log,
+		quarto_version: "2.0.56", quarto_channel: "q2"
+	};
+	[
+		result("logs/*/*/q2/2.0.56"),
+		result("logs/o/forged/../untested/q2/2.0.56"),
+		result("logs/q2/2.0.56"),
+		result("logs/o/untested/q2/2.0.55")
+	]')
+seed forged logs/o/untested/q2/2.0.56/old.log logs/o/untested/q2/2.0.55/old.log
+publish forged q2 q2-results.json "${forged_results}"
+check 'a forged log path removes nothing' \
+	'0 logs/o/untested/q2/2.0.55/old.log logs/o/untested/q2/2.0.56/old.log' "${status} $(kept)"
 
 STUB_PUSH_FAILURES=1 publish refused-once q2 q2-results.json "${q2_results}"
 check 'a refused push is tried again after a rebase' '0 2 1' "${status} $(count_of push) $(count_of pull)"
