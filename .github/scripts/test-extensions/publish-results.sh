@@ -228,9 +228,7 @@ log_dirs=$(jq -r --argjson channels "${channels_json}" '
     else "::warning::Keeping the old logs of \(.id | @json): invalid log path \(.log | @json)." | stderr | empty
     end
 ' "${current_run_file}")
-if [[ -n "${log_dirs}" ]]; then
-  xargs git rm -r -f -q --ignore-unmatch -- <<<"${log_dirs}"
-fi
+xargs -r git rm -r -f -q --ignore-unmatch -- <<<"${log_dirs}"
 
 if [[ -d downloaded-logs ]]; then
   cp -a downloaded-logs/. logs/

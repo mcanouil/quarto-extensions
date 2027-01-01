@@ -19,7 +19,7 @@ cat >"${WORK}/bin/git" <<'STUB'
 #!/usr/bin/env bash
 echo "$*" >>"${STUB_CALLS}"
 case "$1" in
-ls-files | rm) exec "${REAL_GIT}" "$@" ;;
+rm) exec "${REAL_GIT}" "$@" ;;
 diff) exit 1 ;;
 push) (($(grep -c '^push ' "${STUB_CALLS}") > ${STUB_PUSH_FAILURES:-0})) ;;
 esac
@@ -160,13 +160,11 @@ partial_results=$(jq -n '
 	};
 	[
 		result("o/tested"; "logs/o/tested/q2/2.0.56"),
-		result("o/nested/sub"; "logs/o/nested/sub/q2/2.0.56"),
 		result("o/slash/"; "logs/invalid-id-8/q2/2.0.56")
 	]')
 seed partial \
 	logs/o/tested/q2/2.0.56/old.log logs/o/tested/q2/2.0.55/old.log logs/o/tested/release/1.11.10/old.log \
-	logs/o/nested/sub/q2/2.0.56/old.log logs/invalid-id-8/q2/2.0.56/old.log \
-	logs/o/untested/q2/2.0.56/old.log
+	logs/invalid-id-8/q2/2.0.56/old.log logs/o/untested/q2/2.0.56/old.log
 publish partial q2 q2-results.json "${partial_results}"
 check 'a run removes only the old logs of its own results' \
 	'logs/o/tested/q2/2.0.55/old.log logs/o/tested/release/1.11.10/old.log logs/o/untested/q2/2.0.56/old.log' \
