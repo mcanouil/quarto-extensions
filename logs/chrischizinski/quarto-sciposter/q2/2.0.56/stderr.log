@@ -1,0 +1,177 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 24 packages in 543ms
+Downloading numpy (15.6MiB)
+Downloading fonttools (6.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading scipy (33.7MiB)
+Downloading pandas (11.4MiB)
+Downloading pillow (6.8MiB)
+Downloading matplotlib (9.4MiB)
+Downloading statsmodels (11.5MiB)
+Downloading plotnine (1.5MiB)
+ Downloaded kiwisolver
+ Downloaded plotnine
+ Downloaded pillow
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded statsmodels
+ Downloaded numpy
+ Downloaded scipy
+Prepared 24 packages in 1.08s
+Installed 24 packages in 4.60s
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + formulaic==1.2.2
+ + interface-meta==2.0.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + mizani==0.14.6
+ + narwhals==2.31.0
+ + numpy==2.6.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + patsy==1.0.3
+ + pillow==13.0.0
+ + plotnine==0.15.9
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.5
+ + scipy==1.18.1
+ + seaborn==0.13.2
+ + statsmodels==0.15.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wrapt==2.5.2
+Render failed, retrying once...
+Analyzing imports in tests/handout.typ...
+Discovering imports in tests/handout.typ...
+Downloading @preview/tiaoma:0.3.0...
+Analyzing imports in examples/a0-portrait.typ...
+Discovering imports in examples/a0-portrait.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_6Z4dew/typst-packages/packages/preview/tiaoma/0.3.0
+  -> /tmp/quarto-pipeline_0hhI7o/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/overflow-float.typ...
+Discovering imports in tests/overflow-float.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_LAoBwA/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/reject-bad-handout.typ...
+Discovering imports in tests/reject-bad-handout.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_pw0dSd/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/reject-bad-size.typ...
+Discovering imports in tests/reject-bad-size.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_iu0cVk/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/reject-bad-theme.typ...
+Discovering imports in tests/reject-bad-theme.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_w48wNm/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/table-guard.typ...
+Discovering imports in tests/table-guard.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_Nenowm/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/watermark-off.typ...
+Discovering imports in tests/watermark-off.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_fTBYs8/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/watermark.typ...
+Discovering imports in tests/watermark.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_ohHBnf/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in examples/tables.typ...
+Discovering imports in examples/tables.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_PdlNT2/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in examples/template-controls.typ...
+Discovering imports in examples/template-controls.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_oc2JV6/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in template.typ...
+Discovering imports in template.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_ZsccOF/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in tests/attr-escaping.typ...
+Discovering imports in tests/attr-escaping.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_hJh1dt/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in examples/python.typ...
+Discovering imports in examples/python.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_ns0Z53/typst-packages/packages/preview/tiaoma/0.3.0
+Analyzing imports in examples/qr-codes.typ...
+Discovering imports in examples/qr-codes.typ...
+Downloading @preview/tiaoma:0.3.0...
+  -> /tmp/quarto-pipeline_XkntnC/typst-packages/packages/preview/tiaoma/0.3.0
+
+
+processing file: r-figures.rmarkdown
+Error in `` rmarkdown::metadata$format$`sciposter-typst` ``:
+! $ operator is invalid for atomic vectors
+Backtrace:
+    x
+ 1. +-ggplot2::scale_color_manual(values = sciposter_palette(3))
+ 2. | \-ggplot2:::manual_scale(aesthetics, values, breaks, ..., na.value = na.value)
+ 3. |   \-rlang::is_missing(values)
+ 4. \-global sciposter_palette(3)
+
+Quitting from r-figures.rmarkdown:188-201 [unnamed-chunk-2]
+Execution halted
+Execution failed in knitr at lines 50-62: :metadata$format$`sciposter-typst` ``:
+! $ operator is invalid for atomic vectors
+Backtrace:
+    x
+ 1. +-ggplot2::scale_color_manual(values = sciposter_palette(3))
+ 2. | \-ggplot2:::manual_scale(aesthetics, values, breaks, ..., na.value = na.value)
+ 3. |   \-rlang::is_missing(values)
+ 4. \-global sciposter_palette(3)
+[Q-21-3] typst compile exited with exit status: 1:
+error: panicked with: poster handout must be true, "WxH" in inches ("11x8.5") or one of letter, legal, tabloid, a5, a4, a3; got "a-4"
+    ┌─ tests/reject-bad-handout.typ:679:4
+    │
+679 │     panic(expected + "; got " + repr(handout))
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  while calling `resolve-handout` at tests/reject-bad-handout.typ:1139:14
+    resolve-handout(handout, page-w, page-h)
+
+
+[Q-21-3] typst compile exited with exit status: 1:
+error: panicked with: poster size must be "WxH" in inches ("48x36") or one of a0, a1, a2; got "a3"
+    ┌─ tests/reject-bad-size.typ:625:4
+    │
+625 │     panic(expected + "; got " + repr(size))
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  while calling `resolve-size` at tests/reject-bad-size.typ:1128:25
+    resolve-size(size, orientation)
+
+
+[Q-21-3] typst compile exited with exit status: 1:
+error: panicked with: theme must be one of generic, unl; got "unnl"
+     ┌─ tests/reject-bad-theme.typ:1097:4
+     │  
+1097 │ ╭     panic(
+1098 │ │       "theme must be one of " + theme-specs.keys().join(", ")
+1099 │ │         + "; got " + repr(theme),
+1100 │ │     )
+     │ ╰─────^
+
+
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic
+typst compile diagnostic

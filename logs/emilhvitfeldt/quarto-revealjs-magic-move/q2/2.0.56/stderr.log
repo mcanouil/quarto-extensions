@@ -1,0 +1,276 @@
+Cloning into 'repo'...
+Updating metadata of repository P3M
+Updating metadata of repository Bioconductor 3.23
+Updating metadata of repository BioCann
+Updating metadata of repository BioCexp
+Updating metadata of repository BioCworkflows
+Updating metadata of repository BioCbooks
+Updating known vulnerabilities
+Downloading binary package metadata
+Solving dependencies
+Solved dependencies
+55 of 55 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-6/cache/r-lib)
+Downloading 55 packages
+Downloaded: base64enc
+Downloaded: cachem
+Downloaded: cpp11
+Downloaded: fastmap
+Downloaded: crayon
+Downloaded: labeling
+Downloaded: lifecycle
+Downloaded: mime
+Downloaded: memoise
+Downloaded: prettyunits
+Downloaded: tinytex
+Downloaded: magrittr
+Downloaded: gtable
+Downloaded: R6
+Downloaded: RColorBrewer
+Downloaded: mirai
+Downloaded: glue
+Downloaded: evaluate
+Downloaded: digest
+Downloaded: highr
+Downloaded: rappdirs
+Downloaded: lobstr
+Downloaded: fs
+Downloaded: carrier
+Downloaded: fontBitstreamVera
+Downloaded: knitr
+Downloaded: htmltools
+Downloaded: purrr
+Downloaded: htmlwidgets
+Downloaded: S7
+Downloaded: systemfonts
+Downloaded: MASS
+Downloaded: jsonlite
+Downloaded: withr
+Downloaded: jquerylib
+Downloaded: gdtools
+Downloaded: isoband
+Downloaded: rlang
+Downloaded: nanonext
+Downloaded: fontawesome
+Downloaded: ggiraph
+Downloaded: yaml
+Downloaded: scales
+Downloaded: farver
+Downloaded: cli
+Downloaded: xfun
+Downloaded: fontquiver
+Downloaded: Rcpp
+Downloaded: vctrs
+Downloaded: rmarkdown
+Downloaded: viridisLite
+Downloaded: bslib
+Downloaded: sass
+Downloaded: fontLiberation
+Downloaded: ggplot2
+55 packages downloaded, 0 already cached
+Installing 55 packages.
+Installed rappdirs 0.3.4
+Installed evaluate 1.0.5
+Installed labeling 0.4.3
+Installed jsonlite 2.1.0
+Installed viridisLite 0.4.3
+Installed xfun 0.64
+Installed glue 1.8.1
+Installed magrittr 2.0.5
+Installed mime 0.13
+Installed MASS 7.3-66
+Installed tinytex 0.62
+Installed nanonext 1.10.4
+Installed S7 1.0.1
+Installed withr 3.0.3
+Installed yaml 2.3.12
+Installed Rcpp 1.1.2
+Installed digest 0.6.39
+Installed base64enc 0.1-6
+Installed farver 2.1.2
+Installed mirai 2.7.4
+Installed cpp11 0.5.5
+Installed crayon 1.5.3
+Installed cli 3.6.6
+Installed fontBitstreamVera 0.1.1
+Installed rlang 1.3.0
+Installed fastmap 1.2.0
+Installed RColorBrewer 1.1-3
+Installed R6 2.6.1
+Installed lifecycle 1.0.5
+Installed fontLiberation 0.1.0
+Installed fs 2.1.0
+Installed isoband 0.3.0
+Installed cachem 1.1.0
+Installed scales 1.4.0
+Installed highr 0.12
+Installed htmltools 0.5.9
+Installed systemfonts 1.3.6
+Installed fontquiver 0.2.1
+Installed prettyunits 1.2.0
+Installed fontawesome 0.5.3
+Installed vctrs 0.7.4
+Installed memoise 2.0.1
+Installed lobstr 1.2.2
+Installed gtable 0.3.6
+Installed sass 0.5.0
+Installed carrier 0.4.0
+Installed gdtools 0.6.1
+Installed knitr 1.53
+Installed purrr 1.3.0
+Installed jquerylib 0.1.4
+Installed ggplot2 4.0.5
+Installed bslib 0.12.0
+Installed rmarkdown 2.33
+Installed htmlwidgets 1.6.4
+Installed ggiraph 0.9.9
+Installed all 55 packages successfully
+Installed 55 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-6/cache/r-lib)
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 31 packages in 471ms
+Downloading pillow (6.8MiB)
+Downloading statsmodels (11.5MiB)
+Downloading numpy (15.6MiB)
+Downloading scipy (33.7MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading plotnine (1.5MiB)
+Downloading pandas (11.4MiB)
+Downloading fonttools (6.4MiB)
+ Downloaded kiwisolver
+ Downloaded plotnine
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded statsmodels
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded scipy
+Prepared 31 packages in 1.05s
+Installed 31 packages in 5.16s
+ + altair==6.4.0
+ + attrs==26.2.0
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + formulaic==1.2.2
+ + interface-meta==2.0.1
+ + jinja2==3.1.6
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mizani==0.14.6
+ + narwhals==2.31.0
+ + numpy==2.6.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + patsy==1.0.3
+ + pillow==13.0.0
+ + plotnine==0.15.9
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + referencing==0.37.0
+ + rpds-py==2026.12.2
+ + scipy==1.18.1
+ + seaborn==0.13.2
+ + statsmodels==0.15.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wrapt==2.5.2
+  Installing known registries into `~/cache/julia`
+       Added `General` registry to ~/cache/julia/registries
+ERROR: The following package names could not be resolved:
+ * matplotlib (not found in project, manifest or registry)
+   Suggestions: MAT
+Stacktrace:
+  [1] pkgerror(msg::String)
+    @ Pkg.Types /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:68
+  [2] ensure_resolved(ctx::Pkg.Types.Context, manifest::Pkg.Types.Manifest, pkgs::Vector{PackageSpec}; registry::Bool)
+    @ Pkg.Types /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:1406
+  [3] ensure_resolved
+    @ /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:1355 [inlined]
+  [4] add(ctx::Pkg.Types.Context, pkgs::Vector{PackageSpec}; preserve::PreserveLevel, platform::Base.BinaryPlatforms.Platform, target::Symbol, allow_autoprecomp::Bool, prefer_loaded_versions::Bool, kwargs::@Kwargs{io::IOContext{IO}})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:369
+  [5] add(pkgs::Vector{PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:173
+  [6] add(pkgs::Vector{PackageSpec})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:161
+  [7] add(pkgs::Vector{String}; kwargs::@Kwargs{})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:160
+  [8] top-level scope
+    @ none:1
+  [9] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:310
+ [11] _start()
+    @ Base ./client.jl:577
+Auto-detect Julia dependency install failed for emilhvitfeldt/quarto-revealjs-magic-move.
+Dependency install failed (exit 1) for emilhvitfeldt/quarto-revealjs-magic-move; retrying once.
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 31 packages in 10ms
+Installed 31 packages in 2.02s
+ + altair==6.4.0
+ + attrs==26.2.0
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + formulaic==1.2.2
+ + interface-meta==2.0.1
+ + jinja2==3.1.6
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mizani==0.14.6
+ + narwhals==2.31.0
+ + numpy==2.6.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + patsy==1.0.3
+ + pillow==13.0.0
+ + plotnine==0.15.9
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + referencing==0.37.0
+ + rpds-py==2026.12.2
+ + scipy==1.18.1
+ + seaborn==0.13.2
+ + statsmodels==0.15.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wrapt==2.5.2
+ERROR: The following package names could not be resolved:
+ * matplotlib (not found in project, manifest or registry)
+   Suggestions: MAT
+Stacktrace:
+  [1] pkgerror(msg::String)
+    @ Pkg.Types /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:68
+  [2] ensure_resolved(ctx::Pkg.Types.Context, manifest::Pkg.Types.Manifest, pkgs::Vector{PackageSpec}; registry::Bool)
+    @ Pkg.Types /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:1406
+  [3] ensure_resolved
+    @ /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/Types.jl:1355 [inlined]
+  [4] add(ctx::Pkg.Types.Context, pkgs::Vector{PackageSpec}; preserve::PreserveLevel, platform::Base.BinaryPlatforms.Platform, target::Symbol, allow_autoprecomp::Bool, prefer_loaded_versions::Bool, kwargs::@Kwargs{io::IOContext{IO}})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:369
+  [5] add(pkgs::Vector{PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:173
+  [6] add(pkgs::Vector{PackageSpec})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:161
+  [7] add(pkgs::Vector{String}; kwargs::@Kwargs{})
+    @ Pkg.API /home/vscode/.julia/juliaup/julia-1.13.5+0.x64.linux.gnu/share/julia/stdlib/v1.13/Pkg/src/API.jl:160
+  [8] top-level scope
+    @ none:1
+  [9] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:310
+ [11] _start()
+    @ Base ./client.jl:577
+Auto-detect Julia dependency install failed for emilhvitfeldt/quarto-revealjs-magic-move.
+Dependency install failed (exit 1) for emilhvitfeldt/quarto-revealjs-magic-move.

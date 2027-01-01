@@ -1,0 +1,97 @@
+Cloning into 'repo'...
+Updating metadata of repository P3M
+Updating metadata of repository Bioconductor 3.23
+Updating metadata of repository BioCann
+Updating metadata of repository BioCexp
+Updating metadata of repository BioCworkflows
+Updating metadata of repository BioCbooks
+Updating known vulnerabilities
+Error: Could not find package 'foliodown' in the package repositories.
+Downloading binary package metadata
+Solving dependencies
+Solved dependencies
+24 of 24 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-12/cache/r-lib)
+Downloading 24 packages
+Downloaded: brio
+Downloaded: glue
+Downloaded: lifecycle
+Downloaded: evaluate
+Downloaded: callr
+Downloaded: crayon
+Downloaded: praise
+Downloaded: R6
+Downloaded: magrittr
+Downloaded: withr
+Downloaded: fs
+Downloaded: pkgbuild
+Downloaded: pkgload
+Downloaded: rprojroot
+Downloaded: waldo
+Downloaded: processx
+Downloaded: otel
+Downloaded: desc
+Downloaded: rlang
+Downloaded: jsonlite
+Downloaded: cli
+Downloaded: diffobj
+Downloaded: ps
+Downloaded: testthat
+24 packages downloaded, 0 already cached
+Installing 24 packages.
+Installed R6 2.6.1
+Installed brio 1.1.5
+Installed ps 1.9.3
+Installed jsonlite 2.1.0
+Installed glue 1.8.1
+Installed rprojroot 2.1.2
+Installed praise 1.0.0
+Installed crayon 1.5.3
+Installed fs 2.1.0
+Installed rlang 1.3.0
+Installed evaluate 1.0.5
+Installed withr 3.0.3
+Installed otel 0.3.0
+Installed processx 3.10.0
+Installed cli 3.6.6
+Installed diffobj 0.3.10
+Installed magrittr 2.0.5
+Installed lifecycle 1.0.5
+Installed callr 3.8.0
+Installed waldo 0.6.2
+Installed desc 1.4.3
+Installed pkgbuild 1.4.8
+Installed pkgload 1.5.3
+Installed testthat 3.3.2
+Installed all 24 packages successfully
+Installed 24 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-12/cache/r-lib)
+Render failed, retrying once...
+
+
+processing file: template.rmarkdown
+output file: template.knit.md
+
+[Q-20-3] pandoc exited with exit status: 83; input JSON retained at /tmp/quarto-pandoc-failure-85-0.json:
+Error running filter '/tmp/quarto-pipeline_VWtVpE/pandoc-share/filters/main.lua':
+...uarto-extensions/test-12/repo/_extensions/folio/word.lua:1078: attempt to index a nil value
+stack traceback:
+	...uarto-extensions/test-12/repo/_extensions/folio/word.lua:1090: in upvalue 'wants_contents'
+	...uarto-extensions/test-12/repo/_extensions/folio/word.lua:1329: in upvalue 'front'
+	...uarto-extensions/test-12/repo/_extensions/folio/word.lua:1359: in function <...uarto-extensions/test-12/repo/_extensions/folio/word.lua:1342>
+	[C]: in ?
+	[C]: in method 'walk'
+	...o-pipeline_VWtVpE/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_VWtVpE/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_VWtVpE/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:133>
+stack traceback:
+	...o-pipeline_VWtVpE/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_VWtVpE/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_VWtVpE/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_VWtVpE/pandoc-share/filters/./ast/runemulation.lua:133>
+

@@ -1,0 +1,21 @@
+Cloning into 'repo'...
+Warning: [Q-2-9] HTML element converted to raw HTML
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/code-insertion/code-insertion.lua[pandoc.read, line 11]:3:1 ]
+   │
+ 3 │ <div class="sharethis-inline-share-buttons"></div>
+   │ ──────────────────────┬─────────────────────  
+   │                       ╰─────────────────────── HTML element converted to raw HTML
+───╯
+ℹ This tag opens a line and names a block-level element, so it is passed through as a raw HTML block
+ℹ To be explicit, put it in a ```{=html} block — or write a Quarto div instead: ::: {.your-class}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/code-insertion/code-insertion.lua[pandoc.read, line 11]:3:45 ]
+   │
+ 3 │ <div class="sharethis-inline-share-buttons"></div>
+   │                                             ───┬──  
+   │                                                ╰──── HTML element converted to raw HTML
+───╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+

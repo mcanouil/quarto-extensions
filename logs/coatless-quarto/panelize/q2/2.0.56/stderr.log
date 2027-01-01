@@ -1,0 +1,159 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 11 packages in 230ms
+Downloading pillow (6.8MiB)
+Downloading fonttools (6.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading numpy (15.6MiB)
+Downloading matplotlib (9.4MiB)
+ Downloaded kiwisolver
+ Downloaded pillow
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded numpy
+Prepared 11 packages in 409ms
+Installed 11 packages in 334ms
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.6.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + tzdata==2026.6
+Render failed, retrying once...
+
+
+processing file: qpanelize-cell.rmarkdown
+
+
+processing file: qpanelize-pyodide.rmarkdown
+output file: qpanelize-cell.knit.md
+
+
+
+processing file: qpanelize-webr.rmarkdown
+Downloading cpython-3.13.16-linux-x86_64-gnu (download) (33.5MiB)
+output file: qpanelize-webr.knit.md
+
+ Downloaded cpython-3.13.16-linux-x86_64-gnu (download)
+Installed 1 package in 199ms
+Error in py_call_impl(callable, call_args$unnamed, call_args$named) : 
+  ModuleNotFoundError: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+
+Quitting from qpanelize-pyodide.rmarkdown:229-239 [unnamed-chunk-2]
+Execution halted
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd","error":"Warning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd:32:1 ]\n    │\n 32 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n\nError: [Q-17-3] Include file parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd:14:1 ]\n    │\n 14 │ {{< include drawings/block.svg >}}\n    │ ─────────────────┬─────────────────  \n    │                  ╰─────────────────── Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg' has 1 parse error(s), reported below\n────╯\n\nError: [Q-2-59] Indented code blocks are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg:3:1 ]\n   │\n 3 │     #drawing-block { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }\n   │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  \n   │                                                                                                                                                                                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n───╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.","hints":["Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.","Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim."],"start_line":32,"start_column":1,"end_line":32,"end_column":9,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd","details":[],"rendered":"Warning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd:32:1 ]\n    │\n 32 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Include file parse error","code":"Q-17-3","problem":"Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg' has 1 parse error(s), reported below","hints":[],"start_line":14,"start_column":1,"end_line":15,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd","details":[],"rendered":"Error: [Q-17-3] Include file parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd:14:1 ]\n    │\n 14 │ {{< include drawings/block.svg >}}\n    │ ─────────────────┬─────────────────  \n    │                  ╰─────────────────── Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg' has 1 parse error(s), reported below\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Indented code blocks are not supported","code":"Q-2-59","problem":"Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.","hints":[],"start_line":3,"start_column":1,"end_line":3,"end_column":358,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg","details":[],"rendered":"Error: [Q-2-59] Indented code blocks are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/block.svg:3:1 ]\n   │\n 3 │     #drawing-block { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }\n   │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────��────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  \n   │                                                                                                                                                                                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n───╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd","error":"Warning: [Q-2-50] Doubled curly braces are not supported\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:106:1 ]\n     │\n 106 │ ```{{r}}\n     │ ────┬───  \n     │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n─────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n\nWarning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:80:1 ]\n    │\n 80 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n\nWarning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:24:1 ]\n    │\n 24 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n\nError: [Q-17-3] Include file parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:49:1 ]\n    │\n 49 │ {{< include drawings/tabs.svg >}}\n    │ ─────────────────┬────────────────  \n    │                  ╰────────────────── Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg' has 1 parse error(s), reported below\n────╯\n\nError: [Q-2-59] Indented code blocks are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg:3:1 ]\n   │\n 3 │     #drawing-tabs { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }\n   │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────���────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  \n   │                                                                                                                                                                                   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n───╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.","hints":["Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.","Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim."],"start_line":106,"start_column":1,"end_line":106,"end_column":9,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd","details":[],"rendered":"Warning: [Q-2-50] Doubled curly braces are not supported\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:106:1 ]\n     │\n 106 │ ```{{r}}\n     │ ────┬───  \n     │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n─────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.","hints":["Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.","Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim."],"start_line":80,"start_column":1,"end_line":80,"end_column":9,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd","details":[],"rendered":"Warning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:80:1 ]\n    │\n 80 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"warning","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.","hints":["Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.","Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim."],"start_line":24,"start_column":1,"end_line":24,"end_column":9,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd","details":[],"rendered":"Warning: [Q-2-50] Doubled curly braces are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:24:1 ]\n    │\n 24 │ ```{{r}}\n    │ ────┬───  \n    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.\n────╯\nℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.\nℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Include file parse error","code":"Q-17-3","problem":"Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg' has 1 parse error(s), reported below","hints":[],"start_line":49,"start_column":1,"end_line":50,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd","details":[],"rendered":"Error: [Q-17-3] Include file parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-options.qmd:49:1 ]\n    │\n 49 │ {{< include drawings/tabs.svg >}}\n    │ ─────────────────┬────────────────  \n    │                  ╰────────────────── Included file '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg' has 1 parse error(s), reported below\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Indented code blocks are not supported","code":"Q-2-59","problem":"Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.","hints":[],"start_line":3,"start_column":1,"end_line":3,"end_column":357,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg","details":[],"rendered":"Error: [Q-2-59] Indented code blocks are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/drawings/tabs.svg:3:1 ]\n   │\n 3 │     #drawing-tabs { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }\n   │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  \n   │                                                                                                                                                                                   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n───╯\n"}]}
+Execution failed in knitr at lines 41-50: No module named 'matplotlib'
+Run `reticulate::py_last_error()` for details.
+Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
+Failed to spawn filter '/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/webr': No such file or directory (os error 2)
+Search index is missing 2 pages not rendered in this run
+Warning: [Q-2-50] Doubled curly braces are not supported
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-cell.qmd:17:1 ]
+    │
+ 17 │ ```{{r}}
+    │ ────┬───  
+    │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.
+────╯
+ℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.
+ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:24:15 ]
+    │
+ 24 │         file: index.qmd
+    │               ────┬────  
+    │                   ╰────── `index.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:36:17 ]
+    │
+ 36 │           href: qpanelize-options.qmd
+    │                 ──────────┬──────────  
+    │                           ╰──────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:24:15 ]
+    │
+ 24 │         file: index.qmd
+    │               ────┬────  
+    │                   ╰────── `index.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:36:17 ]
+    │
+ 36 │           href: qpanelize-options.qmd
+    │                 ──────────┬──────────  
+    │                           ╰──────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:24:15 ]
+    │
+ 24 │         file: index.qmd
+    │               ────┬────  
+    │                   ╰────── `index.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:36:17 ]
+    │
+ 36 │           href: qpanelize-options.qmd
+    │                 ──────────┬──────────  
+    │                           ╰──────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-release-notes.qmd:31:169 ]
+    │
+ 31 │ R and Python only load once somebody presses it, so people who only read skip the download. This needs quarto-webr 0.4.4 or quarto-pyodide 0.1.0. Pick [your own words](qpanelize-options.qmd#change-the-button) for the button with `titles`.
+    │                                                                                                                                                                         ───────────────────┬───────────────────  
+    │                                                                                                                                                                                            ╰───────────────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-release-notes.qmd:35:148 ]
+    │
+ 35 │ Choose the tabs and their order with `tabs`, name them with `titles` and let them switch together with `group`. Set these for [the whole document](qpanelize-options.qmd#set-up-all-blocks) or for [one block](qpanelize-options.qmd#set-up-one-block).
+    │                                                                                                                                                    ───────────────────┬───────────────────  
+    │                                                                                                                                                                       ╰───────────────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-release-notes.qmd:35:208 ]
+    │
+ 35 │ Choose the tabs and their order with `tabs`, name them with `titles` and let them switch together with `group`. Set these for [the whole document](qpanelize-options.qmd#set-up-all-blocks) or for [one block](qpanelize-options.qmd#set-up-one-block).
+    │                                                                                                                                                                                                                ───────────────────┬──────────────────  
+    │                                                                                                                                                                                                                                   ╰──────────────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qpanelize-release-notes.qmd:40:89 ]
+    │
+ 40 │ - `.to-webr` and `.to-pyodide` show a button instead of tabs. Set [`switch-with: tabs`](qpanelize-options.qmd#use-tabs-instead) to keep the tabs.
+    │                                                                                         ───────────────────┬──────────────────  
+    │                                                                                                            ╰──────────────────── `qpanelize-options.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+

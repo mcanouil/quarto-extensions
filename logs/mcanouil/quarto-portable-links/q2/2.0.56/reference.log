@@ -1,0 +1,61 @@
+
+[1/2] index.qmd
+[2/2] example.qmd
+[typst]: Compiling example.typ to example.pdf...DONE
+
+
+Output created: _site/index.html
+
+
+pandoc 
+  to: html
+  output-file: example.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Portable Links
+  subtitle: Quarto Extension
+  author:
+    - name: Mickaël CANOUIL, _Ph.D._
+      orcid: 0000-0002-3396-4549
+      url: https://mickael.canouil.fr
+  latex-auto-install: true
+  
+Output created: _site/example.html
+
+
+pandoc 
+  to: typst
+  output-file: example.typ
+  standalone: true
+  shift-heading-level-by: -1
+  default-image-extension: svg
+  wrap: none
+  citeproc: false
+  
+metadata
+  title: Portable Links
+  subtitle: Quarto Extension
+  author:
+    - name: Mickaël CANOUIL, _Ph.D._
+      orcid: 0000-0002-3396-4549
+      url: https://mickael.canouil.fr
+  papersize: a4
+  linkcolor: '#b22222'
+  margin:
+    x: 2.5cm
+    'y': 2.5cm
+  latex-auto-install: true
+  
+[typst]: Compiling example.typ to example.pdf...DONE
+
+Output created: _site/example.pdf
+

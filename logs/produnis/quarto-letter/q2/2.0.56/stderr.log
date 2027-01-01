@@ -1,0 +1,24 @@
+Cloning into 'repo'...
+Render failed, retrying once...
+Analyzing imports in template.typ...
+Discovering imports in template.typ...
+[Q-21-3] typst compile exited with exit status: 1:
+error: unexpected comma
+    ┌─ template.typ:538:28
+    │
+538 │ #set page(background: align(, box(inset: , image("", width: ))))
+    │                             ^
+
+error: expected expression
+    ┌─ template.typ:538:40
+    │
+538 │ #set page(background: align(, box(inset: , image("", width: ))))
+    │                                         ^
+
+error: expected expression
+    ┌─ template.typ:538:59
+    │
+538 │ #set page(background: align(, box(inset: , image("", width: ))))
+    │                                                            ^
+
+

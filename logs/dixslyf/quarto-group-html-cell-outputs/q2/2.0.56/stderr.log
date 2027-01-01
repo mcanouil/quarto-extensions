@@ -1,0 +1,24 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Warning: [Q-2-50] Doubled curly braces are not supported
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/docs/configuration.qmd:68:1 ]
+    │
+ 68 │ ```{{python}}
+    │ ──────┬──────  
+    │       ╰──────── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{python}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.
+────╯
+ℹ Write single braces: `{python}`. The enclosing display block already shows the cell verbatim, so it will not run.
+ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
+
+Warning: [Q-2-50] Doubled curly braces are not supported
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-11/repo/docs/configuration.qmd:112:1 ]
+     │
+ 112 │ ```{{python}}
+     │ ──────┬──────  
+     │       ╰──────── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{python}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.
+─────╯
+ℹ Write single braces: `{python}`. The enclosing display block already shows the cell verbatim, so it will not run.
+ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
+

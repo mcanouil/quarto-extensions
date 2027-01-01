@@ -1,0 +1,25 @@
+Cloning into 'repo'...
+Updating metadata of repository P3M
+Updating metadata of repository Bioconductor 3.23
+Updating metadata of repository BioCann
+Updating metadata of repository BioCexp
+Updating metadata of repository BioCworkflows
+Updating metadata of repository BioCbooks
+Updating known vulnerabilities
+Downloading binary package metadata
+Solving dependencies
+Solved dependencies
+3 of 3 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-5/cache/r-lib)
+Downloading 3 packages
+Downloaded: sysfonts
+Downloaded: showtextdb
+Downloaded: showtext
+3 packages downloaded, 0 already cached
+Installing 3 packages.
+Installed sysfonts 0.8.9
+Installed showtextdb 3.0
+Installed showtext 0.9-8
+Installed all 3 packages successfully
+Installed 3 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-5/cache/r-lib)
+Render failed, retrying once...
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd","error":"Error: Parse error\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:9:7 ]\n   │\n 9 │ ```{r setup, include=FALSE}\n   │       ──┬──  \n   │         ╰──── unexpected character or token here\n───╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:17:3 ]\n    │\n 17 │   theme_minimal() %+replace%\n    │   ──────┬──────  \n    │         ╰──────── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:34:55 ]\n    │\n 34 │ knitr::opts_chunk$set(dev.args=list(bg=\"transparent\"))\n    │                                                       ┬  \n    │                                                       ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":9,"start_column":7,"end_line":9,"end_column":12,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd","details":[],"rendered":"Error: Parse error\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:9:7 ]\n   │\n 9 │ ```{r setup, include=FALSE}\n   │       ──┬──  \n   │         ╰──── unexpected character or token here\n───╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":17,"start_column":3,"end_line":17,"end_column":16,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:17:3 ]\n    │\n 17 │   theme_minimal() %+replace%\n    │   ──────┬──────  \n    │         ╰──────── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":34,"start_column":55,"end_line":35,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/template.qmd:34:55 ]\n    │\n 34 │ knitr::opts_chunk$set(dev.args=list(bg=\"transparent\"))\n    │                                                       ┬  \n    │                                                       ╰── unexpected character or token here\n────╯\n"}]}

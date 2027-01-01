@@ -1,0 +1,161 @@
+Cloning into 'repo'...
+Render failed, retrying once...
+mediabag.fetch failed for https://publish.twitter.com/oembed?url=https://twitter.com/juliesquid/status/1557485909486059500&align=center: Network error: HTTP 404 Not Found for https://publish.twitter.com/oembed?url=https://twitter.com/juliesquid/status/1557485909486059500&align=center
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/example.qmd","error":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/example.qmd:19:23 ]\n    │\n 19 │ {{< gist sellorm 20525aff669acafb975b7495b8f2066e >}}\n    │                       ─────────────┬─────────────  \n    │                                    ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unquoted shortcode parameter starting with digit","code":"Q-2-34","problem":"Shortcode parameter values starting with digits must be quoted.","hints":[],"start_line":19,"start_column":23,"end_line":19,"end_column":50,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/example.qmd","details":[],"rendered":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/example.qmd:19:23 ]\n    │\n 19 │ {{< gist sellorm 20525aff669acafb975b7495b8f2066e >}}\n    │                       ─────────────┬─────────────  \n    │                                    ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/gists.qmd","error":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/gists.qmd:18:23 ]\n    │\n 18 │ {{< gist sellorm 20525aff669acafb975b7495b8f2066e >}}\n    │                       ─────────────┬─────────────  \n    │                                    ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unquoted shortcode parameter starting with digit","code":"Q-2-34","problem":"Shortcode parameter values starting with digits must be quoted.","hints":[],"start_line":18,"start_column":23,"end_line":18,"end_column":50,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/gists.qmd","details":[],"rendered":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/gists.qmd:18:23 ]\n    │\n 18 │ {{< gist sellorm 20525aff669acafb975b7495b8f2066e >}}\n    │                       ─────────────┬─────────────  \n    │                                    ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/loom.qmd","error":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/loom.qmd:17:14 ]\n    │\n 17 │ {{< loom 8619b03224f74282b6d56cbedbcd3fc6 >}}\n    │              ──────────────┬─────────────  \n    │                            ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unquoted shortcode parameter starting with digit","code":"Q-2-34","problem":"Shortcode parameter values starting with digits must be quoted.","hints":[],"start_line":17,"start_column":14,"end_line":17,"end_column":42,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/loom.qmd","details":[],"rendered":"Error: [Q-2-34] Unquoted shortcode parameter starting with digit\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/loom.qmd:17:14 ]\n    │\n 17 │ {{< loom 8619b03224f74282b6d56cbedbcd3fc6 >}}\n    │              ──────────────┬─────────────  \n    │                            ╰─────────────── Shortcode parameter values starting with digits must be quoted.\n────╯\n"}]}
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: Shortcode error
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/examples/twitter.qmd:31:1 ]
+    │
+ 31 │ {{< tweet juliesquid 1557485909486059523 >}}
+    │ ──────────────────────┬─────────────────────  
+    │                       ╰─────────────────────── Shortcode 'tweet' handler error: runtime error: ...nsions/test-0/repo/_extensions/social-embeds/twitter.lua:51: attempt to concatenate a nil value (local 'api_resp')
+stack traceback:
+	...nsions/test-0/repo/_extensions/social-embeds/twitter.lua:51: in function <...nsions/test-0/repo/_extensions/social-embeds/twitter.lua:19>
+────╯
+
+Failed to read script '/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_extensions/social-embeds/': I/O error: Is a directory (os error 21)
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:16:11 ]
+    │
+ 16 │         - examples/gists.qmd
+    │           ─────────┬────────  
+    │                    ╰────────── `examples/gists.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-2] Navbar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/_quarto.yml:17:11 ]
+    │
+ 17 │         - examples/loom.qmd
+    │           ────────┬────────  
+    │                   ╰────────── `examples/loom.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/index.qmd:8:18 ]
+   │
+ 8 │ * [GitHub gists](examples/gists.qmd)
+   │                  ─────────┬────────  
+   │                           ╰────────── `examples/gists.qmd` is not in the project index.
+───╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-4] Body link references missing document
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/index.qmd:9:10 ]
+   │
+ 9 │ * [Loom](examples/loom.qmd)
+   │          ────────┬────────  
+   │                  ╰────────── `examples/loom.qmd` is not in the project index.
+───╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+

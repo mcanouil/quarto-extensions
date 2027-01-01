@@ -1,0 +1,744 @@
+Cloning into 'repo'...
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 67 packages in 435ms
+Downloading kiwisolver (1.4MiB)
+Downloading pygments (1.2MiB)
+Downloading fonttools (6.4MiB)
+Downloading numpy (15.6MiB)
+Downloading psygnal (1.7MiB)
+Downloading pillow (6.8MiB)
+Downloading duckdb (23.8MiB)
+Downloading marimo (36.8MiB)
+Downloading pandas (11.4MiB)
+Downloading polars-runtime-32 (49.7MiB)
+Downloading jedi (4.7MiB)
+Downloading plotly (9.2MiB)
+Downloading matplotlib (9.4MiB)
+Downloading widgetsnbextension (2.1MiB)
+Downloading wigglystuff (1.2MiB)
+ Downloaded wigglystuff
+ Downloaded psygnal
+ Downloaded kiwisolver
+ Downloaded pygments
+ Downloaded widgetsnbextension
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded plotly
+ Downloaded matplotlib
+ Downloaded jedi
+ Downloaded numpy
+ Downloaded pandas
+ Downloaded duckdb
+ Downloaded marimo
+ Downloaded polars-runtime-32
+Prepared 67 packages in 2.58s
+Installed 67 packages in 3.19s
+ + altair==6.4.0
+ + anyio==4.17.0
+ + anywidget==0.11.0
+ + asttokens==3.0.2
+ + attrs==26.2.0
+ + click==8.5.1
+ + comm==0.2.3
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + docutils==0.23.2
+ + drawdata==0.5.4
+ + duckdb==2.0.1
+ + executing==2.3.0
+ + fonttools==4.69.1
+ + h11==0.16.0
+ + idna==3.22
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + ipywidgets==8.1.9
+ + itsdangerous==2.2.0
+ + jedi==0.20.2
+ + jinja2==3.1.6
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + jupyterlab-widgets==3.0.17
+ + kiwisolver==1.5.1
+ + marimo==0.26.1
+ + markdown==3.11.5
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + matplotlib-inline==0.2.2
+ + msgspec==0.23.0
+ + narwhals==2.31.0
+ + numpy==2.6.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + pillow==13.0.0
+ + plotly==7.3.0
+ + polars==2.2.0
+ + polars-runtime-32==2.2.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + psygnal==0.17.0
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + pymdown-extensions==11.0.2
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + python-multipart==0.0.37
+ + pyyaml==6.0.5
+ + pyzmq==27.3.0
+ + referencing==0.37.0
+ + rpds-py==2026.12.2
+ + stack-data==0.6.3
+ + starlette==1.11.2
+ + tomlkit==0.15.3
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + uvicorn==0.58.0
+ + wcwidth==0.9.7
+ + websockets==17.4
+ + widgetsnbextension==4.0.16
+ + wigglystuff==0.6.3
+Render failed, retrying once...
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/dataflow.qmd","error":"Error: [Q-2-12] Unclosed Star Emphasis\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/dataflow.qmd:44:73 ]\n    │\n 44 │ - references (\"refs*), the global variables it reads but doesn't define;\n    │                    ┬                                                    ┬  \n    │                    ╰─────────────────────────────────────────────────────── This is the opening '*' mark.\n    │                                                                         │  \n    │                                                                         ╰── I reached the end of the block before finding a closing '*' for the emphasis.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unclosed Star Emphasis","code":"Q-2-12","problem":"I reached the end of the block before finding a closing '*' for the emphasis.","hints":[],"start_line":44,"start_column":73,"end_line":45,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/dataflow.qmd","details":[{"kind":"info","content":"This is the opening '*' mark.","start_line":44,"start_column":20,"end_line":44,"end_column":21}],"rendered":"Error: [Q-2-12] Unclosed Star Emphasis\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/dataflow.qmd:44:73 ]\n    │\n 44 │ - references (\"refs*), the global variables it reads but doesn't define;\n    │                    ┬                                                    ┬  \n    │                    ╰─────────────────────────────────────────────────────── This is the opening '*' mark.\n    │                                                                         │  \n    │                                                                         ╰── I reached the end of the block before finding a closing '*' for the emphasis.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/index.qmd","error":"Error: [Q-2-59] Indented code blocks are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/index.qmd:14:1 ]\n    │\n 14 │         marimo tutorial intro\n    │ ──────────────┬──────────────  \n    │               ╰──────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Indented code blocks are not supported","code":"Q-2-59","problem":"Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.","hints":[],"start_line":14,"start_column":1,"end_line":14,"end_column":30,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/index.qmd","details":[],"rendered":"Error: [Q-2-59] Indented code blocks are not supported\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/index.qmd:14:1 ]\n    │\n 14 │         marimo tutorial intro\n    │ ──────────────┬──────────────  \n    │               ╰──────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/ui.qmd","error":"Error: [Q-2-59] Indented code blocks are not supported\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/ui.qmd:167:1 ]\n     │\n 167 │     Composite elements are advanced elements\n     │ ──────────────────────┬─────────────────────  \n     │                       ╰─────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Indented code blocks are not supported","code":"Q-2-59","problem":"Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.","hints":[],"start_line":167,"start_column":1,"end_line":167,"end_column":45,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/ui.qmd","details":[],"rendered":"Error: [Q-2-59] Indented code blocks are not supported\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/ui.qmd:167:1 ]\n     │\n 167 │     Composite elements are advanced elements\n     │ ──────────────────────┬─────────────────────  \n     │                       ╰─────────────────────── Quarto Markdown does not support 4-space indented code blocks. Use a fenced code block (```) instead, or remove the leading indentation.\n─────╯\n"}]}
+[Q-16-11] engine extension `marimo` declares no static language claims
+Search index is missing 1 page not rendered in this run
+[Q-16-10] engine extension `marimo` does not declare static claims
+[Q-16-12] engine extension `marimo` failed to load
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-7] Page navigation references missing document
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/index.qmd:1:1 ]
+   │
+ 1 │ ---
+   │ │ 
+   │ ╰─ `tutorials/index.qmd` is not in the project index.
+───╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/example-pdf.qmd:8:5 ]
+    │
+  8 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 14 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "marimo>=0.23.16"
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/example-pdf.qmd:15:16 ]
+    │
+ 15 │ extract-media: _site/media
+    │                ┬────┬─────┬  
+    │                ╰───────────── This is the opening '_' mark.
+    │                     │     │  
+    │                     ╰──────── Could not parse '_site/media' as markdown
+    │                           │  
+    │                           ╰── I reached the end of the block before finding a closing '_' for the emphasis.
+────╯
+ℹ [Q-2-5] Unclosed Underscore Emphasis
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/external_dependencies.qmd:6:5 ]
+    │
+  6 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 10 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "marimo>=0.23.16",
+    "wigglystuff",
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-7] Page navigation references missing document
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/intro.qmd:1:1 ]
+   │
+ 1 │ ---
+   │ │ 
+   │ ╰─ `tutorials/index.qmd` is not in the project index.
+───╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-7] Page navigation references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/markdown.qmd:7:5 ]
+    │
+  7 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 13 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "marimo>=0.23.16",
+    "matplotlib",
+    "numpy",
+    "polars",
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-7] Page navigation references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/markdown_format.qmd:7:5 ]
+    │
+  7 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 11 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "marimo[sql]>=0.23.16",
+    "matplotlib",
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/plots.qmd:7:5 ]
+    │
+  7 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 12 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "marimo>=0.23.16",
+    "matplotlib",
+    "numpy",
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/tutorials/sql.qmd:8:5 ]
+    │
+  8 │ ╭─▶     requires-python = ">=3.11"
+    ┆ ┆   
+ 15 │ ├─▶     ]
+    │ │       ┬   
+    │ │       ╰─── unexpected character or token here
+    │ │           
+    │ ╰─────────── Could not parse 'requires-python = ">=3.11"
+dependencies = [
+    "marimo[sql]>=0.23.16",
+    "altair",
+    "matplotlib",
+    "pandas",
+    "plotly",
+]
+' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:32:5 ]
+    │
+ 32 │     image-width: 2400
+    │     ─────┬─────  
+    │          ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-width` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-5-61] `twitter-card` image size is ignored
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:33:5 ]
+    │
+ 33 │     image-height: 1260
+    │     ──────┬─────  
+    │           ╰─────── Twitter Cards have no image size tags, so `website.twitter-card.image-height` has no effect. Set it under `open-graph` instead.
+────╯
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:52:15 ]
+    │
+ 52 │         href: tutorials/index.qmd
+    │               ─────────┬─────────  
+    │                        ╰─────────── `tutorials/index.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:56:19 ]
+    │
+ 56 │           - href: tutorials/dataflow.qmd
+    │                   ───────────┬──────────  
+    │                              ╰──────────── `tutorials/dataflow.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+
+Warning: [Q-13-1] Sidebar references missing document
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/docs/_quarto.yml:57:19 ]
+    │
+ 57 │           - href: tutorials/ui.qmd
+    │                   ────────┬───────  
+    │                           ╰───────── `tutorials/ui.qmd` is not in the project index.
+────╯
+✖ Source: sidebar `get-started`
+ℹ Check the spelling, or confirm the target file is included in the render set.
+

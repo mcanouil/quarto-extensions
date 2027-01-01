@@ -1,0 +1,30 @@
+Cloning into 'repo'...
+Render failed, retrying once...
+node:internal/modules/esm/load:50
+    throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(url, supportedSchemes);
+          ^
+
+Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file and data are supported by the default ESM loader. Received protocol 'https:'
+    at getSourceSync (node:internal/modules/esm/load:50:11)
+    at defaultLoadSync (node:internal/modules/esm/load:156:34)
+    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:806:12)
+    at #loadSync (node:internal/modules/esm/loader:838:53)
+    at ModuleLoader.load (node:internal/modules/esm/loader:787:26)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:498:31)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
+}
+
+Node.js v24.24.0
+Error: [Q-5-8] Pre-render script failed
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/_extensions/scheduled-docs/_extension.yml:9:11 ]
+   │
+ 9 │         - run-scheduled-docs.ts
+   │           ──────────┬──────────  
+   │                     ╰──────────── Script `_extensions/scheduled-docs/run-scheduled-docs.ts` exited with status 1. The script's own output appears above.
+───╯
+ℹ This entry is contributed by the extension manifest `/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/_extensions/scheduled-docs/_extension.yml` (`contributes.metadata.project`), not by your project configuration file.
+

@@ -1,0 +1,62 @@
+Cloning into 'repo'...
+
+
+processing file: example-academic.rmarkdown
+
+
+processing file: example-long.rmarkdown
+output file: example-academic.knit.md
+
+output file: example-long.knit.md
+
+
+
+processing file: example.rmarkdown
+output file: example.knit.md
+
+Warning: [Q-2-50] Doubled curly braces are not supported
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-academic.qmd:223:1 ]
+     │
+ 223 │ ```{{r}}
+     │ ────┬───  
+     │     ╰───── Quarto 2 does not treat doubled curly braces as an escape, so the opener ```{{r}} is displayed exactly as written; readers are shown a fence opener that is not valid Quarto syntax.
+─────╯
+ℹ Write single braces: `{r}`. The enclosing display block already shows the cell verbatim, so it will not run.
+ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
+
+Warning: [Q-2-58] Quarto 1 diagram cell is not run
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-academic.qmd:385:5 ]
+     │
+ 385 │ ```{mermaid}
+     │     ───┬───  
+     │        ╰───── Quarto 2 does not run `{mermaid}` cells, so this block renders as a code block, not a diagram.
+─────╯
+ℹ Drop the braces: write ```` ```mermaid ````. The diagram body and `%%|` options need no other change.
+
+Warning: [Q-2-58] Quarto 1 diagram cell is not run
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-academic.qmd:396:5 ]
+     │
+ 396 │ ```{dot}
+     │     ─┬─  
+     │      ╰─── Quarto 2 does not run `{dot}` cells, so this block renders as a code block, not a diagram.
+─────╯
+ℹ Drop the braces: write ```` ```dot ````. The diagram body and `//|` options need no other change.
+
+Warning: [Q-2-58] Quarto 1 diagram cell is not run
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-long.qmd:258:5 ]
+     │
+ 258 │ ```{mermaid}
+     │     ───┬───  
+     │        ╰───── Quarto 2 does not run `{mermaid}` cells, so this block renders as a code block, not a diagram.
+─────╯
+ℹ Drop the braces: write ```` ```mermaid ````. The diagram body and `%%|` options need no other change.
+
+Warning: [Q-2-58] Quarto 1 diagram cell is not run
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-19/repo/example-long.qmd:268:5 ]
+     │
+ 268 │ ```{dot}
+     │     ─┬─  
+     │      ╰─── Quarto 2 does not run `{dot}` cells, so this block renders as a code block, not a diagram.
+─────╯
+ℹ Drop the braces: write ```` ```dot ````. The diagram body and `//|` options need no other change.
+

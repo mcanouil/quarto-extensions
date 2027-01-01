@@ -1,0 +1,42 @@
+Cloning into 'repo'...
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/template.qmd:36:9 ]
+    │
+ 36 │       - \usepackage{amsmath,amssymb}
+    │         ──────────────┬┬────────────  
+    │                       │╰────────────── unexpected character or token here
+    │                       │               
+    │                       ╰─────────────── Could not parse '\usepackage{amsmath,amssymb}' as markdown
+────╯
+ℹ Parse error
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+Warning: [Q-1-20] Failed to parse metadata value as markdown
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/template.qmd:37:9 ]
+    │
+ 37 │       - \usepackage{booktabs}
+    │         ──────────┬─────┬────  
+    │                   │     ╰────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\{...\}`. If you meant to attach an attribute, use `.class` / `#id` / `key="value"` syntax, e.g. `[text]{.class}`.
+    │                   │            
+    │                   ╰──────────── Could not parse '\usepackage{booktabs}' as markdown
+────╯
+ℹ [Q-2-41] Curly braces are reserved for attribute syntax
+ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
+
+[Q-16-15] Extension does not provide the format
+Render failed, retrying once...
+[Q-20-3] pandoc exited with exit status: 83; input JSON retained at /tmp/quarto-pandoc-failure-67-0.json:
+Error running filter '/tmp/quarto-pipeline_amWtav/pandoc-share/filters/main.lua':
+...c-share/pandoc/datadir/../../filters/modules/authors.lua:358: attempt to index a nil value (field 'integer index')
+stack traceback:
+	...c-share/pandoc/datadir/../../filters/modules/authors.lua:824: in upvalue 'byAuthors'
+	...c-share/pandoc/datadir/../../filters/modules/authors.lua:1176: in function 'modules/authors.processAuthorMeta'
+	...ne_amWtav/pandoc-share/filters/./normalize/normalize.lua:41: in local 'step'
+	...ne_amWtav/pandoc-share/filters/./normalize/normalize.lua:90: in field 'Meta'
+	...peline_amWtav/pandoc-share/filters/./ast/customnodes.lua:106: in function 'run_emulated_filter'
+	(...tail calls...)
+	...peline_amWtav/pandoc-share/filters/./ast/customnodes.lua:101: in function 'run_emulated_filter'
+	...eline_amWtav/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	...eline_amWtav/pandoc-share/filters/./ast/runemulation.lua:100: in upvalue 'run_emulated_filter_chain'
+	...eline_amWtav/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_amWtav/pandoc-share/filters/./ast/runemulation.lua:133>
+

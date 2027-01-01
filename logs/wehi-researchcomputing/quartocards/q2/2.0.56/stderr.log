@@ -1,0 +1,25 @@
+Cloning into 'repo'...
+Warning: Shortcode error
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/example.qmd:5:1 ]
+   │
+ 5 │ {{< url-card https://github.com/quarto-dev/quarto-cli show_description=false >}}
+   │ ────────────────────────────────────────┬───────────────────────────────────────  
+   │                                         ╰───────────────────────────────────────── Shortcode 'url-card' handler error: runtime error: Unsupported reader format: html. Supported formats: ["qmd", "markdown", "commonmark", "json", "raw-json"]
+stack traceback:
+	[C]: in field 'read'
+	...nsions/test-15/repo/_extensions/QuartoCards/url-card.lua:14: in function <...nsions/test-15/repo/_extensions/QuartoCards/url-card.lua:11>
+
+───╯
+
+Warning: Shortcode error
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/example.qmd:9:1 ]
+   │
+ 9 │ {{< url-card https://quarto.org/ >}}
+   │ ──────────────────┬─────────────────  
+   │                   ╰─────────────────── Shortcode 'url-card' handler error: runtime error: Unsupported reader format: html. Supported formats: ["qmd", "markdown", "commonmark", "json", "raw-json"]
+stack traceback:
+	[C]: in field 'read'
+	...nsions/test-15/repo/_extensions/QuartoCards/url-card.lua:14: in function <...nsions/test-15/repo/_extensions/QuartoCards/url-card.lua:11>
+
+───╯
+
