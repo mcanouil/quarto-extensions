@@ -74,8 +74,9 @@ oversized() {
 	dd if=/dev/zero of="${WORK}/$1" bs=1 count=1 seek="$2" 2>/dev/null
 }
 
+render_dir='repo'
 compare() {
-	(cd / && python3 -I - "${WORK}/q2" "${WORK}/q1" <"${HERE}/../compare-outputs.py") \
+	(cd / && python3 -I - "${WORK}/q2" "${WORK}/q1" "${render_dir}" <"${HERE}/../compare-outputs.py") \
 		>"${WORK}/json" 2>"${WORK}/report" || printf 'exit %s\n' "$?" >>"${WORK}/report"
 }
 
@@ -263,6 +264,116 @@ trees 'a.qmd html a.html'
 printf '<main>caf\351 noir</main>' | both outputs/1/a.html
 check 'a page that is not UTF-8' 'done' "$(field .state)"
 
+# Print the counts of the outputs: expected, missing and left out.
+counts() {
+	field '"\(.outputs.expected) \(.outputs.missing) \(.outputs.left_out)"'
+}
+
+trees 'a.qmd html slides.html'
+page q1/outputs/1/_site/slides.html "${text}"
+page q2/outputs/1/_site/a.html "${text/three/other}"
+check 'an output under the name of its document' '1 0 0' "$(counts)"
+check 'an output under the name of its document is compared' '1' "$(jq '.text.html.different' "${WORK}/json")"
+
+page q2/outputs/1/b/a.html "${text}"
+check 'two outputs with the name of the document' '1 1 0' "$(counts)"
+
+rm -r "${WORK}/q2/outputs/1/b"
+page q1/outputs/1/_site/a.html "${text}"
+check 'a page that Quarto 1 also writes is not the output of the document' '1 1 0' "$(counts)"
+
+trees 'a.qmd html slides.html'
+page q1/outputs/1/slides.html "${text}"
+page q2/repo/a.html "${text}"
+page q2/repo/slides.html "${text}"
+render 2 'b.qmd html b.html'
+page q2/outputs/2/a.html "${text}"
+check 'a page of the repository or of another render is not the output' '1 1 0' "$(counts)"
+
+trees 'a.qmd html slides.html'
+page q1/outputs/1/slides.html "${text}"
+put q2/outputs/1/a.md <<<'x'
+check 'a file of another type is not the output' '1 1 0' "$(counts)"
+
+trees 'sub/a.qmd html slides.html'
+page q1/outputs/1/sub/slides.html "${text}"
+page q2/outputs/1/a.html "${text}"
+check 'a page of another directory is not the output' '1 1 0' "$(counts)"
+
+extension_case
+mv "${WORK}/q1/outputs/1/a.html" "${WORK}/q1/outputs/1/slides.html"
+rm "${WORK}/q2/render-plan.jsonl"
+render 1 'a.qmd html slides.html'
+page q2/outputs/1/out/a.html "${text}" '<script src="x.js"></script>'
+put q2/outputs/1/out/x.js <<<"${script}"
+check 'the scripts are read from the directory of the other output' '1 0' "$(field "${files}")"
+
+render_dir='repo/docs'
+trees 'a.qmd pdf a.pdf'
+put q1/outputs/1/docs/out/a.pdf <<<'Some text'
+put q2/outputs/1/docs/a.pdf <<<'Some text'
+printf '#!/usr/bin/env bash\ncat\n' >"${WORK}/bin/pdftotext"
+check 'an output in the directory of its document' '1 0 0' "$(counts)"
+render_dir='repo'
+
+# Print the counts of a project where Quarto 2 writes no output for a document.
+# Arguments:
+#   $1 - Document
+#   $2 - Content of the project file
+absent() {
+	trees "$1 html $(basename "${1%.*}").html"
+	page "q1/outputs/1/${1%.*}.html" "${text}"
+	put q2/repo/_quarto.yml <<<"$2"
+	[[ -z "${nested:-}" ]] || put "q2/repo/${nested}" <<<'project: {}'
+	counts
+}
+
+while IFS='|' read -r description document render expected nested; do
+	check "${description}" "${expected}" "$(absent "${document}" "project: {render: ${render}}")"
+done <<'CASES'
+a document that the render list names is missing|a.qmd|["*.qmd"]|1 1 0|
+a pattern covers one directory level|sub/a.qmd|["*.qmd"]|1 0 1|
+a pattern with a directory|sub/a.qmd|["*/*.qmd"]|1 1 0|
+a pattern for all levels|sub/b/a.qmd|["**/*.qmd"]|1 1 0|
+a pattern for all levels covers the first level|a.qmd|["**/*.qmd"]|1 1 0|
+a directory covers its documents|sub/b/a.qmd|["sub/"]|1 1 0|
+a directory does not cover other types|sub/a.md|["sub"]|1 0 1|
+a pattern from the current directory|sub/a.qmd|["./sub/a.qmd"]|1 1 0|
+a pattern without a list has no effect|sub/a.qmd|"*.qmd"|1 1 0|
+a pattern from the root of the project|sub/a.qmd|["/sub/*.qmd"]|1 1 0|
+a pattern that excludes the document|sub/a.qmd|["**/*.qmd", "!sub"]|1 0 1|
+only patterns that exclude other documents|a.qmd|["!sub"]|1 1 0|
+an empty list covers all documents|sub/a.qmd|[]|1 1 0|
+a document that is not a .qmd file needs a pattern|a.ipynb|[]|1 0 1|
+a nested project|sub/b/a.qmd|[]|1 0 1|sub/_quarto.yml
+a nested project with the other file name|sub/a.qmd|["**/*.qmd"]|1 0 1|sub/_quarto.yaml
+a nested project that a pattern names|sub/b/a.qmd|["sub/**/*.qmd"]|1 1 0|sub/_quarto.yml
+a nested project that a pattern names as a directory|sub/a.qmd|["sub"]|1 1 0|sub/_quarto.yml
+a pattern for the parent of a nested project|sub/b/a.qmd|["sub/**/*.qmd"]|1 0 1|sub/b/_quarto.yml
+the project file itself is not a nested project|a.qmd|[]|1 1 0|_quarto.yaml
+CASES
+nested=''
+
+check 'a project file with tags' '1 0 1' "$(absent sub/a.qmd $'x: !expr a\nproject: {render: ["*.qmd"]}')"
+check 'a project file that is not valid' '1 1 0' "$(absent sub/a.qmd 'project: {render: [')"
+check 'a project file that is not a mapping' '1 1 0' "$(absent sub/a.qmd '[1]')"
+
+nested=sub/_quarto.yml
+check 'a document that Quarto 2 left out' '1 0 1' "$(absent sub/a.qmd 'project: {}')"
+page q2/outputs/1/sub/a.html "${text}"
+check 'a document of a nested project with an output is compared' '1 0 0 1' "$(counts) $(jq '.text.html.similarity' "${WORK}/json")"
+absent sub/a.qmd 'project: {}' >/dev/null
+page q2/outputs/1/other/sub/a.html "${text}"
+page q1/outputs/1/sub/a.html "${text}"
+check 'a document that is left out has no other output' '1 0 1' "$(counts)"
+rm "${WORK}/q2/render-plan.jsonl"
+render 1 'sub/a.qmd html a.html'
+jq -c '.document = "sub/a.qmd"' "${WORK}/q2/render-plan.jsonl" >"${WORK}/plan"
+mv "${WORK}/plan" "${WORK}/q2/render-plan.jsonl"
+rm -r "${WORK}/q2/outputs/1"
+check 'a document that is rendered by itself is not left out' '1 1 0' "$(counts)"
+nested=''
+
 # Print two words, each many times.
 # Arguments:
 #   $1 - First word
@@ -273,6 +384,7 @@ long_text() {
 		for (i = 0; i < 11000; i++) print second
 	}'
 }
+trees 'a.qmd html a.html'
 page q1/outputs/1/a.html "$(long_text alpha beta)"
 page q2/outputs/1/a.html "$(long_text beta alpha)"
 check 'a long text is compared without its order' '1' "$(field '.text.html.similarity')"
@@ -310,6 +422,23 @@ check 'a title counts without a problem' '[] [] 0' \
 check 'a short message is always new' '[] [] 1' "$(warnings "${new}" '{"kind":"warning","title":"Unable to"}')"
 check 'a warning that Quarto 1 does not give is new' '["Q-11-1"] ["Q-11-1"] 0' \
 	"$(warnings "${new}" "${message}" "${message/link target/other target}")"
+reference='LaTeX warning. typst compile diagnostic.'
+check 'messages of the compilers do not count' '[] 0' "$(warnings "${codes}" \
+	'{"kind":"warning","title":"LaTeX warning","problem":"x"}' '{"kind":"warning","title":"typst compile diagnostic"}')"
+check 'a compiler message with a code counts' '["Q-11-1"] 0' \
+	"$(warnings "${codes}" '{"kind":"warning","code":"Q-11-1","title":"LaTeX warning"}')"
+check 'a longer title counts' '[] 1' "$(warnings "${codes}" '{"kind":"warning","title":"LaTeX warning of a filter"}')"
+check 'messages of Pandoc do not count' '[] 0' \
+	"$(warnings "${codes}" '{"kind":"warning","code":"Q-11-1","title":"Lua","problem":"[WARNING] Could not fetch"}')"
+check 'the mark of Pandoc counts only at the start' '["Q-11-1"] 0' \
+	"$(warnings "${codes}" '{"kind":"warning","code":"Q-11-1","problem":"A filter: [WARNING] x"}')"
+check 'the warning of an extension counts' '["Q-11-1"] ["Q-11-1"] 0' \
+	"$(warnings "${new}" '{"kind":"warning","code":"Q-11-1","problem":"This format is not supported"}')"
+reference='WARN: This format is not supported (/work/a b/filter.lua:7)'
+check 'a position in the message does not count' '["Q-11-1"] [] 0' \
+	"$(warnings "${new}" '{"kind":"warning","code":"Q-11-1","problem":"This format is not supported (_extensions/x/filter.lua:12)"}')"
+check 'other brackets in the message count' '["Q-11-1"] ["Q-11-1"] 0' \
+	"$(warnings "${new}" '{"kind":"warning","code":"Q-11-1","problem":"This format is not supported (html)"}')"
 reference=''
 
 check 'information does not count' '[] 0' "$(warnings "${codes}" '{"kind":"info","code":"Q-1-1","title":"x"}')"

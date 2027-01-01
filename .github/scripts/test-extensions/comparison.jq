@@ -46,7 +46,7 @@ def checked_comparison:
     {state} + field("quarto_1_version"; version)
     + if .state == "no-reference" then {}
       else
-        field("outputs"; expected_and_missing)
+        field("outputs"; objects | expected_and_missing + field("left_out"; count))
         + field("files"; expected_and_missing)
         + field("text"; families)
         + field("elements"; objects | field("quarto_1"; elements) + field("quarto_2"; elements))

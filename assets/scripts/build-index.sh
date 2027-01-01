@@ -13,6 +13,8 @@ RESULTS_FILE="${RESULTS_FILE:-test-results.json}"
 Q2_RESULTS_FILE="${Q2_RESULTS_FILE:-q2-results.json}"
 OUTPUT_FILE="${OUTPUT_FILE:-extensions-index.json}"
 EXTENSIONS_DIR="${EXTENSIONS_DIR:-extensions}"
+VERDICT_DIR="$(dirname "${BASH_SOURCE[0]}")/../../.github/scripts/test-extensions"
+readonly VERDICT_DIR
 
 if [[ ! -f "${EXTENSIONS_FILE}" ]]; then
   echo "::error::${EXTENSIONS_FILE} not found; the quarto-wizard branch must be restored first." >&2
@@ -42,43 +44,12 @@ images=$(
     '
 )
 
-jq -n \
+jq -n -L "${VERDICT_DIR}" \
   --slurpfile extensions "${EXTENSIONS_FILE}" \
   --slurpfile results "${RESULTS_FILE}" \
   --slurpfile q2_results "${Q2_RESULTS_FILE}" \
   --argjson images "${images}" '
-  def latest: max_by(.quarto_version | [scan("[0-9]+") | tonumber]);
-
-  # The render on the latest Quarto 1 release fails. If the release has no
-  # result, or skips the extension, the prerelease decides.
-  def fails_on_quarto_1:
-    (map(select(.quarto_channel == "release")) | latest) as $release
-    | (if $release == null or $release.status == "skip"
-       then map(select(.quarto_channel == "prerelease")) | latest
-       else $release end)
-    | .status == "fail" and .stage == "render";
-
-  # The input is one Quarto 2 result. The first condition that matches wins.
-  def q2_verdict($contributes; $quarto_1):
-    .failure_reason as $why
-    | if .status == "pass" then
-        # Quarto 2 ignores these plugins without a message, so a pass proves
-        # nothing. Remove this rule when quarto-dev/q2#1614 ships.
-        if any($contributes[]; . == "revealjs-plugin") then
-          ["not-yet", "Quarto 2 does not support Reveal.js plugins yet."]
-        elif any($contributes[]; . == "engine") then
-          ["unknown", "Quarto 2 support for engine extensions is not tested yet."]
-        else ["compatible", null] end
-      elif .stage == "quarto-version" then
-        ["not-yet", "Needs Quarto \($why | ltrimstr("requires Quarto >=")) or later."]
-      elif .stage != "render" then ["unknown", "The test could not run."]
-      elif $why == "timeout" then ["unknown", "The render with Quarto 2 took too long."]
-      elif $why == "nothing-rendered" then ["unknown", "The test found no document to render."]
-      elif $why == "engine-unavailable" then
-        ["unknown", "The test environment could not run the code in the documents."]
-      elif ($quarto_1 | fails_on_quarto_1) then ["unknown", "This extension also fails with Quarto 1."]
-      elif $why == "shortcode-error" then ["not-yet", "A shortcode fails with Quarto 2."]
-      else ["not-yet", "The render with Quarto 2 failed (\($why))."] end;
+  include "q2-verdict";
 
   ($extensions[0] // {}) as $extensions
   | ($results[0] // {}) as $results
@@ -128,14 +99,17 @@ jq -n \
           q2: (
             ($q2_results[$key].results // [] | latest) as $q2
             | if $q2 == null then null else
-                ($q2 | q2_verdict($e.contributes // []; $results[$key].results // [])) as [$state, $reason]
-                | {
-                    state: $state,
-                    version: $q2.quarto_version,
-                    date: $q2.date,
-                    log: $q2.log,
-                    reason: $reason
-                  }
+                $q2
+                | q2_verdict($e.contributes // []; $results[$key].results // [])
+                | if . == null then null else
+                    {
+                      state: .[0],
+                      version: $q2.quarto_version,
+                      date: $q2.date,
+                      log: $q2.log,
+                      reason: .[1]
+                    }
+                  end
               end
           )
         }

@@ -119,7 +119,7 @@ check 'q2 alone' 'q2' "$(channels_of q2)"
 check 'q2 uses the release image' "$(image_of default release)" "$(image_of q2 q2)"
 check 'q2 renders only' 'render-only' "$(mode_of q2 o/suite q2)"
 check 'the render count follows the channels' '6 3' "$(count_of default) $(count_of q2)"
-check 'failing-only reads the q2 results' 'o/failed' "$(FAILING_ONLY=true RESULTS_FILE=q2-results.json ids_of q2)"
+check 'failing-only reads the q2 results' 'o/passed o/failed o/suite' "$(FAILING_ONLY=true RESULTS_FILE=q2-results.json ids_of q2)"
 
 check 'failing-only reads the default results' 'o/passed o/suite' \
 	"$(FAILING_ONLY=true matrix_of default '[.include[] | select(.quarto_channel == "release") | .extensions[].id] | join(" ")')"
@@ -130,5 +130,38 @@ check 'failing-only counts each default channel' '1' \
 check 'an unknown channel stops the run' '1' "$(status_of nightly)"
 check 'an unknown channel is reported' '1' "$(grep -c "^::error.*'nightly'" "${WORK}/log")"
 check 'a list with no channel stops the run' '1' "$(status_of ' ')"
+
+# For Quarto 2, failing-only takes what the site does not show as compatible.
+jq -n '
+	["o/compatible", "o/different", "o/failed", "o/old", "o/plugin", "o/unknown", "o/untested"]
+	| map({(.): {template: true, example: false, defaultBranchRef: "main",
+		contributes: (if . == "o/plugin" then ["revealjs-plugin"] else ["filter"] end)}})
+	| add
+' >"${WORK}/quarto-extensions.json"
+jq -n '
+	def same: {state: "done", outputs: {expected: 1, missing: 0}, files: {expected: 0, missing: 0},
+		text: {html: {similarity: 1, words: 9, different: 0}}, elements: {quarto_1: {}, quarto_2: {}},
+		warnings: {new_codes: [], new_uncoded: 0}};
+	def result(v; s): {quarto_channel: "q2", quarto_version: v, status: s};
+	def passed(c): {results: [result("2.0.56"; "pass") + {comparison: c}]};
+	{
+		"o/compatible": {results: [result("2.0.9"; "fail"), result("2.0.56"; "pass") + {comparison: same}]},
+		"o/different": passed(same | .text.html.similarity = 0.5),
+		"o/failed": {results: [result("2.0.56"; "fail") + {stage: "render", failure_reason: "render-error"}]},
+		"o/old": {results: [result("2.0.56"; "pass")]},
+		"o/plugin": passed(same),
+		"o/unknown": passed({state: "no-reference"})
+	}
+' >"${WORK}/q2-results.json"
+write_results test-results.json release pass fail
+
+check 'failing-only takes all that is not compatible' 'o/different o/failed o/old o/plugin o/unknown o/untested' \
+	"$(FAILING_ONLY=true RESULTS_FILE=q2-results.json ids_of q2)"
+jq -n --slurpfile x "${WORK}/quarto-extensions.json" '
+	$x[0] | with_entries(.value = {results: [{quarto_channel: "release", quarto_version: "1.11.10",
+		status: (if .key == "o/failed" then "fail" else "pass" end)}]})
+' >"${WORK}/test-results.json"
+check 'failing-only for Quarto 1 does not change' 'o/failed' \
+	"$(FAILING_ONLY=true matrix_of release '[.include[].extensions[].id] | join(" ")')"
 
 finish

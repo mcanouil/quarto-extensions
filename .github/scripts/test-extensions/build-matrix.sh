@@ -12,6 +12,8 @@ set -euo pipefail
 #               test-results.json)
 # Inputs (files, failing-only and untested-only): RESULTS_FILE, written and
 #               checked by fetch-results.sh
+# Inputs (files, failing-only with q2): test-results.json, the Quarto 1 results,
+#               written and checked by fetch-results.sh
 # Outputs (to GITHUB_OUTPUT): matrix, skipped, render_count
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -299,7 +301,8 @@ echo "Total extensions to test: ${total}"
 
 # Map entries to channels. Default: every extension in each channel.
 # Failing-only: per channel, keep extensions whose latest tested version failed,
-# or that have no stored result for that channel (never tested).
+# or that have no stored result for that channel (never tested). For Quarto 2,
+# keep every extension that the site does not show as compatible.
 # Quarto 2 only renders. The other test modes need features of Quarto 1.
 entries_by_channel=$(jq -c --argjson channels "${channels_json}" '
   . as $entries
@@ -316,7 +319,14 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
   # Pass large JSON via files (--slurpfile) rather than --argjson so the entry
   # list and test history do not overflow ARG_MAX on the jq command line.
   # --slurpfile wraps each file's content in an array, hence $e[0] and $tr[0].
-  entries_by_channel=$(jq -nc --slurpfile e "${by_channel_file}" --slurpfile tr "${RESULTS_FILE}" '
+  # Only the Quarto 2 verdict reads the Quarto 1 results.
+  quarto_1_file=/dev/null
+  if [[ " ${channels[*]} " == *" q2 "* ]]; then
+    quarto_1_file=test-results.json
+  fi
+  entries_by_channel=$(jq -nc -L "${SCRIPT_DIR}" --slurpfile e "${by_channel_file}" --slurpfile tr "${RESULTS_FILE}" \
+    --slurpfile x quarto-extensions.json --slurpfile q1 "${quarto_1_file}" '
+    include "q2-verdict";
     def core(v): (v // "" | split("+")[0] | split("-")[0]
       | split(".") | map((tonumber? // 0)) | . + [0, 0, 0, 0] | .[0:4]);
     def suffix(v): (v // "" | split("+")[0] | split("-")[1:] | join("-"));
@@ -336,9 +346,14 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
                 if . == null or newer($r.quarto_version; .quarto_version)
                 then $r else . end) | .status == "fail")
         end;
+    def not_compatible($results; $id):
+      (($results[$id].results // []) | map(select(.quarto_channel == "q2")) | latest) as $q2
+      | $q2 == null
+        or ($q2 | q2_verdict($x[0][$id].contributes // []; $q1[0][$id].results // []) | .[0]) != "compatible";
     $tr[0] as $results
     | $e[0]
-    | with_entries(.key as $ch | .value |= map(select(selected($results; .id; $ch))))
+    | with_entries(.key as $ch | .value |= map(select(
+        if $ch == "q2" then not_compatible($results; .id) else selected($results; .id; $ch) end)))
   ')
   rm -f "${by_channel_file}"
   echo "Failing-only selection: $(jq -r 'to_entries | map("\(.key)=\(.value | length)") | join(", ")' <<<"${entries_by_channel}")"

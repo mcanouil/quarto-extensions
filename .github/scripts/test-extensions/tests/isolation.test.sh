@@ -457,6 +457,8 @@ check 'the containers of a Quarto 2 entry' 'clone deps declare render reference 
 check 'a clean render has a comparison' 'done 1.11.9' "$(comparison_of o/first '"\(.state) \(.quarto_1_version)"')"
 check 'forged text is not in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
 check 'the comparison has no network and cannot write' 'true true 2' "$(compare_options)"
+check 'the comparison gets the render directory' '["/quarto-2","/quarto-1","repo"]' \
+	"$(jq -c 'select(index("compare-test-0") and .[0] == "run") | .[-3:]' "${RUN}/calls")"
 check 'the reference is mounted at the path of the entry' "${RUN}/reference-0:${RUN}/test-0" "$(reference_mount)"
 check 'the reference does not get the added key' 'no' "$(cat "${RUN}/reference-saw-key")"
 check 'the reference gets the list of renders' '{"render":1}' "$(cat "${RUN}/reference-plan")"
