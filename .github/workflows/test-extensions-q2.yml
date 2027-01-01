@@ -83,6 +83,7 @@ jobs:
 
       # The Quarto 2 verdict, which failing_only uses, also reads these.
       - name: Fetch stored Quarto 1 test results
+        if: inputs.failing_only == 'true'
         working-directory: _data
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}

@@ -11,6 +11,7 @@ from the repository under test, so nothing there is trusted.
 """
 
 import base64
+import itertools
 import json
 import os
 import re
@@ -448,6 +449,9 @@ def matches_pattern(parts, pattern):
     if not pattern:
         return not parts
     if pattern[0] == "**":
+        # Each `**` tries every depth, so a run of them counts as one.
+        if pattern[1:2] == ["**"]:
+            return matches_pattern(parts, pattern[1:])
         return any(
             matches_pattern(parts[start:], pattern[1:])
             for start in range(len(parts) + 1)
@@ -490,10 +494,8 @@ def is_left_out(document, patterns, project):
         path = os.path.normpath(text[excludes:].lstrip("/"))
         pattern = path.split("/")
         alternatives = [pattern]
-        named = pattern
-        if has_wildcard(path):
-            named = pattern[: next(i for i, p in enumerate(pattern) if has_wildcard(p))]
-        else:
+        named = list(itertools.takewhile(lambda part: not has_wildcard(part), pattern))
+        if named == pattern:
             alternatives.append([*pattern, "**", "*" if excludes else "*.qmd"])
         if not any(matches_pattern(parts, each) for each in alternatives):
             continue
@@ -507,7 +509,7 @@ def compare_targets(tree_2, tree_1, render_directory):
     """Compare the outputs of all targets, or return None without a reference."""
     extension_files = read_extension_files(tree_1)
     patterns = read_render_patterns(tree_2, render_directory)
-    files_of = {}
+    files_of, files_2_of = {}, {}
     outputs = {"expected": 0, "missing": 0, "left_out": 0}
     expected_files, missing_files = set(), set()
     text = {}
@@ -533,8 +535,10 @@ def compare_targets(tree_2, tree_1, render_directory):
                 outputs["left_out"] += 1
                 report(f"{label}: Quarto 2 leaves this document out of the project")
                 continue
+            if render not in files_2_of:
+                files_2_of[render] = list_files(tree_2, directory)
             path_2 = find_other_output(
-                list_files(tree_2, directory),
+                files_2_of[render],
                 files_of[render],
                 document,
                 output,

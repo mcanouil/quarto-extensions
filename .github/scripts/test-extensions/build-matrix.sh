@@ -9,12 +9,11 @@ set -euo pipefail
 # Inputs (env, debug only): REPO_OWNER (filters to same-owner extensions)
 # Inputs (env, optional): CHANNELS (release, prerelease or q2, separated by
 #               spaces, default "release prerelease"), RESULTS_FILE (default
-#               test-results.json), QUARTO_1_RESULTS_FILE (Quarto 1 results
-#               for the q2 verdict, default test-results.json)
+#               test-results.json)
 # Inputs (files, failing-only and untested-only): RESULTS_FILE, written and
 #               checked by fetch-results.sh
-# Inputs (files, failing-only with q2): QUARTO_1_RESULTS_FILE, written and
-#               checked by fetch-results.sh
+# Inputs (files, failing-only with q2): test-results.json, the Quarto 1 results,
+#               written and checked by fetch-results.sh
 # Outputs (to GITHUB_OUTPUT): matrix, skipped, render_count
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -63,7 +62,6 @@ if [[ "${UNTESTED_ONLY}" == "true" ]] && [[ "${UNTESTED_WINDOW_DAYS}" -gt 0 ]] &
 fi
 
 RESULTS_FILE="${RESULTS_FILE:-test-results.json}"
-QUARTO_1_RESULTS_FILE="${QUARTO_1_RESULTS_FILE:-test-results.json}"
 
 read -r -a channels <<<"${CHANNELS:-release prerelease}"
 if [[ "${#channels[@]}" -eq 0 ]]; then
@@ -324,7 +322,7 @@ if [[ "${FAILING_ONLY}" == "true" ]] && [[ "${UNTESTED_ONLY}" != "true" ]]; then
   # Only the Quarto 2 verdict reads the Quarto 1 results.
   quarto_1_file=/dev/null
   if [[ " ${channels[*]} " == *" q2 "* ]]; then
-    quarto_1_file="${QUARTO_1_RESULTS_FILE}"
+    quarto_1_file=test-results.json
   fi
   entries_by_channel=$(jq -nc -L "${SCRIPT_DIR}" --slurpfile e "${by_channel_file}" --slurpfile tr "${RESULTS_FILE}" \
     --slurpfile x quarto-extensions.json --slurpfile q1 "${quarto_1_file}" '
