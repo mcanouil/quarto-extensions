@@ -1,43 +1,124 @@
 Cloning into 'repo'...
-`_quarto.yml` does not declare a Quarto version
+Warning: [Q-2-49] `[#1]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `#1`. Write `\[#1\]` to keep the brackets literal, or `[#1]{.class}` if a span was intended.
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/example.qmd:87:20 ]
+    │
+ 87 │ - Square brackets: [#1]
+    │                    ──┬─  
+    │                      ╰─── `[#1]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `#1`. Write `\[#1\]` to keep the brackets literal, or `[#1]{.class}` if a span was intended.
+────╯
+
 Search index is missing 3 pages not rendered in this run
-Warning [Q-11-1]: [gitlink] Ignoring 'widget.sponsor': platform 'codeberg' defines no sponsor URL.
-
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 2 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 1 page not rendered in this run
-`_quarto.yml` does not declare a Quarto version
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 20 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
-Search index is missing 19 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
-Search index is missing 18 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
-Search index is missing 17 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
-Search index is missing 16 pages not rendered in this run
-Analyzing imports in test/badge-site/_site/typst.typ...
-Discovering imports in test/badge-site/_site/typst.typ...
-`_quarto.yml` does not declare a Quarto version
-`_quarto.yml` does not declare a Quarto version
-Search index is missing 20 pages not rendered in this run
-Warning [Q-11-1]: [gitlink] 'badge-background-colour' value '#00000040' is too transparent for readable text (1.8:1 at worst, below 4.5:1). Use a more opaque colour or a valid 'badge-text-colour'.
+Warning [Q-11-1]: [gitlink] badge-text-colour: must be of type "string", got "boolean".
 
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 19 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 18 pages not rendered in this run
-`_quarto.yml` does not declare a Quarto version
 Search index is missing 17 pages not rendered in this run
-Analyzing imports in test/badge-site/_site/typst-faint.typ...
-Discovering imports in test/badge-site/_site/typst-faint.typ...
-`_quarto.yml` does not declare a Quarto version
-Render failed, retrying once...
-`_quarto.yml` does not declare a Quarto version
+Warning [Q-11-1]: [gitlink] Ignoring invalid 'badge-background-colour' value 'teel': expected a hex colour (e.g. '#c3c3c3') or a CSS named colour.
+
+Analyzing imports in test/badge-site/_site/typst-computed.typ...
+Discovering imports in test/badge-site/_site/typst-computed.typ...
 Search index is missing 20 pages not rendered in this run
-Error [Q-11-1]: [gitlink] Failed to load custom platforms from 'bad-platforms.yml':
+Warning [Q-11-1]: [gitlink] Failed to load custom platforms from 'bad-platforms.yml':
 Failed to load platforms from bad-platforms.yml
 Using the built-in platforms only.
+
+Search index is missing 19 pages not rendered in this run
+Warning [Q-11-1]: [gitlink] Ignoring invalid 'badge-background-colour' value '#ffffa': expected a hex colour (e.g. '#c3c3c3') or a CSS named colour.
+
+Analyzing imports in test/badge-site/_site/typst-faint.typ...
+Discovering imports in test/badge-site/_site/typst-faint.typ...
+Search index is missing 20 pages not rendered in this run
+Search index is missing 19 pages not rendered in this run
+Analyzing imports in test/badge-site/_site/typst.typ...
+Discovering imports in test/badge-site/_site/typst.typ...
+Search index is missing 20 pages not rendered in this run
+Search index is missing 19 pages not rendered in this run
+Search index is missing 18 pages not rendered in this run
+Warning [Q-11-1]: [gitlink] 'badge-background-colour' value '#00000040' is too transparent for readable text (1.8:1 at worst, below 4.5:1). Use a more opaque colour or a valid 'badge-text-colour'.
+
+Search index is missing 17 pages not rendered in this run
+Search index is missing 16 pages not rendered in this run
+Search index is missing 15 pages not rendered in this run
+Search index is missing 14 pages not rendered in this run
+Search index is missing 13 pages not rendered in this run
+Search index is missing 12 pages not rendered in this run
+Search index is missing 11 pages not rendered in this run
+Warning [Q-11-1]: [gitlink] Failed to load custom platforms from 'custom-platforms.yml':
+Failed to load platforms from custom-platforms.yml
+Using the built-in platforms only.
+
+Warning [Q-11-1]: [gitlink] Failed to load custom platforms from 'does-not-exist.yml':
+Failed to load platforms from does-not-exist.yml
+Using the built-in platforms only.
+
+Analyzing imports in test/citation-site/typst.typ...
+Discovering imports in test/citation-site/typst.typ...
+Warning [Q-11-1]: [gitlink] Failed to load custom platforms from 'custom-platforms.yml':
+Failed to load platforms from custom-platforms.yml
+Using the built-in platforms only.
+
+Warning [Q-11-1]: [gitlink] Unsupported platform: 'forge'. Supported platforms are: bitbucket, codeberg, gitea, github, gitlab.
+
+Warning: [Q-2-49] `[*see also*]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `see also`. Write `\[*see also*\]` to keep the brackets literal, or `[*see also*]{.class}` if a span was intended.
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/test/citation-site/sub/index.qmd:38:22 ]
+    │
+ 38 │ Emphasised @emphuser [*see also*].
+    │                      ──────┬─────  
+    │                            ╰─────── `[*see also*]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `see also`. Write `\[*see also*\]` to keep the brackets literal, or `[*see also*]{.class}` if a span was intended.
+────╯
+
+Warning: [Q-23-2] Citation Key Not Found
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/test/citation-site/sub/index.qmd:20:14 ]
+    │
+ 20 │ Unknown key @smith_unknown_2021.
+    │              ─────────┬────────  
+    │                       ╰────────── No reference has the citation key `smith_unknown_2021`, so the citation renders as `smith_unknown_2021?`.
+────╯
+ℹ Check the key for a typo, or add the reference to a file listed in `bibliography` (or to `references`).
+
+Warning: [Q-23-2] Citation Key Not Found
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/test/citation-site/sub/index.qmd:30:10 ]
+    │
+ 30 │ Braced @{endhyphen-}.
+    │          ─────┬────  
+    │               ╰────── No reference has the citation key `endhyphen-`, so the citation renders as `endhyphen-?`.
+────╯
+ℹ Check the key for a typo, or add the reference to a file listed in `bibliography` (or to `references`).
+
+Warning: [Q-23-2] Citation Key Not Found
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-2/repo/test/citation-site/sub/index.qmd:42:9 ]
+    │
+ 42 │ Mixed [@mixeduser; @canouil_nacho_2020].
+    │         ────┬────  
+    │             ╰────── No reference has the citation key `mixeduser`, so the citation renders as `mixeduser?`.
+────╯
+ℹ Check the key for a typo, or add the reference to a file listed in `bibliography` (or to `references`).
+
+Render failed, retrying once...
+[Q-20-3] pandoc exited with exit status: 83; input JSON retained at /tmp/quarto-pandoc-failure-1618-0.json:
+Error running filter '/tmp/quarto-pipeline_PXUhZ0/pandoc-share/filters/main.lua':
+File 'refs.bib' not found in resource path
+stack traceback:
+	.../repo/test/citation-site/_extensions/gitlink/gitlink.lua:626: in function <.../repo/test/citation-site/_extensions/gitlink/gitlink.lua:613>
+	(...tail calls...)
+	[C]: in ?
+	[C]: in method 'walk'
+	...o-pipeline_PXUhZ0/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_PXUhZ0/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_PXUhZ0/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:133>
+stack traceback:
+	...o-pipeline_PXUhZ0/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_PXUhZ0/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_PXUhZ0/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_PXUhZ0/pandoc-share/filters/./ast/runemulation.lua:133>
 
