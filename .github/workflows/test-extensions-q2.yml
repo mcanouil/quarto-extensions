@@ -8,7 +8,7 @@ on:
         description: "If 'true', test a small sample (up to 5 per extension type)"
         default: "false"
       failing_only:
-        description: "If 'true', test only the channels currently failing or never tested"
+        description: "If 'true', test every extension that is not compatible, or never tested"
         default: "false"
       batch_size:
         description: "Number of extensions per batch"
@@ -78,6 +78,15 @@ jobs:
         working-directory: _data
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+        shell: bash
+        run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/fetch-results.sh" "${RESULTS_FILE}"
+
+      # The Quarto 2 verdict, which failing_only uses, also reads these.
+      - name: Fetch stored Quarto 1 test results
+        working-directory: _data
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          RESULTS_FILE: test-results.json
         shell: bash
         run: bash "${GITHUB_WORKSPACE}/_scripts/.github/scripts/test-extensions/fetch-results.sh" "${RESULTS_FILE}"
 
