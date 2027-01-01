@@ -216,20 +216,21 @@ skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
 
 # --- Stage files ---
 
-while IFS= read -r log_entry; do
-  log_channel=$(echo "${log_entry}" | jq -r '.channel')
-  log_version=$(echo "${log_entry}" | jq -r '.version')
-  if [[ " ${channels[*]} " != *" ${log_channel} "* ]]; then
-    echo "::warning::Skipping invalid log channel '${log_channel}'."
-    continue
-  fi
-  if [[ ! "${log_version}" =~ ^[0-9A-Za-z._-]+$ ]]; then
-    echo "::warning::Skipping invalid log version '${log_version}'."
-    continue
-  fi
-  git ls-files "logs/*/*/${log_channel}/${log_version}/*" \
-    | xargs -r git rm -f -- >/dev/null 2>&1 || true
-done < <(jq -c '[.[] | {channel: .quarto_channel, version: .quarto_version}] | unique | .[]' "${current_run_file}")
+log_dirs=$(jq -r --argjson channels "${channels_json}" '
+  .[]
+  | .quarto_channel as $channel
+  | .quarto_version as $version
+  | if ($channels | index($channel)) != null
+      and (.log | test("\\Alogs(/[0-9A-Za-z._-]+){3,}\\z"))
+      and (.log | endswith("/\($channel)/\($version)"))
+      and (.log | split("/") | index("..")) == null
+    then .log
+    else "::warning::Keeping the old logs of \(.id | @json): invalid log path \(.log | @json)." | stderr | empty
+    end
+' "${current_run_file}")
+if [[ -n "${log_dirs}" ]]; then
+  xargs git rm -r -f -q --ignore-unmatch -- <<<"${log_dirs}"
+fi
 
 if [[ -d downloaded-logs ]]; then
   cp -a downloaded-logs/. logs/
