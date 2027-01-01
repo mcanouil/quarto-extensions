@@ -9,74 +9,74 @@ Updating known vulnerabilities
 Downloading binary package metadata
 Solving dependencies
 Solved dependencies
-31 of 31 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-10/cache/r-lib)
+31 of 31 packages to install (/home/runner/work/quarto-extensions/quarto-extensions/test-4/cache/r-lib)
 Downloading 31 packages
-Downloaded: tinytex
-Downloaded: mime
-Downloaded: base64enc
-Downloaded: evaluate
-Downloaded: digest
-Downloaded: lifecycle
-Downloaded: highr
-Downloaded: cachem
-Downloaded: fastmap
-Downloaded: memoise
-Downloaded: R6
 Downloaded: fs
-Downloaded: later
-Downloaded: rappdirs
-Downloaded: quarto
-Downloaded: htmltools
-Downloaded: jquerylib
+Downloaded: evaluate
+Downloaded: fastmap
+Downloaded: cachem
+Downloaded: R6
+Downloaded: highr
+Downloaded: base64enc
+Downloaded: digest
+Downloaded: memoise
 Downloaded: yaml
+Downloaded: mime
+Downloaded: later
+Downloaded: tinytex
+Downloaded: rappdirs
+Downloaded: lifecycle
 Downloaded: rstudioapi
-Downloaded: processx
+Downloaded: quarto
+Downloaded: jquerylib
+Downloaded: htmltools
 Downloaded: ps
-Downloaded: knitr
-Downloaded: fontawesome
 Downloaded: xfun
-Downloaded: jsonlite
-Downloaded: sass
-Downloaded: rlang
+Downloaded: processx
+Downloaded: knitr
 Downloaded: cli
+Downloaded: jsonlite
+Downloaded: rlang
+Downloaded: sass
+Downloaded: Rcpp
 Downloaded: rmarkdown
 Downloaded: bslib
-Downloaded: Rcpp
+Downloaded: fontawesome
 31 packages downloaded, 0 already cached
 Installing 31 packages.
-Installed yaml 2.3.12
+Installed base64enc 0.1-6
 Installed xfun 0.64
-Installed mime 0.13
 Installed digest 0.6.39
 Installed jsonlite 2.1.0
-Installed rlang 1.3.0
-Installed R6 2.6.1
-Installed rappdirs 0.3.4
-Installed cli 3.6.6
-Installed fs 2.1.0
-Installed fastmap 1.2.0
-Installed rstudioapi 0.19.0
-Installed lifecycle 1.0.5
-Installed evaluate 1.0.5
-Installed cachem 1.1.0
-Installed base64enc 0.1-6
-Installed memoise 2.0.1
-Installed htmltools 0.5.9
-Installed jquerylib 0.1.4
-Installed fontawesome 0.5.3
-Installed sass 0.5.0
-Installed tinytex 0.62
+Installed mime 0.13
 Installed highr 0.12
-Installed Rcpp 1.1.2
+Installed R6 2.6.1
 Installed ps 1.9.3
-Installed knitr 1.53
+Installed rstudioapi 0.19.0
+Installed rappdirs 0.3.4
+Installed rlang 1.3.0
+Installed cli 3.6.6
+Installed yaml 2.3.12
+Installed evaluate 1.0.5
+Installed fastmap 1.2.0
 Installed processx 3.10.0
+Installed tinytex 0.62
+Installed fs 2.1.0
+Installed lifecycle 1.0.5
+Installed htmltools 0.5.9
+Installed Rcpp 1.1.2
+Installed sass 0.5.0
+Installed knitr 1.53
 Installed later 1.4.8
+Installed fontawesome 0.5.3
+Installed cachem 1.1.0
+Installed memoise 2.0.1
+Installed jquerylib 0.1.4
 Installed bslib 0.12.0
 Installed rmarkdown 2.33
 Installed quarto 1.5.1
 Installed all 31 packages successfully
-Installed 31 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-10/cache/r-lib)
+Installed 31 packages (/home/runner/work/quarto-extensions/quarto-extensions/test-4/cache/r-lib)
 Render failed, retrying once...
 
 
@@ -84,19 +84,19 @@ processing file: hikmah-testing-default.rmarkdown
 
 
 processing file: hikmah-testing-custom.rmarkdown
-output file: hikmah-testing-default.knit.md
-
 output file: hikmah-testing-custom.knit.md
+
+output file: hikmah-testing-default.knit.md
 
 
 
 processing file: template.rmarkdown
 output file: template.knit.md
 
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","error":"Error: [Q-2-32] Triple star emphasis disallowed\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:12:1 ]\n    │\n 12 │ ***Editor***: This is all great, but you should reframe the theory to fit within the broader literature on cybernetic implants in humanoids.\n    │ ─┬─  \n    │  ╰─── Quarto Markdown doesn't support `***`. Consider using `*__` instead.\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:19:4 ]\n    │\n 19 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:24:1 ]\n    │\n 24 │ ***Reviewer 2***: This is the worst paper I have ever read.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:31:4 ]\n    │\n 31 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:36:1 ]\n    │\n 36 │ ***Reviewer 2***: Seriously, you should never research again.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:43:4 ]\n    │\n 43 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Triple star emphasis disallowed","code":"Q-2-32","problem":"Quarto Markdown doesn't support `***`. Consider using `*__` instead.","hints":[],"start_line":12,"start_column":1,"end_line":12,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: [Q-2-32] Triple star emphasis disallowed\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:12:1 ]\n    │\n 12 │ ***Editor***: This is all great, but you should reframe the theory to fit within the broader literature on cybernetic implants in humanoids.\n    │ ─┬─  \n    │  ╰─── Quarto Markdown doesn't support `***`. Consider using `*__` instead.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":19,"start_column":4,"end_line":20,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:19:4 ]\n    │\n 19 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":24,"start_column":1,"end_line":24,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:24:1 ]\n    │\n 24 │ ***Reviewer 2***: This is the worst paper I have ever read.\n    │ ─┬─  \n    │  ╰─��─ unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":31,"start_column":4,"end_line":32,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:31:4 ]\n    │\n 31 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":36,"start_column":1,"end_line":36,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:36:1 ]\n    │\n 36 │ ***Reviewer 2***: Seriously, you should never research again.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":43,"start_column":4,"end_line":44,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-response-memo.qmd:43:4 ]\n    │\n 43 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","error":"Error: [Q-2-32] Triple star emphasis disallowed\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:12:1 ]\n    │\n 12 │ ***Editor***: This is all great, but you should reframe the theory to fit within the broader literature on cybernetic implants in humanoids.\n    │ ─┬─  \n    │  ╰─── Quarto Markdown doesn't support `***`. Consider using `*__` instead.\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:19:4 ]\n    │\n 19 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:24:1 ]\n    │\n 24 │ ***Reviewer 2***: This is the worst paper I have ever read.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:31:4 ]\n    │\n 31 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:36:1 ]\n    │\n 36 │ ***Reviewer 2***: Seriously, you should never research again.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:43:4 ]\n    │\n 43 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Triple star emphasis disallowed","code":"Q-2-32","problem":"Quarto Markdown doesn't support `***`. Consider using `*__` instead.","hints":[],"start_line":12,"start_column":1,"end_line":12,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: [Q-2-32] Triple star emphasis disallowed\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:12:1 ]\n    │\n 12 │ ***Editor***: This is all great, but you should reframe the theory to fit within the broader literature on cybernetic implants in humanoids.\n    │ ─┬─  \n    │  ╰─── Quarto Markdown doesn't support `***`. Consider using `*__` instead.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":19,"start_column":4,"end_line":20,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:19:4 ]\n    │\n 19 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":24,"start_column":1,"end_line":24,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:24:1 ]\n    │\n 24 │ ***Reviewer 2***: This is the worst paper I have ever read.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":31,"start_column":4,"end_line":32,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:31:4 ]\n    │\n 31 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":36,"start_column":1,"end_line":36,"end_column":4,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:36:1 ]\n    │\n 36 │ ***Reviewer 2***: Seriously, you should never research again.\n    │ ─┬─  \n    │  ╰─── unexpected character or token here\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":43,"start_column":4,"end_line":44,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-response-memo.qmd:43:4 ]\n    │\n 43 │ :::\n    │    ┬  \n    │    ╰── unexpected character or token here\n────╯\n"}]}
 [Q-28-7] LaTeX package installation failed
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-testing-default.qmd:168:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-testing-default.qmd:168:1 ]
      │
  168 │ : The United Federation of Planets was a supranational interstellar union of multiple planetary constituent political entities operating semi-autonomously under a single central government founded on the principles of liberty, equality, peace, justice, and progress, with the purpose of furthering the universal rights and suffrage of all sentient life.
      │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
@@ -107,7 +107,7 @@ Warning: [Q-2-54] Pandoc definition lists are not supported
 ℹ Run `qmd-syntax-helper convert -r definition-lists` to migrate definition lists automatically.
 
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-testing-default.qmd:171:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-testing-default.qmd:171:1 ]
      │
  171 │ : The Klingon Empire was the official state of the Klingon people.
      │ ─────────────────────────────────┬─────────────────────────────────  
@@ -118,7 +118,7 @@ Warning: [Q-2-54] Pandoc definition lists are not supported
 ℹ Run `qmd-syntax-helper convert -r definition-lists` to migrate definition lists automatically.
 
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/hikmah-testing-default.qmd:174:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/hikmah-testing-default.qmd:174:1 ]
      │
  174 │ : The Romulan Star Empire (or Romulan Empire) was a major interstellar polity founded by the Romulan people and encompassing numerous member worlds and client states.
      │ ───────────────────────────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────  
@@ -133,7 +133,7 @@ LaTeX warning
 LaTeX warning
 LaTeX warning
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template.qmd:167:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/template.qmd:167:1 ]
      │
  167 │ : The United Federation of Planets was a supranational interstellar union of multiple planetary constituent political entities operating semi-autonomously under a single central government founded on the principles of liberty, equality, peace, justice, and progress, with the purpose of furthering the universal rights and suffrage of all sentient life.
      │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
@@ -144,7 +144,7 @@ Warning: [Q-2-54] Pandoc definition lists are not supported
 ℹ Run `qmd-syntax-helper convert -r definition-lists` to migrate definition lists automatically.
 
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template.qmd:170:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/template.qmd:170:1 ]
      │
  170 │ : The Klingon Empire was the official state of the Klingon people.
      │ ─────────────────────────────────┬─────────────────────────────────  
@@ -155,7 +155,7 @@ Warning: [Q-2-54] Pandoc definition lists are not supported
 ℹ Run `qmd-syntax-helper convert -r definition-lists` to migrate definition lists automatically.
 
 Warning: [Q-2-54] Pandoc definition lists are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-10/repo/template.qmd:173:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-4/repo/template.qmd:173:1 ]
      │
  173 │ : The Romulan Star Empire (or Romulan Empire) was a major interstellar polity founded by the Romulan people and encompassing numerous member worlds and client states.
      │ ───────────────────────────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────  

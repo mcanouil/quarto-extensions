@@ -3,8 +3,8 @@ Render failed, retrying once...
 Analyzing imports in Letter.typ...
 Discovering imports in Letter.typ...
 Downloading @preview/fontawesome:0.6.0...
-  -> /tmp/quarto-pipeline_6fjow4/typst-packages/packages/preview/fontawesome/0.6.0
-Lua filter error: runtime error: module 'pandoc' not found (searched relative to the current script directory: /home/runner/work/quarto-extensions/quarto-extensions/test-13/repo/_extensions/academic-cv-quarto/pandoc.lmd, /home/runner/work/quarto-extensions/quarto-extensions/test-13/repo/_extensions/academic-cv-quarto/pandoc.lua, /home/runner/work/quarto-extensions/quarto-extensions/test-13/repo/_extensions/academic-cv-quarto/pandoc/init.lmd, /home/runner/work/quarto-extensions/quarto-extensions/test-13/repo/_extensions/academic-cv-quarto/pandoc/init.lua)
+  -> /tmp/quarto-pipeline_jkAmav/typst-packages/packages/preview/fontawesome/0.6.0
+Lua filter error: runtime error: module 'pandoc' not found (searched relative to the current script directory: /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/_extensions/academic-cv-quarto/pandoc.lmd, /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/_extensions/academic-cv-quarto/pandoc.lua, /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/_extensions/academic-cv-quarto/pandoc/init.lmd, /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/_extensions/academic-cv-quarto/pandoc/init.lua)
 Lua's own search failed as well: runtime error: module 'pandoc' not found:
 	no field package.preload['pandoc']
 	no file '/usr/local/share/lua/5.4/pandoc.lua'
@@ -20,13 +20,13 @@ stack traceback:
 	[C]: in ?
 	[C]: in ?
 	[C]: in function 'require'
-	...-13/repo/_extensions/academic-cv-quarto/parse-bibtex.lua:13: in main chunk
+	...-20/repo/_extensions/academic-cv-quarto/parse-bibtex.lua:13: in main chunk
 stack traceback:
 	[C]: in function 'require'
-	...-13/repo/_extensions/academic-cv-quarto/parse-bibtex.lua:13: in main chunk
+	...-20/repo/_extensions/academic-cv-quarto/parse-bibtex.lua:13: in main chunk
 
 Warning: [Q-5-54] `quarto-required: ">=1.7.0"` admits both Quarto 1 and Quarto 2
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-13/repo/_quarto.yml:4:18 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-20/repo/_quarto.yml:4:18 ]
    │
  4 │ quarto-required: ">=1.7.0"
    │                  ────┬────  
