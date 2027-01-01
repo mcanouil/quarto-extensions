@@ -22,8 +22,10 @@ if [[ "$*" == *"quarto --version"* ]]; then
 	echo "1.11.9"
 	exit 0
 fi
-unset EXT_TYPE EXT_ID
+unset EXT_TYPE EXT_ID HARNESS_STEP QUARTO_CHANNEL
 PHASE=""
+NAME=""
+MOUNTS=()
 [[ "$*" == *"git clone"* ]] && PHASE="clone"
 while [[ $# -gt 0 ]]; do
 	case "$1" in
@@ -31,17 +33,35 @@ while [[ $# -gt 0 ]]; do
 		export "${2?}"
 		shift
 		;;
+	--name)
+		NAME="$2"
+		shift
+		;;
 	-v)
 		[[ "$2" == *extension-test* ]] && PHASE="framework"
+		MOUNTS+=("${2%%:*}")
 		shift
 		;;
 	esac
 	shift
 done
 if [[ -z "${PHASE}" ]]; then
-	if [[ -n "${EXT_TYPE:-}" ]]; then PHASE="render"; else PHASE="deps"; fi
+	if [[ "${NAME}" == compare-* ]]; then
+		PHASE="compare"
+	elif [[ "${QUARTO_CHANNEL:-}" == "reference" ]]; then
+		PHASE="reference"
+	elif [[ -n "${HARNESS_STEP:-}" ]]; then
+		PHASE="${HARNESS_STEP}"
+	elif [[ -n "${EXT_TYPE:-}" ]]; then
+		PHASE="render"
+	else
+		PHASE="deps"
+	fi
 fi
-export PHASE STUB_WORKDIR="${HOME}"
+# A real container sees the first mount at the path of the entry.
+export PHASE STUB_WORKDIR="${MOUNTS[0]}"
+[[ -z "${LOG_DIR:-}" ]] || export LOG_DIR="${STUB_WORKDIR}/logs"
+echo "${NAME} ${PHASE}" >>"${GITHUB_WORKSPACE}/phases"
 STUB_STDIN="$(mktemp "${GITHUB_WORKSPACE}/stdin.XXXXXX")"
 export STUB_STDIN
 [[ "${PHASE}" == "clone" ]] || cat >"${STUB_STDIN}"
@@ -63,9 +83,9 @@ chmod +x "${WORK}/bin/docker" "${WORK}/bin/timeout" "${WORK}/bin/git"
 # Arguments:
 #   $1 - Name of the workspace
 #   $2 - Content of extensions-batch.json
-#   $3 - Shell code that each container runs, with PHASE (clone, deps, render
-#        or framework), STUB_WORKDIR, STUB_STDIN and the -e pairs in its
-#        environment
+#   $3 - Shell code that each container runs, with PHASE (clone, deps, declare,
+#        render, reference, compare or framework), STUB_WORKDIR, STUB_STDIN and
+#        the -e pairs in its environment
 run_batch() {
 	RUN="${WORK}/$1"
 	RUN_STATUS=0
@@ -334,7 +354,7 @@ check 'a blocking code of Quarto 2 fails an entry with exit 0' \
 check 'the other codes are in the result' '[["Q-13-4"],[]]' "$(jq -c 'map(.codes)' "${RUN}/results.json")"
 check 'no text of a container is in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
 check 'each render knows its time limit' '2' \
-	"$(jq -s '[.[] | select(index("EXT_TYPE=document") and index("RUN_TIMEOUT=300"))] | length' "${RUN}/calls")"
+	"$(jq -s '[.[] | select(index("QUARTO_CHANNEL=q2") and index("RUN_TIMEOUT=300"))] | length' "${RUN}/calls")"
 
 # shellcheck disable=SC2016 # The container expands the payload.
 CHANNEL=q2 run_batch q2-exit "${BATCH}" '
@@ -365,5 +385,153 @@ run_batch q1-diagnostics "${BATCH}" '
 	exit 0'
 check 'the diagnostics do not count for Quarto 1' 'o/first|pass|| o/second|pass||' "$(results)"
 check 'a Quarto 1 result has no codes' 'false' "$(jq 'any(has("codes"))' "${RUN}/results.json")"
+
+# Print the phases of the containers of an entry in the last batch, in order.
+phases_of() {
+	awk -v entry="-$1" 'index($1, entry) { print $2 }' "${RUN}/phases" | paste -sd ' ' -
+}
+
+phase_count() {
+	grep -c " $1\$" "${RUN}/phases" || true
+}
+
+# Print a jq filter of the comparison of an entry in the last batch.
+comparison_of() {
+	jq -r --arg id "$1" ".[] | select(.id == \$id) | .comparison | $2" "${RUN}/results.json"
+}
+
+result_of() {
+	jq -r --arg id "$1" '.[] | select(.id == $id) | "\(.id)|\(.status)|\(.stage)|\(.failure_reason)"' "${RUN}/results.json"
+}
+
+results_and_state() {
+	echo "$(result_of "$1") $(comparison_of "$1" .state)"
+}
+
+# Print whether the comparison of the first entry has no network and a
+# read-only root, and how many of its mounts are read-only.
+compare_options() {
+	jq -rs '[.[] | select(index("compare-test-0") and .[0] == "run")][0]
+		| . as $call
+		| "\($call[index("--network") + 1] == "none") \(index("--read-only") != null) \([.[] | select(endswith(":ro"))] | length)"' \
+		"${RUN}/calls"
+}
+
+# Print the first mount of the Quarto 1 container of the first entry.
+reference_mount() {
+	jq -rs '[.[] | select(index("QUARTO_CHANNEL=reference"))][0] | .[index("-v") + 1]' "${RUN}/calls"
+}
+
+# The containers of a batch where every comparison finishes. Set BREAK to shell
+# code that runs first.
+# shellcheck disable=SC2016 # The container expands the payload.
+COMPARED='
+	case "${PHASE}" in
+	clone)
+		mkdir -p "${STUB_WORKDIR}/repo"
+		echo "title: x" >"${STUB_WORKDIR}/repo/_quarto.yml"
+		;;
+	esac
+	eval "${BREAK:-}"
+	case "${PHASE}" in
+	declare) echo "quarto-required: x" >>"${STUB_WORKDIR}/repo/_quarto.yml" ;;
+	render)
+		# A real container cannot reach the target of a link.
+		rm -f "${STUB_WORKDIR}/render-plan.jsonl"
+		echo "{\"render\":1}" >"${STUB_WORKDIR}/render-plan.jsonl"
+		;;
+	reference)
+		if grep -q quarto-required "${STUB_WORKDIR}/repo/_quarto.yml"; then echo "yes"; else echo "no"; fi \
+			>"${GITHUB_WORKSPACE}/reference-saw-key"
+		cp "${STUB_WORKDIR}/render-plan.jsonl" "${GITHUB_WORKSPACE}/reference-plan"
+		echo "from Quarto 1" >"${LOG_DIR}/reference.log"
+		;;
+	compare)
+		echo "the report" >&2
+		echo "{\"state\":\"done\",\"outputs\":{\"expected\":1,\"missing\":0},\"extra\":\"forged\",\"quarto_1_version\":\"forged\"}"
+		;;
+	esac'
+
+CHANNEL=q2 run_batch compared "${BATCH}" "${COMPARED}"
+check 'the containers of a Quarto 2 entry' 'clone deps declare render reference compare' "$(phases_of test-0)"
+check 'a clean render has a comparison' 'done 1.11.9' "$(comparison_of o/first '"\(.state) \(.quarto_1_version)"')"
+check 'forged text is not in the results' '0' "$(grep -c forged "${RUN}/results.json" || true)"
+check 'the comparison has no network and cannot write' 'true true 2' "$(compare_options)"
+check 'the reference is mounted at the path of the entry' "${RUN}/reference-0:${RUN}/test-0" "$(reference_mount)"
+check 'the reference does not get the added key' 'no' "$(cat "${RUN}/reference-saw-key")"
+check 'the reference gets the list of renders' '{"render":1}' "$(cat "${RUN}/reference-plan")"
+check 'both trees are removed' 'no no' "$(exists "${RUN}/test-0") $(exists "${RUN}/reference-0")"
+check 'the log of Quarto 1 is published' 'from Quarto 1' "$(cat "${RUN}/logs/o/first/q2/2.0.56/reference.log")"
+check 'the report of the comparison is published' 'the report' "$(cat "${RUN}/logs/o/first/q2/2.0.56/comparison.log")"
+check 'the version of Quarto 1 is asked one time' '1' "$(grep -c '"quarto","--version"' "${RUN}/calls")"
+
+run_batch quarto-1 "${BATCH}" "${COMPARED}"
+check 'a Quarto 1 channel has no new container' 'clone deps render' "$(phases_of test-0)"
+check 'a Quarto 1 result has no comparison' 'false' "$(jq 'any(has("comparison"))' "${RUN}/results.json")"
+
+# Run a Quarto 2 batch where the containers of the first entry also run a code.
+# Arguments:
+#   $1 - Name of the workspace
+#   $2 - Phase in which the code runs
+#   $3 - Shell code
+run_broken() {
+	BREAK="[[ \"\${PHASE} \${STUB_WORKDIR##*-}\" != \"$2 0\" ]] || { $3; }" \
+		CHANNEL=q2 run_batch "$1" "${BATCH}" "export BREAK; ${COMPARED}"
+}
+
+run_broken render-fails render 'exit 1'
+check 'a failed render has no comparison and no reference' 'null 1' "$(comparison_of o/first .) $(phase_count reference)"
+check 'the copy of a failed render is removed' 'no' "$(exists "${RUN}/reference-0")"
+
+run_broken declare-fails declare 'exit 1'
+check 'a project file that cannot take the key is not a failure' 'o/first|pass|| done' "$(results_and_state o/first)"
+
+for code in 1 124; do
+	run_broken "reference-${code}" reference "exit ${code}"
+	check "a reference that ends with ${code}" 'o/first|pass|| no-reference' "$(results_and_state o/first)"
+	run_broken "compare-${code}" compare "echo '{\"state\":\"done\"}'; exit ${code}"
+	check "a comparison that ends with ${code}" 'o/first|pass|| not-comparable' "$(results_and_state o/first)"
+done
+check 'the next entry keeps its comparison' 'o/second|pass|| done' "$(results_and_state o/second)"
+
+run_broken compare-text compare 'echo "<b>forged</b>"; exit 0'
+check 'an answer that is not JSON' 'o/first|pass|| not-comparable' "$(results_and_state o/first)"
+run_broken compare-twice compare 'echo "{\"state\":\"done\"}"'
+check 'an answer with two values' 'o/first|pass|| not-comparable' "$(results_and_state o/first)"
+run_broken compare-large compare 'head -c 3000000 /dev/zero | tr "\0" " " | tee /dev/stderr'
+check 'an answer above the limit' 'o/first|pass|| not-comparable' "$(results_and_state o/first)"
+check 'the published report has a size limit' '1048576' \
+	"$(wc -c <"${RUN}/logs/o/first/q2/2.0.56/comparison.log" | tr -d ' ')"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_broken linked-plan render '
+	echo "{}" >"${GITHUB_WORKSPACE}/secret"
+	ln -s "${GITHUB_WORKSPACE}/secret" "${STUB_WORKDIR}/render-plan.jsonl"
+	exit 0'
+check 'a linked list of renders is not copied' 'no-reference 1' "$(comparison_of o/first .state) $(phase_count reference)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_broken large-plan render 'head -c 1048577 /dev/zero >"${STUB_WORKDIR}/render-plan.jsonl"; exit 0'
+check 'a large list of renders is not copied' 'no-reference 1' "$(comparison_of o/first .state) $(phase_count reference)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_broken planted-plan deps 'ln -s "${GITHUB_WORKSPACE}/keep" "${STUB_WORKDIR}/render-plan.jsonl"'
+check 'the list of renders is not written through a link' 'keep' "$(cat "${RUN}/keep")"
+
+# A link in place of the package cache would mount its target.
+# shellcheck disable=SC2016 # The container expands the payload.
+run_broken linked-cache render '
+	rm -rf "${STUB_WORKDIR}/cache"
+	ln -s "${GITHUB_WORKSPACE}" "${STUB_WORKDIR}/cache"'
+check 'a linked package cache is not mounted' 'no-reference 1' "$(comparison_of o/first .state) $(phase_count reference)"
+
+# shellcheck disable=SC2016 # The container expands the payload.
+run_broken unreadable-tree deps '
+	mkdir -p "${STUB_WORKDIR}/repo/locked"
+	echo "x" >"${STUB_WORKDIR}/repo/locked/file"
+	chmod 000 "${STUB_WORKDIR}/repo/locked/file"'
+check 'a tree that cannot be read has no reference' 'o/first|pass|| no-reference' "$(results_and_state o/first)"
+check 'a tree that cannot be read does not stop the batch' 'o/second|pass||' "$(result_of o/second)"
+check 'a copy that is not complete is removed' 'no' "$(exists "${RUN}/reference-0")"
 
 finish

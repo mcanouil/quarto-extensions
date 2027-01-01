@@ -25,10 +25,27 @@ trap 'rm -rf "${results_dir}"' EXIT
 quarto_version=$(cat quarto-version.txt)
 echo "Quarto version: ${quarto_version} (${QUARTO_CHANNEL})"
 
+# The image of the q2 channel also holds the Quarto 1 of the comparison.
+quarto_1_version=""
+if [[ "${QUARTO_CHANNEL}" == "q2" ]]; then
+	quarto_1_version=$(docker run --rm --user vscode \
+		--cap-drop=ALL --read-only --network=none \
+		render-image quarto --version | head -n 1 | tr -d '\r') || true
+	if [[ ! "${quarto_1_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+		echo "::warning::Unexpected Quarto 1 version format. The comparisons have no version."
+		quarto_1_version=""
+	fi
+fi
+
 ext_count=$(jq 'length' clone-manifest.json)
 
 # The source policy and the dependency step must read the same allowlist.
 export DEP_POLICY_ALLOWLIST_FILE="${DEP_POLICY_ALLOWLIST_FILE:-${GITHUB_WORKSPACE}/.github/scripts/test-extensions/dependency-policy-allowlist.txt}"
+
+# Limits of the comparison with Quarto 1, in bytes.
+readonly COMPARISON_LIMIT=65536
+readonly COMPARISON_LOG_LIMIT=1048576
+readonly RENDER_PLAN_LIMIT=1048576
 
 # Make a new, empty directory in a work directory that a container could
 # change. Fails if the old path is still there, so that the caller never
@@ -42,7 +59,16 @@ fresh_dir() {
 	mkdir -m 700 "${path}"
 }
 
-# Copy the logs of a finished container to the published logs. Takes three
+# Copy the start of stdin to stdout. Reads the rest too, because a container
+# that cannot write would fail.
+# Arguments:
+#   $1 - Limit in bytes
+limit_stream() {
+	head -c "$1"
+	cat >/dev/null
+}
+
+# Copy the logs of a finished container to the published logs. Takes four
 # files by name, and only regular files: the container chose what is there.
 # Arguments:
 #   $1 - Work directory
@@ -52,11 +78,15 @@ collect_logs() {
 	if [[ -L "${source_dir}" ]] || [[ ! -d "${source_dir}" ]]; then
 		return 0
 	fi
-	for name in stdout.log stderr.log extension-test.json; do
+	for name in stdout.log stderr.log reference.log extension-test.json; do
 		if [[ -L "${source_dir}/${name}" ]] || [[ ! -f "${source_dir}/${name}" ]]; then
 			continue
 		fi
-		if [[ "${name}" == *.log ]]; then
+		if [[ "${name}" == "reference.log" ]]; then
+			# A failure is at the end. A file above the limit of a log would
+			# fail the whole batch.
+			tail -c "${COMPARISON_LOG_LIMIT}" "${source_dir}/${name}" >"${log_dir}/${name}"
+		elif [[ "${name}" == *.log ]]; then
 			cat "${source_dir}/${name}" >>"${log_dir}/${name}"
 		else
 			cp -P "${source_dir}/${name}" "${log_dir}/${name}"
@@ -66,14 +96,18 @@ collect_logs() {
 
 # Run a script from stdin in a container for one entry. The container writes
 # its logs to LOG_DIR in the work directory, and never sees the published logs.
+# RENDER_SOURCE is the directory that the container sees as the work directory
+# (default: the work directory).
 docker_run_render() {
 	local run_timeout="$1" workdir="$2" log_dir="$3" render_dir="$4"
+	local source_dir="${RENDER_SOURCE:-$2}"
 	shift 4
-	fresh_dir "${workdir}/logs" || return 1
+	fresh_dir "${source_dir}/logs" || return 1
 	local run_status=0
 	run_container "render-$(basename "${workdir}")" "${run_timeout}" -i \
 		--user "${DOCKER_USER}" \
 		"${DOCKER_SECURITY_OPTS[@]}" \
+		-v "${source_dir}:${workdir}" \
 		"$@" \
 		-e RUN_TIMEOUT="${run_timeout}" \
 		-e NO_COLOR=1 \
@@ -88,12 +122,125 @@ docker_run_render() {
 		-e R_LIBS_USER="${workdir}/cache/r-lib" \
 		-e RIG_CACHE_DIR="${workdir}/cache/rig" \
 		-e RIG_CONCURRENT_INSTALLS=2 \
-		-v "${workdir}:${workdir}" \
 		-w "${render_dir}" \
 		render-image \
 		bash || run_status=$?
-	collect_logs "${workdir}" "${log_dir}"
+	collect_logs "${source_dir}" "${log_dir}"
 	return "${run_status}"
+}
+
+# Copy a work directory for Quarto 1, without the package cache and the logs.
+# An incomplete copy is removed.
+# Arguments:
+#   $1 - Work directory
+#   $2 - Path of the copy
+copy_for_reference() (
+	shopt -s dotglob nullglob
+	mkdir -m 700 "$2" || exit 1
+	# Docker would make a missing mount point as root.
+	mkdir -m 700 "$2/cache" || exit 1
+	for path in "$1"/*; do
+		case "${path##*/}" in
+		cache | logs) continue ;;
+		esac
+		if ! cp -a "${path}" "$2/" 2>/dev/null; then
+			remove_tree "$2"
+			exit 1
+		fi
+	done
+)
+
+# Add the Quarto 2 version key to the project files of an entry. A failure is
+# only a line in the log.
+# Arguments:
+#   $1 - Work directory
+#   $2 - Directory of the published logs
+declare_quarto_2() {
+	local workdir="$1" log_dir="$2"
+	# bash reads one line, and Python reads the rest.
+	{
+		printf 'exec python3 -I - %q\n' "${workdir}/repo"
+		cat "${SCRIPT_DIR}/declare-quarto-2.py"
+	} | docker_run_render 60 "${workdir}" "${log_dir}" "${workdir}" \
+		-e HARNESS_STEP=declare 2>&1 |
+		limit_stream "${COMPARISON_LOG_LIMIT}" >>"${log_dir}/stdout.log" ||
+		echo "Could not declare Quarto 2 in the project files." >>"${log_dir}/stderr.log"
+}
+
+# Repeat the renders of Quarto 2 with Quarto 1, in the copy of the work
+# directory. Fails when there is nothing to compare with.
+# Arguments:
+#   $1 - Work directory
+#   $2 - Copy of the work directory
+#   $3 - Directory of the published logs
+#   $4 - Render directory
+render_reference() {
+	local workdir="$1" reference="$2" log_dir="$3" render_dir="$4"
+	local plan="${workdir}/render-plan.jsonl" size
+	[[ -d "${reference}" ]] || return 1
+	# The containers of the entry could replace these with links. Docker would
+	# follow the link of a mount.
+	[[ -d "${workdir}/cache" ]] && [[ ! -L "${workdir}/cache" ]] || return 1
+	[[ -f "${plan}" ]] && [[ ! -L "${plan}" ]] || return 1
+	size=$(wc -c <"${plan}") || return 1
+	((size <= RENDER_PLAN_LIMIT)) || return 1
+	remove_tree "${reference}/render-plan.jsonl"
+	cp -P "${plan}" "${reference}/render-plan.jsonl" || return 1
+
+	RENDER_SOURCE="${reference}" docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" \
+		-v "${workdir}/cache:${workdir}/cache" \
+		-e EXT_TYPE="${ext_type}" \
+		-e EXT_ID="${id}" \
+		-e WORKDIR="${workdir}" \
+		-e QUARTO_CHANNEL=reference \
+		<"${SCRIPT_DIR}/render-inner.sh"
+}
+
+# Compare the outputs of the two versions in a container that runs no code of
+# the repository. Fails when the container fails.
+# Arguments:
+#   $1 - Work directory
+#   $2 - Copy of the work directory
+#   $3 - Directory of the published logs
+#   $4 - File for the answer of the container
+run_comparison() {
+	local workdir="$1" reference="$2" log_dir="$3" answer="$4"
+	{
+		run_container "compare-$(basename "${workdir}")" 120 -i \
+			--user "${DOCKER_USER}" \
+			"${DOCKER_SECURITY_OPTS[@]}" \
+			--network none \
+			--read-only \
+			-v "${workdir}:/quarto-2:ro" \
+			-v "${reference}:/quarto-1:ro" \
+			-w / \
+			render-image \
+			python3 -I - /quarto-2 /quarto-1 \
+			<"${SCRIPT_DIR}/compare-outputs.py" 2>&3 |
+			limit_stream "${COMPARISON_LIMIT}" >"${answer}"
+	} 3>&1 | limit_stream "${COMPARISON_LOG_LIMIT}" >"${log_dir}/comparison.log"
+}
+
+# Print the checked comparison of an entry that Quarto 2 rendered.
+# Arguments:
+#   $1 - Work directory
+#   $2 - Copy of the work directory
+#   $3 - Directory of the published logs
+#   $4 - Render directory
+#   $5 - File for the answer of the container
+compare_with_quarto_1() {
+	local workdir="$1" reference="$2" log_dir="$3" render_dir="$4" answer="$5"
+	if ! render_reference "${workdir}" "${reference}" "${log_dir}" "${render_dir}" >&2; then
+		echo '{"state":"no-reference"}' >"${answer}"
+	elif ! run_comparison "${workdir}" "${reference}" "${log_dir}" "${answer}"; then
+		echo '{"state":"not-comparable"}' >"${answer}"
+	fi
+	jq -Rsc -L "${SCRIPT_DIR}" --arg version "${quarto_1_version}" '
+		include "comparison";
+		((fromjson? | objects) // {state: "not-comparable"})
+		| .quarto_1_version = $version
+		| checked_comparison
+	' "${answer}"
 }
 
 readonly FRAMEWORK_DIR="${GITHUB_WORKSPACE}/extension-test"
@@ -307,7 +454,8 @@ render_extension() {
 
 	# Stage of a failure or a skip: clone|quarto-version|policy|deps|render|
 	# extension-test (empty on pass)
-	local stage="" failure_reason="" q2_other_codes="[]"
+	local stage="" failure_reason="" q2_other_codes="[]" comparison="null"
+	local reference="${GITHUB_WORKSPACE}/reference-${i}"
 	if [[ "${status}" == "fail" ]]; then
 		stage="clone"
 		failure_reason="clone failed"
@@ -388,6 +536,12 @@ render_extension() {
 
 		# Phase B: Render
 		if [[ "${status}" == "pass" ]]; then
+			if [[ "${QUARTO_CHANNEL}" == "q2" ]]; then
+				if ! copy_for_reference "${workdir}" "${reference}"; then
+					echo "Could not copy the files for the render with Quarto 1." >>"${log_dir}/stderr.log"
+				fi
+				declare_quarto_2 "${workdir}" "${log_dir}"
+			fi
 			render_rc=0
 			docker_run_render 300 "${workdir}" "${log_dir}" "${render_dir}" \
 				-e EXT_TYPE="${ext_type}" \
@@ -406,7 +560,11 @@ render_extension() {
 				if [[ -n "${failure_reason}" ]]; then
 					status="fail"
 					stage="render"
+				else
+					comparison=$(compare_with_quarto_1 "${workdir}" "${reference}" "${log_dir}" \
+						"${render_dir}" "${results_dir}/${i}.answer")
 				fi
+				remove_tree "${reference}"
 			elif [[ "${render_rc}" -ne 0 ]]; then
 				status="fail"
 				stage="render"
@@ -479,8 +637,10 @@ render_extension() {
 		--argjson fw_fail "${fw_fail}" \
 		--argjson fw_skip "${fw_skip}" \
 		--argjson codes "${q2_other_codes}" \
+		--argjson comparison "${comparison}" \
 		'{id: $id, type: $t, status: $s, log: $l, quarto_version: $qv, quarto_channel: $qc, stage: $st, failure_reason: $fr, test_mode: $test_mode, cases: {total: $fw_total, pass: $fw_pass, fail: $fw_fail, skip: $fw_skip}}
-			+ (if $qc == "q2" then {codes: $codes} else {} end)' \
+			+ (if $qc == "q2" then {codes: $codes} else {} end)
+			+ (if $comparison != null and $s == "pass" then {comparison: $comparison} else {} end)' \
 		>"${results_dir}/${i}.json"
 
 	echo "Package cache for ${id}: $(du -sh "${workdir}/cache" 2>/dev/null | awk '{print $1}')"

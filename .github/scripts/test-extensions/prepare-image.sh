@@ -6,7 +6,8 @@ set -euo pipefail
 # (TinyTeX ownership fix so tlmgr works when the container runs as host UID:GID,
 # and a Python environment and a Julia that any user can run).
 # With Q2_VERSION, a second overlay adds Quarto 2 as /usr/local/bin/q2, and the
-# Pandoc and Node that it needs. Its Typst is the one of Quarto 1.
+# Pandoc and Node that it needs. Its Typst is the one of Quarto 1. The overlay
+# also adds pdftotext, which compares the outputs of the two versions.
 # Inputs (env): IMAGE (digest-pinned ref, or a tag that gets resolved to one),
 #   Q2_VERSION (optional), Q2_SHA256 (hash of the Linux archive, needed with
 #   Q2_VERSION)
@@ -114,6 +115,7 @@ ARG PANDOC_SHA256
 ARG NODE_VERSION
 ARG NODE_SHA256
 USER root
+RUN apt-get update && apt-get install --yes --no-install-recommends poppler-utils && rm -rf /var/lib/apt/lists/*
 ADD --checksum=sha256:${Q2_SHA256} https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/q2-${Q2_VERSION}-linux_amd64.tar.gz /tmp/q2.tar.gz
 RUN tar -xzf /tmp/q2.tar.gz -C /usr/local/bin q2 && chmod 755 /usr/local/bin/q2 && rm /tmp/q2.tar.gz
 ADD --checksum=sha256:${PANDOC_SHA256} https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz /tmp/pandoc.tar.gz

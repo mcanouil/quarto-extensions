@@ -6,8 +6,9 @@ set -euo pipefail
 # CHANNELS (default "release prerelease"), RESULTS_FILE (default
 # test-results.json)
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=SCRIPTDIR/retry.sh
-source "$(dirname "${BASH_SOURCE[0]}")/retry.sh"
+source "${SCRIPT_DIR}/retry.sh"
 
 read -r -a channels <<<"${CHANNELS:-release prerelease}"
 channels_json=$(jq -nc '$ARGS.positional' --args "${channels[@]}")
@@ -70,7 +71,8 @@ if [[ "${invalid_count}" -gt 0 ]]; then
   echo "::warning::Dropped ${invalid_count} malformed result entries from artefacts."
 fi
 
-jq -c --arg d "${today}" --slurpfile cur "${current_run_file}" '
+jq -c -L "${SCRIPT_DIR}" --arg d "${today}" --slurpfile cur "${current_run_file}" '
+  include "comparison";
   reduce $cur[0][] as $e (.;
     .[$e.id] = (
       .[$e.id] // {type: $e.type, results: []}
@@ -87,7 +89,7 @@ jq -c --arg d "${today}" --slurpfile cur "${current_run_file}" '
               failure_reason: (($e.failure_reason // "") | tostring),
               test_mode: ($e.test_mode // "render-only"),
               cases: ($e.cases // {total: 0, pass: 0, fail: 0, skip: 0})
-            }]
+            } + (if $e | has("comparison") then {comparison: ($e.comparison | checked_comparison)} else {} end)]
         )
     )
   )
@@ -155,6 +157,12 @@ codes_list=$(jq -r '
   | group_by(.) | .[]
   | "- `\(.[0])`: \(length)"
 ' "${current_run_file}")
+states_list=$(jq -r -L "${SCRIPT_DIR}" '
+  include "comparison";
+  [ .[] | select(has("comparison")) | .comparison | checked_comparison | .state ]
+  | group_by(.) | .[]
+  | "- `\(.[0])`: \(length)"
+' "${current_run_file}")
 skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
 
 {
@@ -177,6 +185,13 @@ skipped_list=$(echo "${skipped_json}" | jq -r '.[] | "- \(.)"')
     echo "${results_table}"
     echo ""
     echo "</details>"
+    echo ""
+  fi
+
+  if [[ -n "${states_list}" ]]; then
+    echo "### Comparison with Quarto 1"
+    echo ""
+    echo "${states_list}"
     echo ""
   fi
 

@@ -88,6 +88,7 @@ check 'the published result keeps the reason' 'skip quarto-version requires Quar
 check 'the default summary has one column for each channel' \
 	'| Extension | Release (1.11.10) | Pre-release (1.12.4) |' "$(line '| Extension |')"
 check 'the default summary has no code section' 'no line' "$(line 'codes that do not block')"
+check 'the default summary has no comparison section' 'no line' "$(line 'Comparison with Quarto 1')"
 
 q2_results=$(jq -n '
 	def result(id; status): {
@@ -96,6 +97,9 @@ q2_results=$(jq -n '
 	};
 	[
 		result("o/good"; "pass"),
+		result("o/compared"; "pass") + {comparison: {state: "done", quarto_1_version: "1.11.10", outputs: {expected: 2, missing: 0}}},
+		result("o/forged"; "pass") + {comparison: {state: "done", outputs: {expected: -1}, text: {"<b>": {words: 1}}}},
+		result("o/unknown"; "pass") + {comparison: {state: "<b>forged</b>"}},
 		result("o/bad"; "fail") + {codes: ["Q-13-4", "not a code `x`"]}
 	]')
 publish q2 q2 q2-results.json "${q2_results}"
@@ -112,9 +116,22 @@ check 'the summary lists the codes' '- `Q-13-4`: 1' "$(line 'Q-13-4')"
 check 'only a code reaches the summary' 'no line' "$(line 'not a code')"
 check 'the codes are not stored' 'null' "$(jq -c '."o/bad".results[0].codes' "${RUN}/q2-results.json")"
 
+comparison_of() {
+	jq -c --arg id "$1" '.[$id].results[0].comparison' "${RUN}/q2-results.json"
+}
+check 'a comparison is stored' \
+	'{"state":"done","quarto_1_version":"1.11.10","outputs":{"expected":2,"missing":0}}' "$(comparison_of o/compared)"
+check 'a forged comparison is cleaned' '{"state":"done","outputs":{},"text":{}}' "$(comparison_of o/forged)"
+check 'an unknown state is not stored' '{"state":"not-comparable"}' "$(comparison_of o/unknown)"
+check 'a result without a comparison has no such field' 'false' \
+	"$(jq '."o/good".results[0] | has("comparison")' "${RUN}/q2-results.json")"
+# shellcheck disable=SC2016 # The backticks are literal Markdown.
+check 'the summary counts the states' '- `done`: 2 - `not-comparable`: 1' \
+	"$(grep -E '^- `(done|no-reference|not-comparable)`' "${SUMMARY}" | paste -sd ' ' -)"
+
 publish one-batch q2 q2-results.json "${q2_results}" ''
 check 'the results of a single batch are published' 'pass' "$(jq -r '."o/good".results[0].status' "${RUN}/q2-results.json")"
-check 'the summary counts the results of a single batch' '- **Extensions tested:** 2' "$(line 'Extensions tested')"
+check 'the summary counts the results of a single batch' '- **Extensions tested:** 5' "$(line 'Extensions tested')"
 
 STUB_PUSH_FAILURES=1 publish refused-once q2 q2-results.json "${q2_results}"
 check 'a refused push is tried again after a rebase' '0 2 1' "${status} $(count_of push) $(count_of pull)"
