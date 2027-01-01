@@ -18,22 +18,22 @@ output file: qwebr-code-cell-demos.knit.md
 
 
 processing file: qwebr-editor-options.rmarkdown
-output file: qwebr-editor-options.knit.md
-
 
 
 processing file: qwebr-meta-options.rmarkdown
 output file: qwebr-meta-options.knit.md
 
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd","error":"Error: [Q-2-7] Unclosed Single Quote\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd:51:116 ]\n    │\n 51 │ - LMU Open Science Center (OSC)'s [Quarto Workshop](https://florianpargent.github.io/Quarto_LMU_OSC/). Summer 2023.\n    │                                ┬                                                                                   ┬  \n    │                                ╰────────────────────────────────────────────────────────────────────────────────────── This is the opening quote. If you need an apostrophe, escape it with a backslash.\n    │                                                                                                                    │  \n    │                                                                                                                    ╰── I reached the end of the block before finding a closing \"'\" for the quote.\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd:52:113 ]\n    │\n 52 │   - [Demo page](https://florianpargent.github.io/mywebr/) and [source](https://github.com/FlorianPargent/mywebr)\n    │                                                                                                                 ┬  \n    │                                                                                                                 ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unclosed Single Quote","code":"Q-2-7","problem":"I reached the end of the block before finding a closing \"'\" for the quote.","hints":[],"start_line":51,"start_column":116,"end_line":52,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd","details":[{"kind":"info","content":"This is the opening quote. If you need an apostrophe, escape it with a backslash.","start_line":51,"start_column":32,"end_line":51,"end_column":33}],"rendered":"Error: [Q-2-7] Unclosed Single Quote\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd:51:116 ]\n    │\n 51 │ - LMU Open Science Center (OSC)'s [Quarto Workshop](https://florianpargent.github.io/Quarto_LMU_OSC/). Summer 2023.\n    │                                ┬                                                                                   ┬  \n    │                                ╰────────────────────────────────────────────────────────────────────────────────────── This is the opening quote. If you need an apostrophe, escape it with a backslash.\n    │                                                                                                                    │  \n    │                                                                                                                    ╰── I reached the end of the block before finding a closing \"'\" for the quote.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":52,"start_column":113,"end_line":53,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-community-examples.qmd:52:113 ]\n    │\n 52 │   - [Demo page](https://florianpargent.github.io/mywebr/) and [source](https://github.com/FlorianPargent/mywebr)\n    │                                                                                                                 ┬  \n    │                                                                                                                 ╰── unexpected character or token here\n────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-first-steps.qmd","error":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-first-steps.qmd:22:14 ]\n    │\n 22 │     start=\"5\"\n    │              ┬  \n    │              ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":22,"start_column":14,"end_line":23,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-first-steps.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-first-steps.qmd:22:14 ]\n    │\n 22 │     start=\"5\"\n    │              ┬  \n    │              ╰── unexpected character or token here\n────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd:146:6 ]\n     │\n 146 │ ### {quarto-webr}\n     │      ─────┬─────  \n     │           ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n\nError: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd:210:4 ]\n     │\n 210 │ :::\n     │    ┬  \n     │    ╰── unexpected character or token here\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":146,"start_column":6,"end_line":146,"end_column":17,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd:146:6 ]\n     │\n 146 │ ### {quarto-webr}\n     │      ─────┬─────  \n     │           ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":210,"start_column":4,"end_line":211,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd","details":[],"rendered":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-loading-data.qmd:210:4 ]\n     │\n 210 │ :::\n     │    ┬  \n     │    ╰── unexpected character or token here\n─────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-release-notes.qmd","error":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-release-notes.qmd:243:1 ]\n     │\n 243 │ ](https://quarto-webr.thecoatlessprofessor.com/qwebr-internal-cell.html) to use [panel sets](https://quarto.org/docs/output-formats/html-basics.html#tabsets) when displaying output from `{quarto-webr}` and showing the underlying code.\n     │ ┬  \n     │ ╰── unexpected character or token here\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":243,"start_column":1,"end_line":243,"end_column":2,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-release-notes.qmd","details":[],"rendered":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-release-notes.qmd:243:1 ]\n     │\n 243 │ ](https://quarto-webr.thecoatlessprofessor.com/qwebr-internal-cell.html) to use [panel sets](https://quarto.org/docs/output-formats/html-basics.html#tabsets) when displaying output from `{quarto-webr}` and showing the underlying code.\n     │ ┬  \n     │ ╰── unexpected character or token here\n─────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd:84:85 ]\n    │\n 84 │ - [Unified GitHub Action Deployment using artifacts of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-unified-gh-workflow)\n    │                                                                                     ───┬───  \n    │                                                                                        ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n\nError: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd:85:93 ]\n    │\n 85 │ - [Separate GitHub Action Deployment onto `gh-pages` branch of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-github-action-wasm-binaries)\n    │                                                                                             ───┬───  \n    │                                                                                                ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":84,"start_column":85,"end_line":84,"end_column":92,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd:84:85 ]\n    │\n 84 │ - [Unified GitHub Action Deployment using artifacts of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-unified-gh-workflow)\n    │                                                                                     ───┬───  \n    │                                                                                        ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":85,"start_column":93,"end_line":85,"end_column":100,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-using-r-packages.qmd:85:93 ]\n    │\n 85 │ - [Separate GitHub Action Deployment onto `gh-pages` branch of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-github-action-wasm-binaries)\n    │                                                                                             ───┬───  \n    │                                                                                                ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-auto-run.qmd","error":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-auto-run.qmd:18:96 ]\n    │\n 18 │ To illustrate, let's imagine a situation where you are prompted to modify the statement \"Hello ___!\" In the default view of an interactive cell, the results are not initially displayed.\n    │                                                                                                ┬  \n    │                                                                                                ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":18,"start_column":96,"end_line":18,"end_column":97,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-auto-run.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-auto-run.qmd:18:96 ]\n    │\n 18 │ To illustrate, let's imagine a situation where you are prompted to modify the statement \"Hello ___!\" In the default view of an interactive cell, the results are not initially displayed.\n    │                                                                                                ┬  \n    │                                                                                                ╰── unexpected character or token here\n────╯\n"}]}
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-custom-repository.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-custom-repository.qmd:16:154 ]\n    │\n 16 │ The source of the custom repository can be viewed [here](https://github.com/coatless-tutorials/webr-unified-gh-workflow) and the rendered website using {pkgdown} can be viewed [here](https://tutorials.thecoatlessprofessor.com/webr-unified-gh-workflow/). Another approach would be to use [r-universe.dev](https://ropensci.org/blog/2023/11/17/runiverse-wasm/)\n    │                                                                                                                                                          ───┬───  \n    │                                                                                                                                                             ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":16,"start_column":154,"end_line":16,"end_column":161,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-custom-repository.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-custom-repository.qmd:16:154 ]\n    │\n 16 │ The source of the custom repository can be viewed [here](https://github.com/coatless-tutorials/webr-unified-gh-workflow) and the rendered website using {pkgdown} can be viewed [here](https://tutorials.thecoatlessprofessor.com/webr-unified-gh-workflow/). Another approach would be to use [r-universe.dev](https://ropensci.org/blog/2023/11/17/runiverse-wasm/)\n    │                                                                                                                                                          ───┬───  \n    │                                                                                                                                                             ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"}]}
+output file: qwebr-editor-options.knit.md
+
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd","error":"Error: [Q-2-7] Unclosed Single Quote\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd:51:116 ]\n    │\n 51 │ - LMU Open Science Center (OSC)'s [Quarto Workshop](https://florianpargent.github.io/Quarto_LMU_OSC/). Summer 2023.\n    │                                ┬                                                                                   ┬  \n    │                                ╰────────────────────────────────────────────────────────────────────────────────────── This is the opening quote. If you need an apostrophe, escape it with a backslash.\n    │                                                                                                                    │  \n    │                                                                                                                    ╰── I reached the end of the block before finding a closing \"'\" for the quote.\n────╯\n\nError: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd:52:113 ]\n    │\n 52 │   - [Demo page](https://florianpargent.github.io/mywebr/) and [source](https://github.com/FlorianPargent/mywebr)\n    │                                                                                                                 ┬  \n    │                                                                                                                 ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Unclosed Single Quote","code":"Q-2-7","problem":"I reached the end of the block before finding a closing \"'\" for the quote.","hints":[],"start_line":51,"start_column":116,"end_line":52,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd","details":[{"kind":"info","content":"This is the opening quote. If you need an apostrophe, escape it with a backslash.","start_line":51,"start_column":32,"end_line":51,"end_column":33}],"rendered":"Error: [Q-2-7] Unclosed Single Quote\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd:51:116 ]\n    │\n 51 │ - LMU Open Science Center (OSC)'s [Quarto Workshop](https://florianpargent.github.io/Quarto_LMU_OSC/). Summer 2023.\n    │                                ┬                                                                                   ┬  \n    │                                ╰────────────────────────────────────────────────────────────────────────────────────── This is the opening quote. If you need an apostrophe, escape it with a backslash.\n    │                                                                                                                    │  \n    │                                                                                                                    ╰── I reached the end of the block before finding a closing \"'\" for the quote.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":52,"start_column":113,"end_line":53,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-community-examples.qmd:52:113 ]\n    │\n 52 │   - [Demo page](https://florianpargent.github.io/mywebr/) and [source](https://github.com/FlorianPargent/mywebr)\n    │                                                                                                                 ┬  \n    │                                                                                                                 ╰── unexpected character or token here\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-first-steps.qmd","error":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-first-steps.qmd:22:14 ]\n    │\n 22 │     start=\"5\"\n    │              ┬  \n    │              ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":22,"start_column":14,"end_line":23,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-first-steps.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-first-steps.qmd:22:14 ]\n    │\n 22 │     start=\"5\"\n    │              ┬  \n    │              ╰── unexpected character or token here\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd:146:6 ]\n     │\n 146 │ ### {quarto-webr}\n     │      ─────┬─────  \n     │           ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n\nError: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd:210:4 ]\n     │\n 210 │ :::\n     │    ┬  \n     │    ╰── unexpected character or token here\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":146,"start_column":6,"end_line":146,"end_column":17,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd:146:6 ]\n     │\n 146 │ ### {quarto-webr}\n     │      ─────┬─────  \n     │           ╰─────── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n─────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":210,"start_column":4,"end_line":211,"end_column":1,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd","details":[],"rendered":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-loading-data.qmd:210:4 ]\n     │\n 210 │ :::\n     │    ┬  \n     │    ╰── unexpected character or token here\n─────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-release-notes.qmd","error":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-release-notes.qmd:243:1 ]\n     │\n 243 │ ](https://quarto-webr.thecoatlessprofessor.com/qwebr-internal-cell.html) to use [panel sets](https://quarto.org/docs/output-formats/html-basics.html#tabsets) when displaying output from `{quarto-webr}` and showing the underlying code.\n     │ ┬  \n     │ ╰── unexpected character or token here\n─────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":243,"start_column":1,"end_line":243,"end_column":2,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-release-notes.qmd","details":[],"rendered":"Error: Parse error\n     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-release-notes.qmd:243:1 ]\n     │\n 243 │ ](https://quarto-webr.thecoatlessprofessor.com/qwebr-internal-cell.html) to use [panel sets](https://quarto.org/docs/output-formats/html-basics.html#tabsets) when displaying output from `{quarto-webr}` and showing the underlying code.\n     │ ┬  \n     │ ╰── unexpected character or token here\n─────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd:84:85 ]\n    │\n 84 │ - [Unified GitHub Action Deployment using artifacts of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-unified-gh-workflow)\n    │                                                                                     ───┬───  \n    │                                                                                        ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n\nError: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd:85:93 ]\n    │\n 85 │ - [Separate GitHub Action Deployment onto `gh-pages` branch of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-github-action-wasm-binaries)\n    │                                                                                             ───┬───  \n    │                                                                                                ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":84,"start_column":85,"end_line":84,"end_column":92,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd:84:85 ]\n    │\n 84 │ - [Unified GitHub Action Deployment using artifacts of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-unified-gh-workflow)\n    │                                                                                     ───┬───  \n    │                                                                                        ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"},{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":85,"start_column":93,"end_line":85,"end_column":100,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-using-r-packages.qmd:85:93 ]\n    │\n 85 │ - [Separate GitHub Action Deployment onto `gh-pages` branch of R WASM Package binaries and {pkgdown} website](https://github.com/coatless-tutorials/webr-github-action-wasm-binaries)\n    │                                                                                             ───┬───  \n    │                                                                                                ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-auto-run.qmd","error":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-auto-run.qmd:18:96 ]\n    │\n 18 │ To illustrate, let's imagine a situation where you are prompted to modify the statement \"Hello ___!\" In the default view of an interactive cell, the results are not initially displayed.\n    │                                                                                                ┬  \n    │                                                                                                ╰── unexpected character or token here\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Parse error","problem":"unexpected character or token here","hints":[],"start_line":18,"start_column":96,"end_line":18,"end_column":97,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-auto-run.qmd","details":[],"rendered":"Error: Parse error\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-auto-run.qmd:18:96 ]\n    │\n 18 │ To illustrate, let's imagine a situation where you are prompted to modify the statement \"Hello ___!\" In the default view of an interactive cell, the results are not initially displayed.\n    │                                                                                                ┬  \n    │                                                                                                ╰── unexpected character or token here\n────╯\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-custom-repository.qmd","error":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-custom-repository.qmd:16:154 ]\n    │\n 16 │ The source of the custom repository can be viewed [here](https://github.com/coatless-tutorials/webr-unified-gh-workflow) and the rendered website using {pkgdown} can be viewed [here](https://tutorials.thecoatlessprofessor.com/webr-unified-gh-workflow/). Another approach would be to use [r-universe.dev](https://ropensci.org/blog/2023/11/17/runiverse-wasm/)\n    │                                                                                                                                                          ───┬───  \n    │                                                                                                                                                             ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Curly braces are reserved for attribute syntax","code":"Q-2-41","problem":"Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.","hints":[],"start_line":16,"start_column":154,"end_line":16,"end_column":161,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-custom-repository.qmd","details":[],"rendered":"Error: [Q-2-41] Curly braces are reserved for attribute syntax\n    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-custom-repository.qmd:16:154 ]\n    │\n 16 │ The source of the custom repository can be viewed [here](https://github.com/coatless-tutorials/webr-unified-gh-workflow) and the rendered website using {pkgdown} can be viewed [here](https://tutorials.thecoatlessprofessor.com/webr-unified-gh-workflow/). Another approach would be to use [r-universe.dev](https://ropensci.org/blog/2023/11/17/runiverse-wasm/)\n    │                                                                                                                                                          ───┬───  \n    │                                                                                                                                                             ╰───── Curly braces are reserved for attribute syntax in Quarto markdown. To write literal braces, escape them as `\\{...\\}`. If you meant to attach an attribute, use `.class` / `#id` / `key=\"value\"` syntax, e.g. `[text]{.class}`.\n────╯\n"}]}
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -42,7 +42,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -51,7 +51,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -60,7 +60,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -69,7 +69,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -78,7 +78,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/index.qmd:24:147 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/index.qmd:24:147 ]
     │
  24 │ With this in mind, let's dive in and kickstart your journey with interactive code cells by [creating our very first webR-powered Quarto document](qwebr-first-steps.qmd) or [exploring some examples](qwebr-code-cell-demos.qmd)!
     │                                                                                                                                                   ──────────┬──────────  
@@ -87,7 +87,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-cell-options.qmd:29:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-cell-options.qmd:29:1 ]
     │
  29 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -98,7 +98,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -107,7 +107,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -116,7 +116,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -125,7 +125,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -134,7 +134,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -143,7 +143,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:532:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:532:1 ]
      │
  532 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -153,7 +153,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:556:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:556:1 ]
      │
  556 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -163,7 +163,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:29:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:29:5 ]
     │
  29 │ ```{{webr-r}}
     │     ────┬───  
@@ -173,7 +173,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:60:12 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:60:12 ]
     │
  60 │   - macOS: <kbd>⌘</kbd> + <kbd>↩︎/Return</kbd>
     │            ──┬──  
@@ -183,7 +183,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:60:18 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:60:18 ]
     │
  60 │   - macOS: <kbd>⌘</kbd> + <kbd>↩︎/Return</kbd>
     │                  ───┬──  
@@ -193,7 +193,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:60:27 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:60:27 ]
     │
  60 │   - macOS: <kbd>⌘</kbd> + <kbd>↩︎/Return</kbd>
     │                           ──┬── 
@@ -203,7 +203,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:60:41 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:60:41 ]
     │
  60 │   - macOS: <kbd>⌘</kbd> + <kbd>↩︎/Return</kbd>
     │                                        ───┬──  
@@ -213,7 +213,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:61:20 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:61:20 ]
     │
  61 │   - Windows/Linux: <kbd>Ctrl</kbd> + <kbd>↩︎/Enter</kbd>
     │                    ──┬──  
@@ -223,7 +223,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:61:29 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:61:29 ]
     │
  61 │   - Windows/Linux: <kbd>Ctrl</kbd> + <kbd>↩︎/Enter</kbd>
     │                             ───┬──  
@@ -233,7 +233,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:61:38 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:61:38 ]
     │
  61 │   - Windows/Linux: <kbd>Ctrl</kbd> + <kbd>↩︎/Enter</kbd>
     │                                      ──┬── 
@@ -243,7 +243,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:61:51 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:61:51 ]
     │
  61 │   - Windows/Linux: <kbd>Ctrl</kbd> + <kbd>↩︎/Enter</kbd>
     │                                                  ───┬──  
@@ -253,7 +253,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:64:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:64:5 ]
     │
  64 │   - <kbd>Shift</kbd> + <kbd>↩︎</kbd>
     │     ──┬──  
@@ -263,7 +263,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:64:15 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:64:15 ]
     │
  64 │   - <kbd>Shift</kbd> + <kbd>↩︎</kbd>
     │               ───┬──  
@@ -273,7 +273,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:64:24 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:64:24 ]
     │
  64 │   - <kbd>Shift</kbd> + <kbd>↩︎</kbd>
     │                        ──┬── 
@@ -283,7 +283,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:64:31 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:64:31 ]
     │
  64 │   - <kbd>Shift</kbd> + <kbd>↩︎</kbd>
     │                              ───┬──  
@@ -293,7 +293,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:96:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:96:5 ]
     │
  96 │ ```{{webr-r}}
     │     ────┬───  
@@ -303,7 +303,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:135:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:135:5 ]
      │
  135 │ ```{{webr-r}}
      │     ────┬───  
@@ -313,7 +313,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:35:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:35:1 ]
     │
  35 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -324,7 +324,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:437:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:437:1 ]
      │
  437 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -335,7 +335,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:487:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:487:1 ]
      │
  487 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -346,7 +346,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:499:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:499:1 ]
      │
  499 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -357,7 +357,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:509:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:509:1 ]
      │
  509 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -368,7 +368,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:574:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:574:1 ]
      │
  574 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -379,7 +379,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -388,7 +388,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -397,7 +397,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -406,7 +406,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -415,7 +415,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -424,7 +424,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-code-cell-demos.qmd:294:345 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-code-cell-demos.qmd:294:345 ]
      │
  294 │ You can incorporate R packages available in webR by installing them interactively using `webr::install()` within a `{webr-r}` code cell or by specifying them in the document's YAML. Once you've installed a package, you can harness its power just as you would in a traditional R environment. For more details, please refer to [Using R Packages](qwebr-using-r-packages.qmd).
      │                                                                                                                                                                                                                                                                                                                                                         ─────────────┬────────────  
@@ -433,7 +433,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -442,7 +442,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -451,7 +451,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -460,7 +460,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -469,7 +469,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -478,7 +478,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -487,7 +487,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -496,7 +496,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -505,7 +505,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -514,7 +514,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -523,7 +523,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -532,7 +532,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -541,7 +541,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -550,7 +550,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -559,7 +559,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -568,7 +568,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:86:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:86:1 ]
     │
  86 │ ```{{webr-r}}
     │ ──────┬──────  
@@ -578,7 +578,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:193:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:193:1 ]
      │
  193 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -588,7 +588,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:221:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:221:1 ]
      │
  221 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -598,7 +598,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:262:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:262:1 ]
      │
  262 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -608,7 +608,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:331:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:331:1 ]
      │
  331 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -618,7 +618,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:365:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:365:1 ]
      │
  365 │ ```{{webr-r}}
      │ ──────┬──────  
@@ -628,7 +628,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ Quarto 1 doubled the braces to keep a displayed cell from running. Quarto 2 does not need the escape: a fenced block's contents are displayed verbatim.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-exercises.qmd:27:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-exercises.qmd:27:1 ]
     │
  27 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -639,7 +639,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -648,7 +648,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -657,7 +657,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -666,7 +666,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -675,7 +675,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -684,7 +684,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-expanded-view.qmd:14:145 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-expanded-view.qmd:14:145 ]
     │
  14 │ A wide table or a detailed plot can need more room than a page has. Press the button at the top right of a cell to fill the window with it, and <kbd>Esc</kbd> to go back to the page. If you moved to another cell, the page shows that one. On phones, exercises have the button in their **…** menu.
     │                                                                                                                                                 ──┬──  
@@ -694,7 +694,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-expanded-view.qmd:14:153 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-expanded-view.qmd:14:153 ]
     │
  14 │ A wide table or a detailed plot can need more room than a page has. Press the button at the top right of a cell to fill the window with it, and <kbd>Esc</kbd> to go back to the page. If you moved to another cell, the page shows that one. On phones, exercises have the button in their **…** menu.
     │                                                                                                                                                         ───┬──  
@@ -704,7 +704,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-expanded-view.qmd:51:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-expanded-view.qmd:51:1 ]
     │
  51 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -715,7 +715,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-expanded-view.qmd:67:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-expanded-view.qmd:67:1 ]
     │
  67 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -726,7 +726,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-expanded-view.qmd:81:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-expanded-view.qmd:81:1 ]
     │
  81 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -737,7 +737,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -746,7 +746,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -755,7 +755,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -764,7 +764,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -773,7 +773,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -782,7 +782,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -791,7 +791,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -800,7 +800,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -809,7 +809,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -818,7 +818,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -827,7 +827,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -836,7 +836,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -845,7 +845,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -854,7 +854,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -863,7 +863,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -872,7 +872,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-faq.qmd:92:154 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-faq.qmd:92:154 ]
     │
  92 │ One way to simplify the teaching process and prevent students from working while packages are being installed is to use the built-in [`packages` option](qwebr-using-r-packages.qmd#install-r-packages-on-document-open) in the document's header. This option hides the installation process from students and ensures that the required packages are pre-installed when they access the document.
     │                                                                                                                                                          ───────────────────────────────┬──────────────────────────────  
@@ -881,7 +881,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:52:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:52:5 ]
     │
  52 │ ```{{webr-r}}
     │     ────┬───  
@@ -891,7 +891,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:72:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:72:5 ]
     │
  72 │ ```{{webr-r}}
     │     ────┬───  
@@ -901,7 +901,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:98:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:98:5 ]
     │
  98 │ ```{{webr-r}}
     │     ────┬───  
@@ -911,7 +911,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:122:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:122:5 ]
      │
  122 │ ```{{webr-r}}
      │     ────┬───  
@@ -921,7 +921,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:175:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:175:5 ]
      │
  175 │ ```{{webr-r}}
      │     ────┬───  
@@ -931,7 +931,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:198:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:198:5 ]
      │
  198 │ ```{{webr-r}}
      │     ────┬───  
@@ -941,7 +941,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:216:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:216:5 ]
      │
  216 │ ```{{webr-r}}
      │     ────┬───  
@@ -951,7 +951,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:260:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:260:5 ]
      │
  260 │ ```{{webr-r}}
      │     ────┬───  
@@ -961,7 +961,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:284:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:284:5 ]
      │
  284 │ ```{{webr-r}}
      │     ────┬───  
@@ -971,7 +971,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:295:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:295:5 ]
      │
  295 │ ```{{webr-r}}
      │     ────┬───  
@@ -981,7 +981,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:35:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:35:1 ]
     │
  35 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -992,7 +992,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:141:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:141:1 ]
      │
  141 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -1003,7 +1003,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1012,7 +1012,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1021,7 +1021,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1030,7 +1030,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1039,7 +1039,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1048,7 +1048,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:147:45 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:147:45 ]
      │
  147 │ Once R is there, it installs the [packages](qwebr-using-r-packages.qmd) that the document asks for. Then it runs the setup cells, the output cells and the ones with `autorun: true`, from the top of the page to the bottom. A cell can use what an earlier one made, so put a setup cell above the cells that need it.
      │                                             ─────────────┬────────────  
@@ -1057,7 +1057,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-internal-cell.qmd:235:38 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-internal-cell.qmd:235:38 ]
      │
  235 │ Learn more on the [Using R Packages](qwebr-using-r-packages.qmd) documentation page.
      │                                      ─────────────┬────────────  
@@ -1066,7 +1066,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-meta-options.qmd:40:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-meta-options.qmd:40:1 ]
     │
  40 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -1077,7 +1077,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1086,7 +1086,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1095,7 +1095,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1104,7 +1104,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1113,7 +1113,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1122,7 +1122,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-meta-options.qmd:187:57 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-meta-options.qmd:187:57 ]
      │
  187 │ - **Demo Document**: [Custom R WASM Package Repository](demos/qwebr-custom-repository.qmd)
      │                                                         ────────────────┬────────────────  
@@ -1131,7 +1131,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-slides.qmd:87:199 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-slides.qmd:87:199 ]
     │
  87 │ Give a help page such as `?mean` a cell of its own to open it on the slide, with a tab for each section. Next to other results, help is one line. Click "Show help" to read it in a window, and press <kbd>Esc</kbd> to get back to the slide. Phones always use the window.
     │                                                                                                                                                                                                       ──┬──  
@@ -1141,7 +1141,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-slides.qmd:87:207 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-slides.qmd:87:207 ]
     │
  87 │ Give a help page such as `?mean` a cell of its own to open it on the slide, with a tab for each section. Next to other results, help is one line. Click "Show help" to read it in a window, and press <kbd>Esc</kbd> to get back to the slide. Phones always use the window.
     │                                                                                                                                                                                                               ───┬──  
@@ -1151,7 +1151,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-slides.qmd:35:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-slides.qmd:35:1 ]
     │
  35 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -1162,7 +1162,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-slides.qmd:67:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-slides.qmd:67:1 ]
     │
  67 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -1173,7 +1173,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1182,7 +1182,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1191,7 +1191,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1200,7 +1200,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1209,7 +1209,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1218,7 +1218,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-theming.qmd:25:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-theming.qmd:25:1 ]
     │
  25 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -1229,7 +1229,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-theming.qmd:73:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-theming.qmd:73:1 ]
     │
  73 │ ╭─▶ ```{=html}
     ┆ ┆   
@@ -1240,7 +1240,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-theming.qmd:137:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-theming.qmd:137:1 ]
      │
  137 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -1251,7 +1251,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-17-4] Include not expanded
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-theming.qmd:273:1 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-theming.qmd:273:1 ]
      │
  273 │ ╭─▶ ```{=html}
      ┆ ┆   
@@ -1262,7 +1262,7 @@ Warning: [Q-17-4] Include not expanded
 ℹ Put the include shortcode in its own paragraph, surrounded by blank lines
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1271,7 +1271,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1280,7 +1280,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1289,7 +1289,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1298,7 +1298,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1307,7 +1307,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1316,7 +1316,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1325,7 +1325,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1334,7 +1334,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1343,7 +1343,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1352,7 +1352,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/qwebr-troubleshooting.qmd:30:162 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/qwebr-troubleshooting.qmd:30:162 ]
     │
  30 │ If your directory is missing the `_extensions/` folder, please install the `webr` extension by following the instructions in [Install the quarto-webr extension](qwebr-first-steps.qmd) video.
     │                                                                                                                                                                  ──────────┬──────────  
@@ -1361,7 +1361,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1370,7 +1370,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1379,7 +1379,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1388,7 +1388,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1397,7 +1397,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1406,7 +1406,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1415,7 +1415,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1424,7 +1424,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1433,7 +1433,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1442,7 +1442,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1451,7 +1451,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:59:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:59:5 ]
     │
  59 │ ```{{webr-r}}
     │     ────┬───  
@@ -1461,7 +1461,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:98:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:98:5 ]
     │
  98 │ ```{{webr-r}}
     │     ────┬───  
@@ -1471,7 +1471,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:138:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:138:5 ]
      │
  138 │ ```{{webr-r}}
      │     ────┬───  
@@ -1481,7 +1481,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:176:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:176:5 ]
      │
  176 │ ```{{webr-r}}
      │     ────┬───  
@@ -1491,7 +1491,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:201:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:201:5 ]
      │
  201 │ ```{{webr-r}}
      │     ────┬───  
@@ -1501,7 +1501,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:113 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:113 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                 ──┬──  
@@ -1511,7 +1511,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:123 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:123 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                           ───┬──  
@@ -1521,7 +1521,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:133 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:133 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                                     ──┬──  
@@ -1531,7 +1531,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:141 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:141 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                                             ───┬──  
@@ -1541,7 +1541,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:172 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:172 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                                                                            ──┬──  
@@ -1551,7 +1551,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:214:180 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:214:180 ]
      │
  214 │ A list of matching words from the code on the page shows while a reader types. Pick one with the arrow keys and <kbd>Enter</kbd> or <kbd>Tab</kbd>, or close the list with <kbd>Esc</kbd>. To turn the list off, set the `editor-quick-suggestions` option to `false`.
      │                                                                                                                                                                                    ───┬──  
@@ -1561,7 +1561,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:218:40 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:218:40 ]
      │
  218 │ Type `super` on a new line, then press <kbd>Enter</kbd> to complete it:
      │                                        ──┬──  
@@ -1571,7 +1571,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:218:50 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:218:50 ]
      │
  218 │ Type `super` on a new line, then press <kbd>Enter</kbd> to complete it:
      │                                                  ───┬──  
@@ -1581,7 +1581,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:239:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:239:5 ]
      │
  239 │ ```{{webr-r}}
      │     ────┬───  
@@ -1591,7 +1591,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:268:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:268:5 ]
      │
  268 │ ```{{webr-r}}
      │     ────┬───  
@@ -1601,7 +1601,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-2-50] Doubled curly braces are not supported
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-editor-options.qmd:295:5 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-editor-options.qmd:295:5 ]
      │
  295 │ ```{{webr-r}}
      │     ────┬───  
@@ -1611,7 +1611,7 @@ Warning: [Q-2-50] Doubled curly braces are not supported
 ℹ To display the cell, wrap it in a `markdown` code block and write single braces; fenced code blocks are displayed verbatim.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1620,7 +1620,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1629,7 +1629,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1638,7 +1638,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1647,7 +1647,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1656,7 +1656,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1665,7 +1665,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1674,7 +1674,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1683,7 +1683,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1692,7 +1692,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1701,7 +1701,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-feature-demos.qmd:10:36 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-feature-demos.qmd:10:36 ]
     │
  10 │ - [Autorun Interactive Code Cells](qwebr-auto-run.qmd)
     │                                    ─────────┬────────  
@@ -1710,7 +1710,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/demos/qwebr-feature-demos.qmd:12:59 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/demos/qwebr-feature-demos.qmd:12:59 ]
     │
  12 │ - [Using Custom Repositories for R WASM Package binaries](qwebr-custom-repository.qmd)
     │                                                           ─────────────┬─────────────  
@@ -1719,7 +1719,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1728,7 +1728,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1737,7 +1737,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1746,7 +1746,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1755,7 +1755,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1764,7 +1764,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1773,7 +1773,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1782,7 +1782,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1791,7 +1791,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1800,7 +1800,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1809,7 +1809,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1818,7 +1818,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1827,7 +1827,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1836,7 +1836,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1845,7 +1845,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1854,7 +1854,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1863,7 +1863,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1872,7 +1872,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1881,7 +1881,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1890,7 +1890,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  
@@ -1899,7 +1899,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:35:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:35:19 ]
     │
  35 │           - href: qwebr-first-steps.qmd
     │                   ──────────┬──────────  
@@ -1908,7 +1908,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:41:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:41:19 ]
     │
  41 │           - href: qwebr-using-r-packages.qmd
     │                   ─────────────┬────────────  
@@ -1917,7 +1917,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:49:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:49:19 ]
     │
  49 │           - href: qwebr-loading-data.qmd
     │                   ───────────┬──────────  
@@ -1926,7 +1926,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:61:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:61:19 ]
     │
  61 │           - href: qwebr-community-examples.qmd
     │                   ──────────────┬─────────────  
@@ -1935,7 +1935,7 @@ Warning: [Q-13-1] Sidebar references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-1] Sidebar references missing document
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/docs/_quarto.yml:81:19 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-18/repo/docs/_quarto.yml:81:19 ]
     │
  81 │           - href: qwebr-release-notes.qmd
     │                   ───────────┬───────────  

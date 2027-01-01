@@ -1,17 +1,17 @@
 Cloning into 'repo'...
 Warning: [Q-16-2] Shortcode script error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example.qmd:15:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:15:1 ]
     │
  15 │ {{< downloadthis files/quarto.png >}}
     │ ──────────────────┬──────────────────  
-    │                   ╰──────────────────── Failed to load shortcode script `/home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/_extensions/downloadthis/downloadthis.lua` from extension `downloadthis`: Lua shortcode error: runtime error: ...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:48: attempt to index a nil value (global 'PANDOC_SCRIPT_FILE')
+    │                   ╰──────────────────── Failed to load shortcode script `/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/_extensions/downloadthis/downloadthis.lua` from extension `downloadthis`: Lua shortcode error: runtime error: ...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:48: attempt to index a nil value (global 'PANDOC_SCRIPT_FILE')
 stack traceback:
-	...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:48: in global 'import'
-	...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:53: in main chunk
+	...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:48: in global 'import'
+	...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:53: in main chunk
 ────╯
 
 Warning: [Q-16-3] Unknown shortcode
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example.qmd:15:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:15:1 ]
     │
  15 │ {{< downloadthis files/quarto.png >}}
     │ ──────────────────┬──────────────────  
@@ -20,7 +20,7 @@ Warning: [Q-16-3] Unknown shortcode
 ℹ Check the shortcode name for typos
 
 Warning: [Q-16-3] Unknown shortcode
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example.qmd:31:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:31:1 ]
     │
  31 │ ╭─▶ {{< downloadthis files/mtcars.csv dname=Mtcars label="Download the mtcars data"
  32 │ ├─▶ icon=database-fill-down type=info class=data-button id=mtcars >}}
@@ -30,7 +30,7 @@ Warning: [Q-16-3] Unknown shortcode
 ℹ Check the shortcode name for typos
 
 Warning: [Q-16-3] Unknown shortcode
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example.qmd:41:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example.qmd:41:1 ]
     │
  41 │ {{< downloadthis files/pdf_example.pdf dname="File" label="Download the pdf" icon="file-earmark-pdf" type="success" >}}
     │ ───────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────  
@@ -39,18 +39,18 @@ Warning: [Q-16-3] Unknown shortcode
 ℹ Check the shortcode name for typos
 
 Warning: [Q-16-2] Shortcode script error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example_styling.qmd:40:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example_styling.qmd:40:1 ]
     │
  40 │ {{< downloadthis files/quarto.png class=styled id=btn1 >}}   {{< downloadthis files/quarto.png class=styled id=btn2 >}}
     │ ─────────────────────────────┬────────────────────────────  
-    │                              ╰────────────────────────────── Failed to load shortcode script `/home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/_extensions/downloadthis/downloadthis.lua` from extension `downloadthis`: Lua shortcode error: runtime error: ...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:48: attempt to index a nil value (global 'PANDOC_SCRIPT_FILE')
+    │                              ╰────────────────────────────── Failed to load shortcode script `/home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/_extensions/downloadthis/downloadthis.lua` from extension `downloadthis`: Lua shortcode error: runtime error: ...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:48: attempt to index a nil value (global 'PANDOC_SCRIPT_FILE')
 stack traceback:
-	...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:48: in global 'import'
-	...s/test-17/repo/_extensions/downloadthis/downloadthis.lua:53: in main chunk
+	...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:48: in global 'import'
+	...ns/test-1/repo/_extensions/downloadthis/downloadthis.lua:53: in main chunk
 ────╯
 
 Warning: [Q-16-3] Unknown shortcode
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example_styling.qmd:40:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example_styling.qmd:40:1 ]
     │
  40 │ {{< downloadthis files/quarto.png class=styled id=btn1 >}}   {{< downloadthis files/quarto.png class=styled id=btn2 >}}
     │ ─────────────────────────────┬────────────────────────────  
@@ -59,7 +59,7 @@ Warning: [Q-16-3] Unknown shortcode
 ℹ Check the shortcode name for typos
 
 Warning: [Q-16-3] Unknown shortcode
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-17/repo/example_styling.qmd:40:62 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-1/repo/example_styling.qmd:40:62 ]
     │
  40 │ {{< downloadthis files/quarto.png class=styled id=btn1 >}}   {{< downloadthis files/quarto.png class=styled id=btn2 >}}
     │                                                              ─────────────────────────────┬────────────────────────────  

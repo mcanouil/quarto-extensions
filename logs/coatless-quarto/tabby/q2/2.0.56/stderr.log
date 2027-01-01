@@ -2,21 +2,21 @@ Cloning into 'repo'...
 Using CPython 3.13.18
 Creating virtual environment at: .venv
 Activate with: source .venv/bin/activate
-Resolved 13 packages in 138ms
-Downloading matplotlib (9.4MiB)
-Downloading kiwisolver (1.4MiB)
-Downloading fonttools (6.4MiB)
-Downloading numpy (15.6MiB)
-Downloading pillow (6.8MiB)
+Resolved 13 packages in 177ms
 Downloading pandas (11.4MiB)
+Downloading pillow (6.8MiB)
+Downloading fonttools (6.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading numpy (15.6MiB)
  Downloaded kiwisolver
  Downloaded pillow
  Downloaded fonttools
  Downloaded matplotlib
- Downloaded numpy
  Downloaded pandas
-Prepared 13 packages in 529ms
-Installed 13 packages in 446ms
+ Downloaded numpy
+Prepared 13 packages in 525ms
+Installed 13 packages in 396ms
  + contourpy==1.4.0
  + cycler==0.12.1
  + fonttools==4.69.1
@@ -33,13 +33,13 @@ Installed 13 packages in 446ms
 Render failed, retrying once...
 
 
-processing file: index.rmarkdown
-
-
 processing file: qtabby-faq.rmarkdown
+
+
+processing file: index.rmarkdown
 Downloading cpython-3.13.15-linux-x86_64-gnu (download) (33.4MiB)
  Downloaded cpython-3.13.15-linux-x86_64-gnu (download)
-Installed 1 package in 160ms
+Installed 1 package in 154ms
 Error in py_call_impl(callable, call_args$unnamed, call_args$named) : 
   ModuleNotFoundError: No module named 'matplotlib'
 Run `reticulate::py_last_error()` for details.
@@ -54,7 +54,7 @@ output file: index.knit.md
 processing file: qtabby-example.rmarkdown
 Downloading cpython-3.13.14-linux-x86_64-gnu (download) (33.2MiB)
  Downloaded cpython-3.13.14-linux-x86_64-gnu (download)
-Installed 1 package in 142ms
+Installed 1 package in 185ms
 Error in py_call_impl(callable, call_args$unnamed, call_args$named) : 
   ModuleNotFoundError: No module named 'matplotlib'
 Run `reticulate::py_last_error()` for details.
@@ -62,9 +62,9 @@ Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl
 
 Quitting from qtabby-example.rmarkdown:518-529 [fig-python]
 Execution halted
-Lua filter error: runtime error: ...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:103: attempt to call a nil value (field 'Tab')
+Lua filter error: runtime error: ...extensions/test-10/repo/docs/_extensions/tabby/tabby.lua:103: attempt to call a nil value (field 'Tab')
 stack traceback:
-	...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:103: in function <...extensions/test-23/repo/docs/_extensions/tabby/tabby.lua:78>
+	...extensions/test-10/repo/docs/_extensions/tabby/tabby.lua:103: in function <...extensions/test-10/repo/docs/_extensions/tabby/tabby.lua:78>
 Execution failed in knitr at lines 311-318: No module named 'matplotlib'
 Run `reticulate::py_last_error()` for details.
 Calls: .main ... tryCatchList -> force -> <Anonymous> -> py_call_impl

@@ -1,6 +1,6 @@
 Cloning into 'repo'...
 Warning: [Q-2-46] `[mustache]:` looks like a link reference definition, which quarto-markdown does not support. The line renders as visible text. Use inline links — `[text](url)` — at each use site and delete this line.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:30:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:30:1 ]
     │
  30 │ [mustache]: https://mustache.github.io
     │ ─────┬────  
@@ -8,7 +8,7 @@ Warning: [Q-2-46] `[mustache]:` looks like a link reference definition, which qu
 ────╯
 
 Warning: [Q-2-46] `[quarto]:` looks like a link reference definition, which quarto-markdown does not support. The line renders as visible text. Use inline links — `[text](url)` — at each use site and delete this line.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:31:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:31:1 ]
     │
  31 │ [quarto]: https://quarto.org
     │ ────┬───  
@@ -16,7 +16,7 @@ Warning: [Q-2-46] `[quarto]:` looks like a link reference definition, which quar
 ────╯
 
 Warning: [Q-2-45] `[Quarto document][quarto]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[Quarto document](url)`.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:42:138 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:42:138 ]
     │
  42 │ Once you've install the extension, you can use the `{{{< partial file ... >}}}` shortcode to include partial content from `file` in your [Quarto document][quarto]!
     │                                                                                                                                          ────────┬────────  
@@ -24,7 +24,7 @@ Warning: [Q-2-45] `[Quarto document][quarto]` looks like a reference-style link,
 ────╯
 
 Warning: [Q-2-45] `[mustache templating syntax][mustache]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[mustache templating syntax](url)`.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:48:29 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:48:29 ]
     │
  48 │ The partial content can use [mustache templating syntax][mustache] and you can provide named key-value pairs in the shortcode to provide the template data.
     │                             ──────────────┬─────────────  
@@ -32,7 +32,7 @@ Warning: [Q-2-45] `[mustache templating syntax][mustache]` looks like a referenc
 ────╯
 
 Warning: [Q-2-45] `[mustache templating][mustache]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[mustache templating](url)`.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:112:54 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:112:54 ]
      │
  112 │ Finally, remember that you can use the full power of [mustache templating][mustache]!
      │                                                      ──────────┬──────────  
@@ -40,7 +40,7 @@ Warning: [Q-2-45] `[mustache templating][mustache]` looks like a reference-style
 ─────╯
 
 Warning: [Q-2-49] `[mustache]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `mustache`. Write `\[mustache\]` to keep the brackets literal, or `[mustache]{.class}` if a span was intended.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:127:102 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:127:102 ]
      │
  127 │ `partials` embeds [lustache](https://github.com/Olivine-Labs/lustache), a pure-Lua implementation of [mustache]. Thanks to the authors and contributors of these projects!
      │                                                                                                      ─────┬────  
@@ -48,7 +48,7 @@ Warning: [Q-2-49] `[mustache]` has no attribute block, so it renders as an empty
 ─────╯
 
 Warning: [Q-2-49] `[Quarto]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `Quarto`. Write `\[Quarto\]` to keep the brackets literal, or `[Quarto]{.class}` if a span was intended.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:129:41 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:129:41 ]
      │
  129 │ Thanks, as always, to the developers of [Quarto]!
      │                                         ────┬───  
@@ -56,18 +56,18 @@ Warning: [Q-2-49] `[Quarto]` has no attribute block, so it renders as an empty s
 ─────╯
 
 Warning: Shortcode error
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:110:3 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:110:3 ]
      │
  110 │ > {{< partial _hello_first_last.qmd person='{"honorific": "Mr.", "name": {"first": "Garrick", "last": "Aden-Buie"}}' >}}
      │   ───────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────  
-     │                                                              ╰──────────────────────────────────────────────────────────── Shortcode 'partial' handler error: runtime error: ...ons/test-5/repo/_extensions/partials/quarto-partials.lua:94: attempt to call a nil value (field 'string_to_blocks')
+     │                                                              ╰──────────────────────────────────────────────────────────── Shortcode 'partial' handler error: runtime error: ...ns/test-15/repo/_extensions/partials/quarto-partials.lua:94: attempt to call a nil value (field 'string_to_blocks')
 stack traceback:
-	...ons/test-5/repo/_extensions/partials/quarto-partials.lua:94: in function <...ons/test-5/repo/_extensions/partials/quarto-partials.lua:74>
+	...ns/test-15/repo/_extensions/partials/quarto-partials.lua:94: in function <...ns/test-15/repo/_extensions/partials/quarto-partials.lua:74>
 	(...tail calls...)
 ─────╯
 
 Warning: [Q-2-46] `[mustache]:` looks like a link reference definition, which quarto-markdown does not support. The line renders as visible text. Use inline links — `[text](url)` — at each use site and delete this line.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:30:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:30:1 ]
     │
  30 │ [mustache]: https://mustache.github.io
     │ ─────┬────  
@@ -75,7 +75,7 @@ Warning: [Q-2-46] `[mustache]:` looks like a link reference definition, which qu
 ────╯
 
 Warning: [Q-2-46] `[quarto]:` looks like a link reference definition, which quarto-markdown does not support. The line renders as visible text. Use inline links — `[text](url)` — at each use site and delete this line.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:31:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:31:1 ]
     │
  31 │ [quarto]: https://quarto.org
     │ ────┬───  
@@ -83,7 +83,7 @@ Warning: [Q-2-46] `[quarto]:` looks like a link reference definition, which quar
 ────╯
 
 Warning: [Q-2-45] `[Quarto document][quarto]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[Quarto document](url)`.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:42:138 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:42:138 ]
     │
  42 │ Once you've install the extension, you can use the `{{{< partial file ... >}}}` shortcode to include partial content from `file` in your [Quarto document][quarto]!
     │                                                                                                                                          ────────┬────────  
@@ -91,7 +91,7 @@ Warning: [Q-2-45] `[Quarto document][quarto]` looks like a reference-style link,
 ────╯
 
 Warning: [Q-2-45] `[mustache templating syntax][mustache]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[mustache templating syntax](url)`.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:48:29 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:48:29 ]
     │
  48 │ The partial content can use [mustache templating syntax][mustache] and you can provide named key-value pairs in the shortcode to provide the template data.
     │                             ──────────────┬─────────────  
@@ -99,7 +99,7 @@ Warning: [Q-2-45] `[mustache templating syntax][mustache]` looks like a referenc
 ────╯
 
 Warning: [Q-2-45] `[mustache templating][mustache]` looks like a reference-style link, which quarto-markdown does not support — `[...]` is span syntax. It renders as two empty spans with the brackets discarded. Use the inline form `[mustache templating](url)`.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:112:54 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:112:54 ]
      │
  112 │ Finally, remember that you can use the full power of [mustache templating][mustache]!
      │                                                      ──────────┬──────────  
@@ -107,7 +107,7 @@ Warning: [Q-2-45] `[mustache templating][mustache]` looks like a reference-style
 ─────╯
 
 Warning: [Q-2-49] `[mustache]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `mustache`. Write `\[mustache\]` to keep the brackets literal, or `[mustache]{.class}` if a span was intended.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:127:102 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:127:102 ]
      │
  127 │ `partials` embeds [lustache](https://github.com/Olivine-Labs/lustache), a pure-Lua implementation of [mustache]. Thanks to the authors and contributors of these projects!
      │                                                                                                      ─────┬────  
@@ -115,7 +115,7 @@ Warning: [Q-2-49] `[mustache]` has no attribute block, so it renders as an empty
 ─────╯
 
 Warning: [Q-2-49] `[Quarto]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `Quarto`. Write `\[Quarto\]` to keep the brackets literal, or `[Quarto]{.class}` if a span was intended.
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:129:41 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:129:41 ]
      │
  129 │ Thanks, as always, to the developers of [Quarto]!
      │                                         ────┬───  
@@ -123,15 +123,15 @@ Warning: [Q-2-49] `[Quarto]` has no attribute block, so it renders as an empty s
 ─────╯
 
 Warning: Shortcode error
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/README.qmd:110:3 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/README.qmd:110:3 ]
      │
  110 │ > {{< partial _hello_first_last.qmd person='{"honorific": "Mr.", "name": {"first": "Garrick", "last": "Aden-Buie"}}' >}}
      │   ───────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────  
-     │                                                              ╰──────────────────────────────────────────────────────────── Shortcode 'partial' handler error: runtime error: ...ons/test-5/repo/_extensions/partials/quarto-partials.lua:94: attempt to call a nil value (field 'string_to_blocks')
+     │                                                              ╰──────────────────────────────────────────────────────────── Shortcode 'partial' handler error: runtime error: ...ns/test-15/repo/_extensions/partials/quarto-partials.lua:94: attempt to call a nil value (field 'string_to_blocks')
 stack traceback:
-	...ons/test-5/repo/_extensions/partials/quarto-partials.lua:94: in function <...ons/test-5/repo/_extensions/partials/quarto-partials.lua:74>
+	...ns/test-15/repo/_extensions/partials/quarto-partials.lua:94: in function <...ns/test-15/repo/_extensions/partials/quarto-partials.lua:74>
 	(...tail calls...)
 ─────╯
 
 Render failed, retrying once...
-{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/_hello_first_last.qmd","error":"Error: [Q-2-50] Doubled curly braces are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/_hello_first_last.qmd:2:2 ]\n   │\n 2 │ {{#person}}\n   │  ┬  \n   │  ╰── Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.\n───╯\nℹ Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces.\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.","hints":["Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces."],"start_line":2,"start_column":2,"end_line":2,"end_column":3,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/_hello_first_last.qmd","details":[],"rendered":"Error: [Q-2-50] Doubled curly braces are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/_hello_first_last.qmd:2:2 ]\n   │\n 2 │ {{#person}}\n   │  ┬  \n   │  ╰── Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.\n───╯\nℹ Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces.\n"}]}
+{"$schema":"https://quarto.org/schemas/v1/json-pass1-failure.json","source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/_hello_first_last.qmd","error":"Error: [Q-2-50] Doubled curly braces are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/_hello_first_last.qmd:2:2 ]\n   │\n 2 │ {{#person}}\n   │  ┬  \n   │  ╰── Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.\n───╯\nℹ Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces.\n","diagnostics":[{"$schema":"https://quarto.org/schemas/v1/json-diagnostic.json","kind":"error","title":"Doubled curly braces are not supported","code":"Q-2-50","problem":"Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.","hints":["Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces."],"start_line":2,"start_column":2,"end_line":2,"end_column":3,"source_file":"/home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/_hello_first_last.qmd","details":[],"rendered":"Error: [Q-2-50] Doubled curly braces are not supported\n   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-15/repo/_hello_first_last.qmd:2:2 ]\n   │\n 2 │ {{#person}}\n   │  ┬  \n   │  ╰── Quarto 2 does not treat doubled curly braces (`{{...}}`) as an escape. To write literal braces in text, escape each brace as `\\{...\\}` or use a code span.\n───╯\nℹ Quarto 1 used `{{lang}}` in a code cell header to display the cell instead of running it. Quarto 2 displays fenced code verbatim: wrap the cell in a `markdown` code block and write single braces.\n"}]}

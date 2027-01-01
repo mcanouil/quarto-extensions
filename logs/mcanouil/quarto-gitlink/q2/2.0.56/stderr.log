@@ -49,7 +49,7 @@ Failed to load platforms from does-not-exist.yml
 Using the built-in platforms only.
 
 Warning: [Q-2-49] `[*see also*]` has no attribute block, so it renders as an empty span and the brackets are discarded — the reader sees `see also`. Write `\[*see also*\]` to keep the brackets literal, or `[*see also*]{.class}` if a span was intended.
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/test/citation-site/sub/index.qmd:38:22 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/test/citation-site/sub/index.qmd:38:22 ]
     │
  38 │ Emphasised @emphuser [*see also*].
     │                      ──────┬─────  
@@ -57,7 +57,7 @@ Warning: [Q-2-49] `[*see also*]` has no attribute block, so it renders as an emp
 ────╯
 
 Warning: [Q-23-2] Citation Key Not Found
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/test/citation-site/sub/index.qmd:20:14 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/test/citation-site/sub/index.qmd:20:14 ]
     │
  20 │ Unknown key @smith_unknown_2021.
     │              ─────────┬────────  
@@ -66,7 +66,7 @@ Warning: [Q-23-2] Citation Key Not Found
 ℹ Check the key for a typo, or add the reference to a file listed in `bibliography` (or to `references`).
 
 Warning: [Q-23-2] Citation Key Not Found
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/test/citation-site/sub/index.qmd:30:10 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/test/citation-site/sub/index.qmd:30:10 ]
     │
  30 │ Braced @{endhyphen-}.
     │          ─────┬────  
@@ -75,7 +75,7 @@ Warning: [Q-23-2] Citation Key Not Found
 ℹ Check the key for a typo, or add the reference to a file listed in `bibliography` (or to `references`).
 
 Warning: [Q-23-2] Citation Key Not Found
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-0/repo/test/citation-site/sub/index.qmd:42:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-22/repo/test/citation-site/sub/index.qmd:42:9 ]
     │
  42 │ Mixed [@mixeduser; @canouil_nacho_2020].
     │         ────┬────  
@@ -85,26 +85,26 @@ Warning: [Q-23-2] Citation Key Not Found
 
 Render failed, retrying once...
 [Q-20-3] pandoc exited with exit status: 83; input JSON retained at /tmp/quarto-pandoc-failure-1480-0.json:
-Error running filter '/tmp/quarto-pipeline_B1Qe1O/pandoc-share/filters/main.lua':
+Error running filter '/tmp/quarto-pipeline_UcIc6j/pandoc-share/filters/main.lua':
 File 'refs.bib' not found in resource path
 stack traceback:
 	.../repo/test/citation-site/_extensions/gitlink/gitlink.lua:626: in function <.../repo/test/citation-site/_extensions/gitlink/gitlink.lua:613>
 	(...tail calls...)
 	[C]: in ?
 	[C]: in method 'walk'
-	...o-pipeline_B1Qe1O/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
-	...peline_B1Qe1O/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
-	...peline_B1Qe1O/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	...o-pipeline_UcIc6j/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_UcIc6j/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_UcIc6j/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:133>
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:133>
 stack traceback:
-	...o-pipeline_B1Qe1O/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
-	...peline_B1Qe1O/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
-	...peline_B1Qe1O/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
+	...o-pipeline_UcIc6j/pandoc-share/pandoc/datadir/_utils.lua:607: in function '_utils.walk'
+	...peline_UcIc6j/pandoc-share/filters/./ast/customnodes.lua:87: in local 'checked_walk'
+	...peline_UcIc6j/pandoc-share/filters/./ast/customnodes.lua:142: in function 'run_emulated_filter'
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:82: in local 'callback'
 	[string "if pandoc.system.os == "mingw32" then..."]:807: in field 'withScriptFile'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
-	...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_B1Qe1O/pandoc-share/filters/./ast/runemulation.lua:133>
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:98: in upvalue 'run_emulated_filter_chain'
+	...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:136: in function <...eline_UcIc6j/pandoc-share/filters/./ast/runemulation.lua:133>
 

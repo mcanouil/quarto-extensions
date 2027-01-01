@@ -3,44 +3,44 @@ Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
 Creating virtual environment at: .venv
 Activate with: source .venv/bin/activate
 Resolved 145 packages in 1ms
-Downloading pydantic-core (2.0MiB)
-Downloading pygments (1.2MiB)
-Downloading widgetsnbextension (2.1MiB)
-Downloading pillow (6.6MiB)
-Downloading pandas (10.5MiB)
+Downloading plotly (8.6MiB)
 Downloading hf-xet (4.3MiB)
+Downloading pydantic-core (2.0MiB)
 Downloading brotli (1.4MiB)
-Downloading jedi (4.7MiB)
-Downloading babel (9.7MiB)
-Downloading gradio (29.8MiB)
+Downloading pygments (1.2MiB)
+Downloading jupyterlab (16.4MiB)
+Downloading ruff (9.8MiB)
+Downloading ty (12.8MiB)
 Downloading pyrefly (13.7MiB)
 Downloading debugpy (3.8MiB)
 Downloading notebook (5.3MiB)
-Downloading ruff (9.8MiB)
+Downloading pandas (10.5MiB)
+Downloading jedi (4.7MiB)
+Downloading widgetsnbextension (2.1MiB)
+Downloading babel (9.7MiB)
+Downloading pillow (6.6MiB)
+Downloading gradio (29.8MiB)
 Downloading numpy (15.9MiB)
-Downloading jupyterlab (16.4MiB)
-Downloading plotly (8.6MiB)
-Downloading ty (12.8MiB)
- Downloaded pygments
  Downloaded brotli
+ Downloaded pygments
  Downloaded pydantic-core
  Downloaded widgetsnbextension
  Downloaded debugpy
  Downloaded hf-xet
- Downloaded jedi
  Downloaded notebook
+ Downloaded jedi
  Downloaded pillow
  Downloaded plotly
- Downloaded ruff
  Downloaded babel
+ Downloaded ruff
  Downloaded pandas
- Downloaded ty
  Downloaded pyrefly
  Downloaded numpy
  Downloaded jupyterlab
+ Downloaded ty
  Downloaded gradio
-Prepared 138 packages in 1.64s
-Installed 138 packages in 4.20s
+Prepared 138 packages in 1.74s
+Installed 138 packages in 6.58s
  + annotated-doc==0.0.5
  + annotated-types==0.8.0
  + anyio==4.15.1
@@ -179,24 +179,24 @@ Installed 138 packages in 4.20s
  + webencodings==0.6.1
  + websocket-client==1.9.2
  + widgetsnbextension==4.0.16
-Resolved 79 packages in 852ms
+Resolved 79 packages in 890ms
    Building lzstring==1.0.4
-Downloading kiwisolver (1.4MiB)
-Downloading fonttools (6.4MiB)
-Downloading black (2.0MiB)
-Downloading aiohttp (1.8MiB)
-Downloading matplotlib (9.4MiB)
 Downloading shiny (3.2MiB)
+Downloading aiohttp (1.8MiB)
+Downloading black (2.0MiB)
+Downloading fonttools (6.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading kiwisolver (1.4MiB)
  Downloaded kiwisolver
- Downloaded aiohttp
  Downloaded black
+ Downloaded aiohttp
  Downloaded shiny
  Downloaded fonttools
  Downloaded matplotlib
       Built lzstring==1.0.4
-Prepared 37 packages in 291ms
-Uninstalled 1 package in 3ms
-Installed 38 packages in 155ms
+Prepared 37 packages in 394ms
+Uninstalled 1 package in 21ms
+Installed 38 packages in 1.09s
  + aiohappyeyeballs==2.7.1
  + aiohttp==3.14.5
  + aiosignal==1.4.0
@@ -237,7 +237,6 @@ Installed 38 packages in 155ms
  + websockets==17.4
  + yarl==1.25.1
 No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
 No markdown companion content for `concepts/runtime/index.html`
 No markdown companion content for `guide/index.html`
 No markdown companion content for `guide/customize-python-modules/index.html`
@@ -263,764 +262,15 @@ No markdown companion content for `playground/media/sepia-filter.html`
 No markdown companion content for `playground/media/video-identity.html`
 No markdown companion content for `playground/tabular/filter-records.html`
 No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
 No markdown companion content for `playground/text/diff-texts.html`
 No markdown companion content for `playground/text/sentence-builder.html`
 No markdown companion content for `playground/transformers/sentiment-analysis.html`
 No markdown companion content for `reference/index.html`
 No markdown companion content for `reference/troubleshooting.html`
 Search index is missing 32 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
-No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
-No markdown companion content for `playground/chatbots/chatbot.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/tabular/kinematics.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `playground/transformers/sentiment-analysis.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 31 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
-No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
-No markdown companion content for `playground/chatbots/chatbot.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `playground/transformers/sentiment-analysis.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 30 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
-No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
-No markdown companion content for `playground/chatbots/chatbot.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 29 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
-No markdown companion content for `playground/chatbots/chatbot.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 28 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 27 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/chatbots/streaming-chatbot.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 26 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/sepia-filter.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 25 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/media/video-identity.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 24 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/media/generate-tone.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 23 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/design/tabbed-interface.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 22 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/design/layouts.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 21 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/index.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 20 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `playground/text/sentence-builder.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 19 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `playground/text/diff-texts.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 18 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 17 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/how-it-works/index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 17 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `concepts/runtime/index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-No markdown companion content for `reference/index.html`
-No markdown companion content for `reference/troubleshooting.html`
-Search index is missing 16 pages not rendered in this run
 Warning: [Q-2-58] Quarto 1 diagram cell is not run
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/concepts/how-it-works/index.qmd:14:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/concepts/how-it-works/index.qmd:14:5 ]
     │
  14 │ ```{mermaid}
     │     ───┬───  
@@ -1029,7 +279,7 @@ Warning: [Q-2-58] Quarto 1 diagram cell is not run
 ℹ Drop the braces: write ```` ```mermaid ````. The diagram body and `%%|` options need no other change.
 
 Warning: [Q-2-58] Quarto 1 diagram cell is not run
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/concepts/how-it-works/index.qmd:59:5 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/concepts/how-it-works/index.qmd:59:5 ]
     │
  59 │ ```{mermaid}
     │     ───┬───  
@@ -1038,7 +288,7 @@ Warning: [Q-2-58] Quarto 1 diagram cell is not run
 ℹ Drop the braces: write ```` ```mermaid ````. The diagram body and `%%|` options need no other change.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                  ──┬──  
@@ -1048,7 +298,771 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/design/layouts.html`
+No markdown companion content for `playground/design/tabbed-interface.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/generate-tone.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/media/video-identity.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 31 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/design/layouts.html`
+No markdown companion content for `playground/design/tabbed-interface.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/generate-tone.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/media/video-identity.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 31 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/design/tabbed-interface.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/generate-tone.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/media/video-identity.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 30 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/generate-tone.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/media/video-identity.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 29 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/media/video-identity.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 28 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/media/sepia-filter.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 27 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-artifacts.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 26 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/chatbots/streaming-chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 25 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/chatbots/chatbot.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 24 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/chatbots/chatbot-with-tools.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 23 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/text/sentence-builder.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 22 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/text/diff-texts.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 21 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/index.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 20 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `playground/transformers/sentiment-analysis.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 19 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `playground/tabular/transpose-matrix.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 18 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/tabular/filter-records.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 17 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                        ───┬──  
+     │                                                                                                           ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+No markdown companion content for `index.html`
+No markdown companion content for `guide/index.html`
+No markdown companion content for `guide/customize-python-modules/index.html`
+No markdown companion content for `guide/customize-styles/index.html`
+No markdown companion content for `guide/define-multiple-apps/index.html`
+No markdown companion content for `guide/enable-coding-playground/index.html`
+No markdown companion content for `guide/get-started/index.html`
+No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
+No markdown companion content for `guide/use-with-revealjs/index.html`
+No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
+No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
+No markdown companion content for `playground/tabular/kinematics.html`
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 16 pages not rendered in this run
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
+     │
+ 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
+     │                                                                                                  ──┬──  
+     │                                                                                                    ╰──── HTML element converted to raw HTML
+─────╯
+ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
+ℹ To be explicit, use: `<element>`{=html}
+
+Warning: [Q-2-9] HTML element converted to raw HTML
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                        ───┬──  
@@ -1074,7 +1088,7 @@ No markdown companion content for `reference/index.html`
 No markdown companion content for `reference/troubleshooting.html`
 Search index is missing 15 pages not rendered in this run
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                  ──┬──  
@@ -1084,7 +1098,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                        ───┬──  
@@ -1093,7 +1107,6 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
 ℹ To be explicit, use: `<element>`{=html}
 
-No markdown companion content for `index.html`
 No markdown companion content for `guide/index.html`
 No markdown companion content for `guide/customize-python-modules/index.html`
 No markdown companion content for `guide/customize-styles/index.html`
@@ -1107,80 +1120,14 @@ No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
 No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
 Search index is missing 14 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `index.html`
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 13 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/define-multiple-apps/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/index.html`
-No markdown companion content for `guide/use-with-revealjs/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 12 pages not rendered in this run
 Warning [Q-2-58]: Quarto 1 diagram cell is not run
 Quarto 2 does not run `{mermaid}` cells, so this block renders as a code block, not a diagram.
 ℹ Drop the braces: write ```` ```mermaid ````. The diagram body and `%%|` options need no other change.
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                  ──┬──  
@@ -1190,7 +1137,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                        ───┬──  
@@ -1210,9 +1157,11 @@ No markdown companion content for `guide/use-with-revealjs/index.html`
 No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 11 pages not rendered in this run
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 13 pages not rendered in this run
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                  ──┬──  
@@ -1222,7 +1171,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                        ───┬──  
@@ -1235,55 +1184,17 @@ No markdown companion content for `guide/index.html`
 No markdown companion content for `guide/customize-python-modules/index.html`
 No markdown companion content for `guide/customize-styles/index.html`
 No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
 No markdown companion content for `guide/publish/index.html`
+No markdown companion content for `guide/use-with-jupyter/index.html`
 No markdown companion content for `guide/use-with-revealjs/index.html`
 No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
 No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 10 pages not rendered in this run
+No markdown companion content for `reference/index.html`
+No markdown companion content for `reference/troubleshooting.html`
+Search index is missing 12 pages not rendered in this run
 Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-jupyter/index.qmd:45:1 ]
-    │
- 45 │ <iframe src="./notebook-gradio.html" title="Jupyter notebook rendered with an embedded quarto-gradio app" width="100%" height="500px"></iframe>
-    │ ───────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────  
-    │                                                                    ╰──────────────────────────────────────────────────────────────────── HTML element converted to raw HTML
-────╯
-ℹ This tag opens a line and names a block-level element, so it is passed through as a raw HTML block
-ℹ To be explicit, put it in a ```{=html} block — or write a Quarto div instead: ::: {.your-class}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-jupyter/index.qmd:45:135 ]
-    │
- 45 │ <iframe src="./notebook-gradio.html" title="Jupyter notebook rendered with an embedded quarto-gradio app" width="100%" height="500px"></iframe>
-    │                                                                                                                                       ────┬────  
-    │                                                                                                                                           ╰────── HTML element converted to raw HTML
-────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-jupyter/index.qmd:47:80 ]
-    │
- 47 │ Open the [rendered notebook example](notebook-gradio.html){target="_blank"} or <a href="./notebook-gradio.ipynb" download>download its notebook source</a>.
-    │                                                                                ─────────────────────┬─────────────────────  
-    │                                                                                                     ╰─────────────────────── HTML element converted to raw HTML
-────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-jupyter/index.qmd:47:151 ]
-    │
- 47 │ Open the [rendered notebook example](notebook-gradio.html){target="_blank"} or <a href="./notebook-gradio.ipynb" download>download its notebook source</a>.
-    │                                                                                                                                                       ──┬─  
-    │                                                                                                                                                         ╰─── HTML element converted to raw HTML
-────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:98 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                  ──┬──  
@@ -1293,176 +1204,7 @@ Warning: [Q-2-9] HTML element converted to raw HTML
 ℹ To be explicit, use: `<element>`{=html}
 
 Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Search index is missing 9 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Search index is missing 9 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/publish/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 9 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-revealjs/index.qmd:18:1 ]
-    │
- 18 │ <iframe src="./reveal-gradio-lite-minimal.html" title="Minimal Reveal.js presentation with an embedded Gradio app" width="100%" height="500px"></iframe>
-    │ ───────────────────────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────────  
-    │                                                                        ╰───────────────────────────────────────────────────────────────────────── HTML element converted to raw HTML
-────╯
-ℹ This tag opens a line and names a block-level element, so it is passed through as a raw HTML block
-ℹ To be explicit, put it in a ```{=html} block — or write a Quarto div instead: ::: {.your-class}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-revealjs/index.qmd:18:144 ]
-    │
- 18 │ <iframe src="./reveal-gradio-lite-minimal.html" title="Minimal Reveal.js presentation with an embedded Gradio app" width="100%" height="500px"></iframe>
-    │                                                                                                                                                ────┬────  
-    │                                                                                                                                                    ╰────── HTML element converted to raw HTML
-────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-revealjs/index.qmd:24:1 ]
-    │
- 24 │ <iframe src="./reveal-gradio-lite.html" title="Reveal.js presentation with a quarto-gradio coding playground" width="100%" height="500px"></iframe>
-    │ ─────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────  
-    │                                                                      ╰────────────────────────────────────────────────────────────────────── HTML element converted to raw HTML
-────╯
-ℹ This tag opens a line and names a block-level element, so it is passed through as a raw HTML block
-ℹ To be explicit, put it in a ```{=html} block — or write a Quarto div instead: ::: {.your-class}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/guide/use-with-revealjs/index.qmd:24:139 ]
-    │
- 24 │ <iframe src="./reveal-gradio-lite.html" title="Reveal.js presentation with a quarto-gradio coding playground" width="100%" height="500px"></iframe>
-    │                                                                                                                                           ────┬────  
-    │                                                                                                                                               ╰────── HTML element converted to raw HTML
-────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/customize-styles/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 8 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                        ───┬──  
-     │                                                                                                           ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-No markdown companion content for `guide/index.html`
-No markdown companion content for `guide/customize-python-modules/index.html`
-No markdown companion content for `guide/enable-coding-playground/index.html`
-No markdown companion content for `guide/get-started/index.html`
-No markdown companion content for `guide/use-with-jupyter/notebook-gradio.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite-minimal.html`
-No markdown companion content for `guide/use-with-revealjs/reveal-gradio-lite.html`
-Search index is missing 7 pages not rendered in this run
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:98 ]
-     │
- 179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
-     │                                                                                                  ──┬──  
-     │                                                                                                    ╰──── HTML element converted to raw HTML
-─────╯
-ℹ HTML in markdown text is passed through unchanged, as a raw HTML inline
-ℹ To be explicit, use: `<element>`{=html}
-
-Warning: [Q-2-9] HTML element converted to raw HTML
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/web/_quarto.yml:179:104 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-5/repo/web/_quarto.yml:179:104 ]
      │
  179 │       Made by [Péter Ferenc Gyarmati](https://peter.gy) · Powered by [Quarto](https://quarto.org)<sup>®</sup>
      │                                                                                                        ───┬──  

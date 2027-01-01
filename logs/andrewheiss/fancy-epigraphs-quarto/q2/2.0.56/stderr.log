@@ -1,6 +1,6 @@
 Cloning into 'repo'...
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/README.qmd:141:72 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/README.qmd:141:72 ]
      │
  141 │ Here is the source code for a minimal example: [`minimal-example.qmd`](minimal-example.qmd).
      │                                                                        ─────────┬─────────  
@@ -9,7 +9,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-13-4] Body link references missing document
-     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/README.qmd:143:55 ]
+     ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/README.qmd:143:55 ]
      │
  143 │ And here's a fully annotated example: [`example.qmd`](example.qmd). It looks like this when rendered:
      │                                                       ─────┬─────  
@@ -18,7 +18,7 @@ Warning: [Q-13-4] Body link references missing document
 ℹ Check the spelling, or confirm the target file is included in the render set.
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -57,7 +57,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -71,7 +71,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -110,7 +110,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -124,7 +124,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -163,7 +163,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -177,35 +177,35 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:37:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:37:1 ]
     │
  37 │ {{< epigraph "Do or do not. There is no try." source="Yoda" >}}
     │ ───────────────────────────────┬───────────────────────────────  
     │                                ╰───────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: latex. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:80>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:80>
 	(...tail calls...)
 
 ────╯
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:43:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:43:1 ]
     │
  43 │ {{< epigraph "No one is useless in this world who lightens the burden of it to anyone else." source="Charles Dickens, *Our Mutual Friend*, book 3, chapter 9" >}}
     │ ────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────  
     │                                                                                 ╰────────────────────────────────────────────────────────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: latex. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:80>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:80>
 	(...tail calls...)
 
 ────╯
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -244,7 +244,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -258,7 +258,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -297,7 +297,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -311,7 +311,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -350,7 +350,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -364,29 +364,29 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:37:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:37:1 ]
     │
  37 │ {{< epigraph "Do or do not. There is no try." source="Yoda" >}}
     │ ───────────────────────────────┬───────────────────────────────  
     │                                ╰───────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: latex. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:80>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:80>
 	(...tail calls...)
 
 ────╯
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:43:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:43:1 ]
     │
  43 │ {{< epigraph "No one is useless in this world who lightens the burden of it to anyone else." source="Charles Dickens, *Our Mutual Friend*, book 3, chapter 9" >}}
     │ ────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────  
     │                                                                                 ╰────────────────────────────────────────────────────────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: latex. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:80>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:81: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:80>
 	(...tail calls...)
 
 ────╯
@@ -394,7 +394,7 @@ stack traceback:
 Analyzing imports in example.typ...
 Discovering imports in example.typ...
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:15:9 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:15:9 ]
     │
  15 │ ╭─▶         \usepackage{epigraph}
     │ │                       ────┬───  
@@ -433,7 +433,7 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: [Q-1-20] Failed to parse metadata value as markdown
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:6:10 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:6:10 ]
    │
  6 │     css: _extensions/epigraph/epigraph.css
    │          ┬───────────────┬────────────────┬  
@@ -447,29 +447,29 @@ Warning: [Q-1-20] Failed to parse metadata value as markdown
 ℹ Add the `!str` tag to treat this as a plain string, or fix the markdown syntax
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:37:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:37:1 ]
     │
  37 │ {{< epigraph "Do or do not. There is no try." source="Yoda" >}}
     │ ───────────────────────────────┬───────────────────────────────  
     │                                ╰───────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: typst. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:111>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:111>
 	(...tail calls...)
 
 ────╯
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/example.qmd:43:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/example.qmd:43:1 ]
     │
  43 │ {{< epigraph "No one is useless in this world who lightens the burden of it to anyone else." source="Charles Dickens, *Our Mutual Friend*, book 3, chapter 9" >}}
     │ ────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────  
     │                                                                                 ╰────────────────────────────────────────────────────────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: typst. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:111>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:111>
 	(...tail calls...)
 
 ────╯
@@ -477,29 +477,29 @@ stack traceback:
 Analyzing imports in minimal-example.typ...
 Discovering imports in minimal-example.typ...
 Warning: Shortcode error
-   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/minimal-example.qmd:6:1 ]
+   ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/minimal-example.qmd:6:1 ]
    │
  6 │ {{< epigraph "Do or do not. There is no try." source="Yoda" >}}
    │ ───────────────────────────────┬───────────────────────────────  
    │                                ╰───────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: typst. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:111>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:111>
 	(...tail calls...)
 
 ───╯
 
 Warning: Shortcode error
-    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-3/repo/minimal-example.qmd:12:1 ]
+    ╭─[ /home/runner/work/quarto-extensions/quarto-extensions/test-9/repo/minimal-example.qmd:12:1 ]
     │
  12 │ {{< epigraph "No one is useless in this world who lightens the burden of it to anyone else." source="Charles Dickens, *Our Mutual Friend*, book 3, chapter 9" >}}
     │ ────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────  
     │                                                                                 ╰────────────────────────────────────────────────────────────────────────────────── Shortcode 'epigraph' handler error: runtime error: Unsupported writer format: typst. Supported formats: ["html", "html5", "json", "raw-json", "native", "markdown", "qmd", "plain"]
 stack traceback:
 	[C]: in field 'write'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
-	...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-3/repo/_extensions/epigraph/epigraph.lua:111>
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:21: in global 'convert_markdown'
+	...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:113: in function <...extensions/test-9/repo/_extensions/epigraph/epigraph.lua:111>
 	(...tail calls...)
 
 ────╯
