@@ -101,12 +101,14 @@ q2_of() {
 #   $3 - Status
 #   $4 - Stage
 #   $5 - Failure reason
+#   $6 - Comparison with Quarto 1, as JSON; none when left out
 result() {
-	jq -nc --arg channel "$1" --arg version "$2" --arg status "$3" --arg stage "${4:-}" --arg reason "${5:-}" '[{
+	jq -nc --arg channel "$1" --arg version "$2" --arg status "$3" --arg stage "${4:-}" --arg reason "${5:-}" \
+		--argjson comparison "${6:-null}" '[{
 		quarto_version: $version, quarto_channel: $channel, status: $status,
 		log: "logs/owner/demo/\($channel)/\($version)", date: "2027-01-01",
 		stage: $stage, failure_reason: $reason
-	}]'
+	} + (if $comparison == null then {} else {comparison: $comparison} end)]'
 }
 
 # Join JSON arrays of results.
@@ -115,19 +117,89 @@ join_results() {
 }
 
 q2_pass="$(result q2 2.0.56 pass)"
+same_output='{
+	"state": "done", "quarto_1_version": "1.11.10",
+	"outputs": {"expected": 1, "missing": 0, "left_out": 0},
+	"files": {"expected": 1, "missing": 0},
+	"text": {"html": {"similarity": 1, "words": 100, "different": 0}},
+	"elements": {"quarto_1": {"img": 2, "i": 2, "video": 1, "iframe": 1}, "quarto_2": {"img": 2, "i": 2, "video": 1, "iframe": 1}},
+	"warnings": {"codes": [], "uncoded": 0, "new_codes": [], "new_uncoded": 0}
+}'
+
+# Print the Quarto 2 state of a pass with a comparison, and its reason.
+# Arguments:
+#   $1 - jq filter that changes a comparison without a difference
+#   $2 - Contributions, as JSON
+verdict_of() {
+	q2_of "${2:-[]}" '[]' "$(result q2 2.0.56 pass '' '' "$(jq -c "$1" <<<"${same_output}")")"
+}
+
 q2_blocked="$(result q2 2.0.56 fail render Q-16-3)"
 could_not_run='unknown|The test could not run.'
 also_quarto_1='unknown|This extension also fails with Quarto 1.'
 
 check 'no Quarto 2 result gives no state' 'null' "$(q2_of '[]' '[]' '[]')"
 check 'no Quarto 2 file gives no state' 'null' "$(q2_of '[]' '[]' missing)"
-check 'a pass is compatible' 'compatible|null' "$(q2_of '["filter"]' '[]' "${q2_pass}")"
-check 'a pass of a Reveal.js plugin is not yet' \
-	'not-yet|Quarto 2 does not support Reveal.js plugins yet.' \
-	"$(q2_of '["filter","revealjs-plugin"]' '[]' "${q2_pass}")"
-check 'a pass of an engine is unknown' \
-	'unknown|Quarto 2 support for engine extensions is not tested yet.' \
-	"$(q2_of '["engine"]' '[]' "${q2_pass}")"
+check 'a pass without a comparison has no state' 'null' "$(q2_of '["filter"]' '[]' "${q2_pass}")"
+check 'a pass of a plugin without a comparison has no state' 'null' "$(q2_of '["revealjs-plugin"]' '[]' "${q2_pass}")"
+check 'a pass with the same output is compatible' 'compatible|null' "$(verdict_of . '["filter"]')"
+
+no_output='unknown|Quarto 1 gives no output to compare with.'
+left_out='unknown|Quarto 2 does not render all the documents of this project.'
+missing='not-yet|Quarto 2 does not make all the output that Quarto 1 makes.'
+lost_files='not-yet|Quarto 2 leaves out scripts or styles of this extension.'
+other_text='not-yet|The text of the output differs from Quarto 1.'
+lost_media='not-yet|Quarto 2 leaves out media of the output.'
+warns='not-yet|Quarto 2 gives warnings.'
+syntax='not-yet|Quarto 2 gives warnings about the syntax of a document.'
+not_compared='unknown|The output could not be compared.'
+no_plugin='unknown|No Reveal.js document shows this plugin.'
+engine='unknown|Quarto 2 support for engine extensions is not tested yet.'
+
+# Each line is a change of the comparison, the contributions and the verdict.
+while IFS='@' read -r description change contributes verdict; do
+	check "${description}" "${verdict}" "$(verdict_of "${change}" "${contributes}")"
+done <<CASES
+no Quarto 1 output@{state: "no-reference"}@[]@${no_output}
+a document that is left out@.outputs.left_out = 1@[]@${left_out}
+results from before the count of left out documents@del(.outputs.left_out)@[]@compatible|null
+a missing output@.outputs.missing = 1@[]@${missing}
+a missing extension file@.files.missing = 1@[]@${lost_files}
+a similarity at the threshold@.text.html.similarity = 0.98@[]@compatible|null
+a similarity below the threshold@.text.html.similarity = 0.9799@[]@${other_text}
+one different word in a short text@.text.html = {similarity: 0.9, words: 10, different: 1}@[]@${other_text}
+one of two formats below the threshold@.text.pdf = {similarity: 0.5, words: 9, different: 5}@[]@${other_text}
+a lost video@.elements.quarto_2.video = 0@[]@${lost_media}
+a lost canvas@.elements.quarto_1.canvas = 1@[]@${lost_media}
+a video in place of a frame@.elements.quarto_2 = {video: 2}@[]@compatible|null
+more media than Quarto 1@.elements.quarto_2.audio = 1@[]@compatible|null
+lost images and icons@.elements.quarto_2.img = 0 | .elements.quarto_2.i = 0@[]@compatible|null
+a warning@.warnings.new_codes = ["Q-11-1", "Q-2-9"]@[]@${warns}
+a warning without a code@.warnings.new_uncoded = 1@[]@${warns}
+a syntax warning and one without a code@.warnings.new_codes = ["Q-2-9"] | .warnings.new_uncoded = 1@[]@${warns}
+a diagram that does not run@.warnings.new_codes = ["Q-2-58"]@[]@${warns}
+a code that starts like a syntax code@.warnings.new_codes = ["Q-20-1"]@[]@${warns}
+only syntax warnings@.warnings.new_codes = ["Q-1-20", "Q-2-9"]@[]@${syntax}
+project notices@.warnings.new_codes = ["Q-5-31", "Q-5-53", "Q-5-54"]@[]@compatible|null
+a project that excludes Quarto 2@.warnings.new_codes = ["Q-5-55"]@[]@${warns}
+a warning of Quarto 1 too@.warnings.codes = ["Q-11-1"] | .warnings.uncoded = 1@[]@compatible|null
+an output that cannot be compared@.state = "not-comparable"@[]@${not_compared}
+a comparison that did not finish@{state: "not-comparable"}@[]@${not_compared}
+a difference comes before an unknown type@.state = "not-comparable" | .text.html.similarity = 0.5@[]@${other_text}
+a missing output comes before an unknown type@.state = "not-comparable" | .outputs.missing = 1@[]@${missing}
+a left out document comes before a missing output@.outputs.left_out = 1 | .outputs.missing = 1@[]@${left_out}
+a comparison without the outputs@del(.outputs.missing)@[]@${not_compared}
+a comparison without the files@del(.files)@[]@${not_compared}
+a comparison without the text@del(.text)@[]@${not_compared}
+a comparison without a similarity@del(.text.html.similarity)@[]@${not_compared}
+a comparison without the elements@del(.elements.quarto_2)@[]@${not_compared}
+a comparison without the codes@del(.warnings.new_codes)@[]@${not_compared}
+a comparison without the count of warnings@del(.warnings.new_uncoded)@[]@${not_compared}
+a plugin without a Reveal.js output@.@["filter", "revealjs-plugin"]@${no_plugin}
+a plugin with all its files@.text = {revealjs: .text.html}@["revealjs-plugin"]@compatible|null
+a plugin that loses a file@.text = {revealjs: .text.html} | .files.missing = 1@["revealjs-plugin"]@${lost_files}
+an engine@.outputs.missing = 1@["engine"]@${engine}
+CASES
 check 'a failure of an engine keeps its own reason' \
 	'not-yet|The render with Quarto 2 failed (Q-16-12).' \
 	"$(q2_of '["engine"]' '[]' "$(result q2 2.0.56 fail render Q-16-12)")"
@@ -171,7 +243,7 @@ check 'an exit code is not yet' 'not-yet|The render with Quarto 2 failed (exit 1
 	"$(q2_of '[]' '[]' "$(result q2 2.0.56 fail render 'exit 1')")"
 
 index_with_results '[]' "$(result release 1.11.10 pass)" \
-	"$(join_results "$(result q2 2.0.56 fail render 'exit 1')" "$(result q2 2.0.9 pass)")"
+	"$(join_results "$(result q2 2.0.56 fail render 'exit 1')" "$(result q2 2.0.9 pass '' '' "${same_output}")")"
 check 'the highest Quarto 2 version counts' \
 	'{"state":"not-yet","version":"2.0.56","date":"2027-01-01","log":"logs/owner/demo/q2/2.0.56","reason":"The render with Quarto 2 failed (exit 1)."}' \
 	"$(jq -c '.[0].q2' "${work}/index.json")"

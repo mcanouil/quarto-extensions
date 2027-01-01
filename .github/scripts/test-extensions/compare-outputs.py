@@ -1,6 +1,9 @@
 """Compare the outputs of Quarto 2 with the outputs of Quarto 1.
 
-Usage: python3 -I - <quarto 2 workdir> <quarto 1 workdir> < compare-outputs.py
+Usage: python3 -I - <quarto 2 workdir> <quarto 1 workdir> <render directory> \
+    < compare-outputs.py
+
+The render directory is relative to a workdir.
 
 Stdout is one JSON line with the comparison, without any text of the outputs.
 Stderr is a report for people. Everything below the two directories can come
@@ -16,8 +19,11 @@ import subprocess
 import sys
 from collections import Counter
 from difflib import SequenceMatcher
+from fnmatch import fnmatchcase
 from html.parser import HTMLParser
 from urllib.parse import unquote, unquote_to_bytes, urlsplit
+
+import yaml
 
 OUTPUT_LIMIT = 50 * 1024 * 1024
 DIAGNOSTICS_LIMIT = 10 * 1024 * 1024
@@ -29,6 +35,10 @@ SIMILARITY_SCALE = 10_000
 UNLISTED_DIRECTORIES = frozenset((".git", ".venv", "node_modules"))
 REPORTED_DIFFERENCES = 5
 REPORTED_CHARACTERS = 200
+
+PROJECT_FILES = ("_quarto.yml", "_quarto.yaml")
+COMPILER_TITLES = frozenset(("LaTeX warning", "typst compile diagnostic"))
+PANDOC_MARK = "[WARNING]"
 
 FAMILIES = {
     ".html": "html",
@@ -384,7 +394,7 @@ def read_plan(tree):
                 values = [target[key] for key in ("document", "format", "output")]
                 if not all(isinstance(value, str) for value in values):
                     raise ValueError("target")
-                targets.append((render, *values))
+                targets.append((render, entry["document"] == "", *values))
     except (ValueError, KeyError, TypeError, RecursionError) as error:
         raise NotComparable("the list of renders is not valid") from error
     return targets
@@ -397,17 +407,114 @@ def find_output(files, document, output):
     return min(matches, key=lambda path: (path.count("/"), len(path), path), default="")
 
 
-def compare_targets(tree_2, tree_1):
+def find_other_output(files_2, files_1, document, output, path, directory):
+    """Return the output of a document that Quarto 2 wrote to another path.
+
+    Quarto 2 ignores `output-file` and `latex-output-dir`. A file that Quarto 1
+    also writes is not the output of this document.
+    """
+    source_directory, name = os.path.split(document)
+    suffix = os.path.splitext(path)[1]
+    own_name = os.path.join(source_directory, os.path.splitext(name)[0] + suffix)
+    own_directory = os.path.normpath(os.path.join(directory, source_directory, output))
+    matches = [
+        file
+        for file in set(files_2) - set(files_1)
+        if f"/{file}".endswith(f"/{own_name}") or file == own_directory
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def read_render_patterns(tree, render_directory):
+    """Return the patterns of `project.render`."""
+    for name in PROJECT_FILES:
+        content = read_file(tree, os.path.join(render_directory, name))
+        if content is None:
+            continue
+        try:
+            # The base loader accepts unknown tags, such as `!expr`.
+            project = yaml.load(content, Loader=yaml.BaseLoader)["project"]
+            patterns = project["render"]
+        except (yaml.YAMLError, LookupError, TypeError, ValueError, RecursionError):
+            return []
+        # Quarto 2 ignores a value that is not a list.
+        if not isinstance(patterns, list):
+            return []
+        return [pattern for pattern in patterns if isinstance(pattern, str)]
+    return []
+
+
+def matches_pattern(parts, pattern):
+    if not pattern:
+        return not parts
+    if pattern[0] == "**":
+        return any(
+            matches_pattern(parts[start:], pattern[1:])
+            for start in range(len(parts) + 1)
+        )
+    return (
+        bool(parts)
+        and fnmatchcase(parts[0], pattern[0])
+        and matches_pattern(parts[1:], pattern[1:])
+    )
+
+
+def has_wildcard(text):
+    return any(character in text for character in "*?[")
+
+
+def is_left_out(document, patterns, project):
+    """Return whether a project render of Quarto 2 does not take a document.
+
+    These are the rules of `project/discovery.rs` and `glob/` in quarto-dev/q2:
+    `*` stays in one directory, the default is `**/*.qmd`, a directory stands
+    for its .qmd files, and a nested project needs a pattern that names it.
+    """
+    parts = os.path.normpath(document).split("/")
+    nested = next(
+        (
+            parts[:depth]
+            for depth in range(len(parts) - 1, 0, -1)
+            if any(
+                os.path.exists(os.path.join(project, *parts[:depth], name))
+                for name in PROJECT_FILES
+            )
+        ),
+        [],
+    )
+    if all(pattern.startswith("!") for pattern in patterns):
+        patterns = ["**/*.qmd", *patterns]
+    taken = False
+    for text in patterns:
+        excludes = text.startswith("!")
+        path = os.path.normpath(text[excludes:].lstrip("/"))
+        pattern = path.split("/")
+        alternatives = [pattern]
+        named = pattern
+        if has_wildcard(path):
+            named = pattern[: next(i for i, p in enumerate(pattern) if has_wildcard(p))]
+        else:
+            alternatives.append([*pattern, "**", "*" if excludes else "*.qmd"])
+        if not any(matches_pattern(parts, each) for each in alternatives):
+            continue
+        if excludes:
+            return True
+        taken = taken or named[: len(nested)] == nested
+    return not taken
+
+
+def compare_targets(tree_2, tree_1, render_directory):
     """Compare the outputs of all targets, or return None without a reference."""
     extension_files = read_extension_files(tree_1)
+    patterns = read_render_patterns(tree_2, render_directory)
     files_of = {}
-    outputs = {"expected": 0, "missing": 0}
+    outputs = {"expected": 0, "missing": 0, "left_out": 0}
     expected_files, missing_files = set(), set()
     text = {}
     elements_1, elements_2 = Counter(), Counter()
     complete = True
 
-    for render, document, name, output in read_plan(tree_2):
+    for render, is_project, document, name, output in read_plan(tree_2):
         directory = f"outputs/{render}"
         if render not in files_of:
             files_of[render] = list_files(tree_1, directory)
@@ -417,11 +524,31 @@ def compare_targets(tree_2, tree_1):
             continue
         label = f"- {document} ({name})"
         outputs["expected"] += 1
+        path_2 = path
         content_2 = read_file(tree_2, os.path.join(directory, path))
+        if content_2 is None:
+            if is_project and is_left_out(
+                document, patterns, os.path.join(tree_2, render_directory)
+            ):
+                outputs["left_out"] += 1
+                report(f"{label}: Quarto 2 leaves this document out of the project")
+                continue
+            path_2 = find_other_output(
+                list_files(tree_2, directory),
+                files_of[render],
+                document,
+                output,
+                path,
+                os.path.relpath(render_directory, "repo"),
+            )
+            if path_2:
+                content_2 = read_file(tree_2, os.path.join(directory, path_2))
         if content_2 is None:
             outputs["missing"] += 1
             report(f"{label}: Quarto 2 does not write {path}")
             continue
+        if path_2 != path:
+            report(f"{label}: Quarto 2 writes {path_2} in place of {path}")
 
         suffix = os.path.splitext(path)[1].lower()
         family = FAMILIES.get(suffix)
@@ -439,8 +566,11 @@ def compare_targets(tree_2, tree_1):
             elements_2 += scope_2.elements
             text_1, text_2 = "".join(scope_1.text), "".join(scope_2.text)
             loaded_1, loaded_2 = (
-                loaded_extension_files(page, tree, render, path, extension_files)
-                for page, tree in ((page_1, tree_1), (page_2, tree_2))
+                loaded_extension_files(page, tree, render, output_path, extension_files)
+                for page, tree, output_path in (
+                    (page_1, tree_1, path),
+                    (page_2, tree_2, path_2),
+                )
             )
             expected_files |= loaded_1
             lost = sorted(loaded_1 - loaded_2)
@@ -490,6 +620,11 @@ def get_message(diagnostic):
     return ""
 
 
+def without_position(message):
+    """Return a message without a `(path:line)`, which differs by version."""
+    return re.sub(r" ?\([^()]*:\d+\)", "", join_white_space(message))
+
+
 def count_codes(codes):
     """Return the unique codes up to the limit, and the number of warnings
     that have no place in them.
@@ -503,7 +638,7 @@ def count_codes(codes):
 
 def read_warnings(tree_2, tree_1):
     log = read_file(tree_1, "logs/reference.log") or b""
-    reference = join_white_space(re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", decode(log)))
+    reference = without_position(re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", decode(log)))
     diagnostics = read_file(tree_2, "logs/q2-diagnostics.jsonl", DIAGNOSTICS_LIMIT)
     codes, new_codes = [], []
     for line in decode(diagnostics or b"").splitlines():
@@ -515,7 +650,12 @@ def read_warnings(tree_2, tree_1):
             continue
         if diagnostic.get("kind") not in (None, "warning", "error"):
             continue
+        message = get_message(diagnostic)
         code = diagnostic.get("code")
+        if message.startswith(PANDOC_MARK) or (
+            code is None and diagnostic.get("title") in COMPILER_TITLES
+        ):
+            continue
         if not (
             isinstance(code, str)
             and len(code) <= 20
@@ -523,7 +663,7 @@ def read_warnings(tree_2, tree_1):
         ):
             code = None
         codes.append(code)
-        message = get_message(diagnostic)
+        message = without_position(message)
         if len(message) < MINIMUM_MESSAGE or message not in reference:
             new_codes.append(code)
     all_codes, uncoded = count_codes(codes)
@@ -537,9 +677,9 @@ def read_warnings(tree_2, tree_1):
 
 
 def main():
-    tree_2, tree_1 = sys.argv[1:]
+    tree_2, tree_1, render_directory = sys.argv[1:]
     try:
-        comparison = compare_targets(tree_2, tree_1)
+        comparison = compare_targets(tree_2, tree_1, render_directory)
         if comparison is None:
             report("Quarto 1 writes no output to compare with.")
             comparison = {"state": "no-reference"}

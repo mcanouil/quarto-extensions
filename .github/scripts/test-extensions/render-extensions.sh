@@ -202,9 +202,10 @@ render_reference() {
 #   $1 - Work directory
 #   $2 - Copy of the work directory
 #   $3 - Directory of the published logs
-#   $4 - File for the answer of the container
+#   $4 - Render directory
+#   $5 - File for the answer of the container
 run_comparison() {
-	local workdir="$1" reference="$2" log_dir="$3" answer="$4"
+	local workdir="$1" reference="$2" log_dir="$3" render_dir="$4" answer="$5"
 	{
 		run_container "compare-$(basename "${workdir}")" 120 -i \
 			--user "${DOCKER_USER}" \
@@ -215,7 +216,7 @@ run_comparison() {
 			-v "${reference}:/quarto-1:ro" \
 			-w / \
 			render-image \
-			python3 -I - /quarto-2 /quarto-1 \
+			python3 -I - /quarto-2 /quarto-1 "${render_dir#"${workdir}/"}" \
 			<"${SCRIPT_DIR}/compare-outputs.py" 2>&3 |
 			limit_stream "${COMPARISON_LIMIT}" >"${answer}"
 	} 3>&1 | limit_stream "${COMPARISON_LOG_LIMIT}" >"${log_dir}/comparison.log"
@@ -232,7 +233,7 @@ compare_with_quarto_1() {
 	local workdir="$1" reference="$2" log_dir="$3" render_dir="$4" answer="$5"
 	if ! render_reference "${workdir}" "${reference}" "${log_dir}" "${render_dir}" >&2; then
 		echo '{"state":"no-reference"}' >"${answer}"
-	elif ! run_comparison "${workdir}" "${reference}" "${log_dir}" "${answer}"; then
+	elif ! run_comparison "${workdir}" "${reference}" "${log_dir}" "${render_dir}" "${answer}"; then
 		echo '{"state":"not-comparable"}' >"${answer}"
 	fi
 	jq -Rsc -L "${SCRIPT_DIR}" --arg version "${quarto_1_version}" '
